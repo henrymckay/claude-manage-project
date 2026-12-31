@@ -423,11 +423,15 @@ def main() -> None:
     )
     arguments = parser.parse_args()
     config = os.environ.get("CLAUDE_CONFIG_DIR") or pathlib.Path.home() / ".claude"
-    path = arguments.transcript or _find_transcript(
-        pathlib.Path.cwd(),
-        projects=pathlib.Path(config) / "projects",
-        session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
-    )
+    try:
+        path = arguments.transcript or _find_transcript(
+            pathlib.Path.cwd(),
+            projects=pathlib.Path(config) / "projects",
+            session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
+        )
+    except PermissionError as refused:
+        # Uncaught it exits 1, which says that the limit is reached.
+        _fail(f"no transcript can be read: {refused}")
     if path is None or not path.is_file():
         _fail(f"no transcript found: {path or 'this session, or this directory'}")
     print(f"read {path}", file=sys.stderr)

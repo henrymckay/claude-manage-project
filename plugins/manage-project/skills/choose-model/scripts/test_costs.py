@@ -260,6 +260,16 @@ def test_when_only_its_own_folder_can_be_read_then_transcript_found(
     assert (code, "newest-here.jsonl" in capsys.readouterr().err) == (0, True)
 
 
+def test_when_no_folder_can_be_read_then_spend_unknown(
+    monkeypatch: pytest.MonkeyPatch, projects: pathlib.Path
+) -> None:
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "newest-here")
+    projects.chmod(0o000)
+    code = _run(monkeypatch, "--limit", "50")
+    projects.chmod(0o700)
+    assert code == 3
+
+
 @pytest.mark.usefixtures("projects")
 def test_when_session_id_unset_then_newest_for_directory_read(
     capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
