@@ -260,13 +260,19 @@ def test_when_only_its_own_folder_can_be_read_then_transcript_found(
     assert (code, "newest-here.jsonl" in capsys.readouterr().err) == (0, True)
 
 
-def test_when_no_folder_can_be_read_then_spend_unknown(
-    monkeypatch: pytest.MonkeyPatch, projects: pathlib.Path
+@pytest.mark.parametrize(
+    "refused", argvalues=["", "*/newest-here.jsonl", "*/newest-here/subagents"]
+)
+def test_when_a_file_or_folder_cannot_be_read_then_spend_unknown(
+    monkeypatch: pytest.MonkeyPatch, projects: pathlib.Path, refused: str
 ) -> None:
     monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "newest-here")
-    projects.chmod(0o000)
+    own = next(projects.glob("*/newest-here.jsonl"))
+    (own.with_suffix("") / "subagents").mkdir(parents=True)
+    closed = next(projects.glob(refused)) if refused else projects
+    closed.chmod(0o000)
     code = _run(monkeypatch, "--limit", "50")
-    projects.chmod(0o700)
+    closed.chmod(0o700)
     assert code == 3
 
 

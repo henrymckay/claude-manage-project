@@ -7,6 +7,7 @@
 import argparse
 import collections
 import collections.abc
+import contextlib
 import csv
 import dataclasses
 import datetime
@@ -246,7 +247,12 @@ def _read_session(path: pathlib.Path) -> tuple[_Transcript, ...]:
 
     :param path: The session's transcript, the ``.jsonl`` beside its folder.
     :returns: The session's transcript first, then each subagent's.
+    :raises PermissionError: Where a file or folder of theirs cannot be read.
     """
+    folder = path.with_suffix("") / "subagents"
+    with contextlib.suppress(FileNotFoundError):
+        # A glob passes over a folder it may not read, and the spend comes out low.
+        os.listdir(folder)
     subagents = tuple(
         _read_transcript(
             file,
@@ -254,7 +260,7 @@ def _read_session(path: pathlib.Path) -> tuple[_Transcript, ...]:
             label=str(meta.get("description", "")),
             parent=str(meta.get("parentAgentId", "")).removeprefix("agent-"),
         )
-        for file in sorted((path.with_suffix("") / "subagents").glob("agent-*.jsonl"))
+        for file in sorted(folder.glob("agent-*.jsonl"))
         for meta in (_read_meta(file.with_suffix(".meta.json")),)
     )
     return (_read_transcript(path, agent="", label=_SESSION, parent=""), *subagents)
@@ -429,14 +435,14 @@ def main() -> None:
             projects=pathlib.Path(config) / "projects",
             session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
         )
+        if path is None or not path.is_file():
+            _fail(f"no transcript found: {path or 'this session, or this directory'}")
+        print(f"read {path}", file=sys.stderr)
+        agent = "" if arguments.limit is not None else arguments.agent
+        rows = total_session(path, agent=agent, stage=arguments.stage)
     except PermissionError as refused:
         # Uncaught it exits 1, which says that the limit is reached.
-        _fail(f"no transcript can be read: {refused}")
-    if path is None or not path.is_file():
-        _fail(f"no transcript found: {path or 'this session, or this directory'}")
-    print(f"read {path}", file=sys.stderr)
-    agent = "" if arguments.limit is not None else arguments.agent
-    rows = total_session(path, agent=agent, stage=arguments.stage)
+        _fail(f"the transcripts cannot be read: {refused}")
     if not rows:
         _fail(f"nothing to total for agent {agent!r} in {path}")
     if arguments.limit is not None:
