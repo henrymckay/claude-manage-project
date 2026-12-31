@@ -9,7 +9,6 @@ The one batch of `SKILL.md`, Ask once, gives by ID:
 - **the estimate** (`choose-model`'s `references/costs.md`).
 
 **Each line stands alone**, since approval signs only what the batch shows; an assumption it lists and the reply leaves alone counts as confirmed.
-Where a brainstorming or design skill has already run, its framing and choices start the draft, cited as their source, and only the gaps go through these steps.
 
 Wrong: "What storage do you want? Which scheduler?", a message per section.
 Right: a full draft with the house picks filled in, then one message naming A3, D2 and Q1, each with its recommendation.

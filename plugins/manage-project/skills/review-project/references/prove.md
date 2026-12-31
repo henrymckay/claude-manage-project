@@ -13,8 +13,8 @@ For `SKILL.md`, Prove it: what counts as proof for a library or content, for a f
 - **With only the rule's text to go on**, a reviewer works a case from it before opening the code (the milestone's own fresh reader where it has one, else the final review's), and the Verification line says "case due" until then.
 - **Where no source can be reached, correct the code from a published value you know well**, once a second form of the rule or a worked case bears it out: a known fault never waits for a page that will not load.
 - **The milestone still passes without one**, its row and the reply saying that the value came from memory and where to confirm it, or "not independently checked" and the reading it rests on.
-- **The tick is one edit in two places**: the box, and a line a rule under the plan's Verification with the source, its value and the project's, which the report repeats.
-  Write that line even where the box stays empty, since the next session reads the plan, not the reply.
+- **Each rule gets a row in `verification.csv`** with the source, its value and the project's (`build-project`'s `references/records.md`), which the report repeats.
+  Write it even where the box stays empty, since the next session reads the records, not the reply.
 
 ## What cannot be reached
 

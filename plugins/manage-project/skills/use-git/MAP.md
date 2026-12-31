@@ -14,5 +14,3 @@ Keeps a history somebody can read and undo, by the owner's conventions.
 | Release | Tag a milestone with a version that the project's own file agrees with |  | untested |
 
 **What Claude does differently:** Claude commits by path under the right identity, writes one header form, adds no footer and never rewrites shared history unasked.
-
-Every row reads "untested" until whoever holds the tests fills in that column, since the one who wrote the text has not seen them.

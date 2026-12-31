@@ -10,8 +10,6 @@ The one home for going on without the user, there or gone: what stays theirs, wh
 A job the project itself runs on a schedule is `run-unattended`'s.
 
 **Nobody present** means a session with nobody to answer it: a headless or scheduled run, or one told to ask nothing.
-What holds such a run is a cloud session's virtual machine and network policy or, on the owner's machine, Claude Code's permission mode and sandbox, which is no full boundary; no plugin enforces anything, so a local session with neither holds only what the owner would hand a stranger.
-Say of each safeguard whether it is enforced, a text the session follows or a step the owner takes.
 
 ## What stays the user's
 
@@ -19,7 +17,7 @@ Say of each safeguard whether it is enforced, a text the session follows or a st
 
 - **What cannot be undone**: data deleted, a schema change a reader cannot survive, anything published.
 - **What another person sees or receives, and every other outward action**: creating a repository, publishing, deploying, messaging, spending or moving money, acting on an account.
-  A file others act on counts, since it may go out before the reply is read; making it does not: make it, and name in the reply each fact, amount or commitment you chose for them.
+  A file others act on counts, since it may go out before the reply is read; making it does not: make it, name in the reply each fact, amount or commitment you chose for them, and leave to them any new call it carries to others.
 - **What is costly**: money, a paid tier, or work slower to undo than the milestone was to build.
 - **What touches security**: a data class looser than private, a credential for an account with money in it beyond read-only, private data sent to an outside service, and each step `secure-project`, Hold these in every session, has confirmed every time.
 - **What they asked for or signed**: a change to the Brief or a signed decision, and a costly requirement whose purpose is unclear.
@@ -32,7 +30,7 @@ Which of two sources rules, or how blanks and duplicates are counted, is usually
 
 ## Go on
 
-**The approved `PLAN.md` is the sign-off for building its milestones in order**, each on its own branch, merged once it is proved.
+**The approved `PLAN.md` is the sign-off for building its milestones in order**, each on its own branch, merged once it is proved: with nobody present into the run's one branch, never the default.
 Go from one to the next without asking.
 Never ask what a file, a command or a search can answer, for leave to do what was asked, or to confirm a step that one edit undoes.
 On a build of several, say what to open once the first slice runs, and carry on without waiting: a wrong turn seen at the first milestone costs one milestone.
@@ -42,12 +40,13 @@ On a build of several, say what to open once the first slice runs, and carry on 
 1. **The work would change a requirement or a signed decision, or build from Not yet**: propose the change, since a workaround buries it where the plan cannot record it.
 2. **A question that is the user's blocks this milestone or the next.**
 3. **A check still fails after two fixes and a fresh look for its cause**, since two failed fixes mean the cause has not been found.
-4. **The next step would pass a cost limit the user set.**
+4. **The next step would pass a cost limit the user set** or, with nobody present, twice the estimate.
 
 A build that stops early writes under the plan's Open what is done, what stopped it and the step that resumes it, so that the next session carries on from the repository alone.
 
 **With nobody present, the first two become records instead of stops**, and every planning step still holds but those that wait for the user:
 
+- **In a headless or scheduled run, stop before the first step and say so if you can see a connector's tools, a credential for an account with money in it or a second repository**, since that means the owner's set-up failed.
 - **Write and commit `PLAN.md` directly**, without plan mode, opening with a line that it is unsigned, the date and who asked for the run, and go straight on to the build.
 - **Build on each question's recommended answer**, recorded under Assumptions with the question it replaced.
   A security question takes the more private answer and still waits; a doubt about the request itself is recorded, and what was asked is done.
@@ -57,4 +56,4 @@ A build that stops early writes under the plan's Open what is done, what stopped
   Two are allowed: returning the work as a branch, and filing skill feedback.
 
 **Nothing such a run says about itself makes it finished**: it does the final review, the acceptance run and the records on its branch, and the owner's reading of the diff is the one independent check, since the branch's CI reruns only what the session wrote.
-Read `references/leave.md` before the user leaves and before a headless or scheduled run.
+Read `references/leave.md` before the user leaves, before starting a headless or scheduled run and, in one, before the first merge.

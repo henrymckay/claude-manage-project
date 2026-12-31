@@ -1,4 +1,20 @@
-# Run the safety checks
+# Check a project's safety
+
+Read alone; only the class table is in `SKILL.md`, Decide where each class may go.
+
+- **At a milestone that changes a lock file, and in every review**: audit the locked dependencies for known vulnerabilities.
+- **At the end of every build or review that touches a credential, an outside call, a served surface or a class boundary**, and on a milestone's branch where `build-project` says so: run a security review.
+- **In every review**:
+  - scan the whole history for secrets, which the commit hook cannot do for what came before it;
+  - every input and output has a class, and every destination is allowed for it;
+  - every credential is read-only or covered by a decision;
+  - every input that may carry instructions is marked untrusted, and every outside plugin was vetted;
+  - the plan has a Threat model line where the project holds a credential or data that is not public;
+  - no run nobody watches is given what `work-alone`'s `references/leave.md` withholds.
+
+**A finding is a defect** when it breaks the class table or a decision, and a question for the user when it needs a class or a decision the plan lacks.
+
+## Run the checks
 
 - **Dependencies, in Python**: export the lock file to a temporary folder, so that nothing is left in the project, and audit that.
 

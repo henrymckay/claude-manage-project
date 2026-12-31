@@ -23,6 +23,6 @@ Without that skill, score these:
 - a keyboard reaches every control;
 - nothing errors.
 
-One small page gets one pass.
+One small page is gone through once.
 
 **Return**: a line for each criterion, pass or fail, with its evidence (the screenshot, the command and what it printed, the time), and for each fail the smallest change that would pass it; then what you could not reach.

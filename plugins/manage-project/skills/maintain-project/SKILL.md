@@ -8,13 +8,11 @@ description: >-
 
 Looks after what is live, from its first real run until it is off every account it touched, with nothing worth keeping lost and nothing left that still runs, bills or can sign in.
 Follow the project's own upkeep and teardown notes where it has them; the rules in bold hold either way.
-How a scheduled job is written is `run-unattended`'s, where it is hosted `deploy-project`'s, and anything new built on it starts in `plan-project`.
 
 ## Work from the record
 
 **Work from `DEPENDENCIES.md`, never from memory**, for an upkeep round and a mend as much as for a teardown.
 Without one, build the list first from the repository, its workflows, each host's own listing, the keychain and the scheduler, and show it before removing anything.
-Rotating a credential at its issuer is the owner's step.
 
 ## Keep it running
 

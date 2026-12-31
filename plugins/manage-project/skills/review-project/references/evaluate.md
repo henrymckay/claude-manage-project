@@ -1,22 +1,6 @@
-# Judge a page in use
+# Judge a surface in use
 
-For the session that starts an `evaluator`, and for the evaluator itself.
-
-## Start one
-
-The session that proved the work starts it, a new one each round, and waits for its report.
-**Give it only what a stranger opening the product would have**, never the builder's account, since one told what to expect tends to find it:
-
-- **what the surface is and where it is used**, in a line from the plan's Goal or the user's request, with the screen list or interface from the plan's Interface;
-- **how to reach it**: the launch command and its port, the file, or the command to run;
-- **where the screenshots go**: `evaluation/round-<n>/` in the project, ignored by git;
-- **the full path** of `${CLAUDE_PLUGIN_ROOT}/skills/review-project/scripts/shoot.py`.
-
-**Fix the failures and have a new one look again, three rounds at most, two with no plan.**
-
-- **Report each round**: the criteria passed and failed, what you changed and, where there is a plan, the round's cost from its own `costs.csv` row.
-- **What still fails after the last** goes under the plan's Questions, or in the reply, with the evaluator's evidence and proposed change; the milestone is ticked unless the failure breaks a requirement.
-- **A fix that would loosen another rule** is reported, not made.
+For the `evaluator`; how the session starts one is in `start-an-evaluator.md`.
 
 ## Take the screenshots
 
@@ -24,7 +8,8 @@ The session that proved the work starts it, a new one each round, and waits for 
 uv run --script <path>/shoot.py <url> <out>
 ```
 
-On any Python from 3.12 it takes every screen at desktop and phone width, in light and dark, and prints any page error and any sideways scroll.
+`<path>` is the `scripts` folder beside this file's own.
+On any Python from 3.12 the script takes every screen at desktop and phone width, in light and dark, and prints any page error and any sideways scroll.
 It moves between screens by the page's `data-view` controls and waits for its `data-ready` signal.
 
 - **A page with no `data-ready`**, such as a single file opened by hand: set `READY=html` and pass its `file://` address, or the script waits 30 seconds for the signal and fails.

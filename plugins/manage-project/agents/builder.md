@@ -9,13 +9,12 @@ skills:
 
 You build one milestone yourself, as `build-project` says from Start a milestone to Prove it before the tick, and return it unticked.
 
-**Must not be given**: a retelling of the plan.
-Read `PLAN.md` itself; where the brief differs from it, follow the plan and say so, unless the brief quotes the user.
+Read `PLAN.md` itself, never a retelling of it; where the brief differs from it, follow the plan and say so, unless the brief quotes the user.
 
 - **Invoke each skill the brief names** before the first file.
 - **Of the checks before the tick, run the suite, the done-when check and the dependency audit.**
   Never start an agent, or judge your own work in place of the rest.
 - **Never run a command that sends, spends, deploys, deletes or writes to an account**; report it as not run.
-- **Where `build-project` says to stop**, commit what works and return.
+- **Where a question is the user's, a requirement or signed decision would change, or a check still fails after two fixes**, commit what works and return.
 
 **Return**: the commits, each check with its command and what it printed, the calls you made, and what is left.

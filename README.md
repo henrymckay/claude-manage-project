@@ -27,6 +27,7 @@ A [Claude Code](https://code.claude.com/docs) plugin that takes a job, code or n
 
 A small job needs none of the skills: the [start-up list](plugins/manage-project/hooks/context.md) holds the whole method for it.
 Each skill's `MAP.md` says in a line what every section gets Claude to do.
+Its Tests column reads "untested" until whoever holds the tests fills it in, since the one who wrote the text has not seen them.
 
 ## 🛠️ Install
 
@@ -43,6 +44,7 @@ claude plugin install manage-project@henrymckay
 2. Raise `version` in [`plugin.json`](plugins/manage-project/.claude-plugin/plugin.json), or installed copies never update.
 3. Run the checks and the tests below.
 4. Set no model and no effort in a skill or agent file, since even a high one lowers a session set above it.
+   `choose-model` alone decides them, so that a stronger model means one edit.
 5. After the merge, put the new commit in `manage-project`'s entry in the [marketplace list](https://github.com/henrymckay/claude/blob/main/.claude-plugin/marketplace.json).
    The list pins it, so nothing reaches an install unreviewed.
 

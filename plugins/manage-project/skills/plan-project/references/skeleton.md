@@ -16,7 +16,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 <Its core in one sentence, then the problem, who has it, and what done looks like as something observable.>
 
-**Who does what** — <the user, this session, another: only where more than one has a part.>
+**Who does what** — <the user, this session, another, an agent: only where more than one has a part.>
 
 ### Terms
 
@@ -105,7 +105,6 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 ````
 
 **The start-up script reads this form**: the sentence under the title, the Who does what line, the headings Milestones, Questions and Assumptions, and each item's box or bold ID.
-Change one here and change `hooks/where-it-stands.sh` and `hooks/unreviewed.sh` with it.
 
 ## Fill in the parts
 

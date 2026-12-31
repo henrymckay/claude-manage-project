@@ -1,6 +1,6 @@
 # Plan work that is not code
 
-A claim, an application, an event, a letter that matters or a comparison to act on takes this path and, of `SKILL.md`, only the sections named here; open those, or another skill, only where a step leaves a question.
+A claim, a dispute, an application, an event, or a letter or comparison as hard to take back takes this path and, of `SKILL.md`, only the sections named here; open those, or another skill, only where a step leaves a question.
 It aims for what an expert in the subject would sign, proved right before anyone acts on it.
 
 1. **Settle what is wanted and learn the subject** (Settle what is wanted; Learn the subject), reusing the official form, the provider's own calculator or last year's version.
@@ -9,8 +9,8 @@ It aims for what an expert in the subject would sign, proved right before anyone
    Where sources clash, write down both values, the one used and why that source governs, and tell the user where it changes the result.
 4. **Choose the checks before calling it done** (Choose the checks): a total worked out a second way, a figure read again from its source, the finished form held against the provider's own checklist.
 5. **Have it challenged first only where a step cannot be undone, or commits far more than the work costs** (Have it challenged).
-6. **Have the `reviewer` agent read the finished work before it is sent or acted on**, however short, wherever it commits the user.
-7. **Leave the plan file so that a later session can carry on from it alone**: what is done, what is open and the next step with its date; in a line, what was checked and how it came out; for sizeable work, what it cost; and what the user now depends on or has set up (an account, a booking, a subscription, a standing instruction), each with how it is cancelled or undone.
+6. **Have the `reviewer` agent read the finished work before it is sent or acted on**, however short, wherever it commits the user, and report it in two lines: what was found and changed, and what they must settle.
+7. **Leave the plan file so that a later session can carry on from it alone**: what is done, what is open and the next step with its date; in a line, what was checked and how it came out; for long work, what it cost; and what the user now depends on or has set up (an account, a booking, a subscription, a standing instruction), each with how it is cancelled or undone.
 
-Sending, filing, booking and paying are outward actions, and each waits for the user's yes (`secure-project`, Hold these in every session).
+Sending, filing, booking and paying are outward actions, and each waits for the user's yes.
 A part that is code, or will be run again, is sized like any other job.

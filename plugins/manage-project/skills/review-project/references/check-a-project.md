@@ -25,8 +25,7 @@ The session meanwhile hunts for bugs and runs the security review, so leave both
 - **Every requirement is built**, and cited by a check in Verification; one nothing cites is unbuilt until shown otherwise.
 - **Every decision is honoured**, and nothing in Not yet has been built.
 - **Every ticked milestone is true**: run its check, and name one that fails, to be unticked.
-- **Nothing unasked is there**: a feature, option or file no requirement names, code nothing runs, and structure built ahead of its requirement, but for a name, key or parameter a decision records as held open.
-- **It is in one style**: a second beside the project's own is a finding.
+- **No structure is built ahead of its requirement**, but for a name, key or parameter a decision records as held open.
 - **Open holds nothing stale**: no assumption the code has settled, no question already answered.
 
 ## Run it
@@ -54,4 +53,4 @@ The session meanwhile hunts for bugs and runs the security review, so leave both
 - **`DEPENDENCIES.md` is true**: it lists every secret the code, its workflows and its settings read, every host, every tool the README's setup installs, and every connector, plugin, skill and language server relied on, and nothing that has gone.
   Each plugin is at the version `claude plugin list` now shows, and was vetted.
 - **Each account's running cost and usage**, read again from the provider and never from the plan, is inside the tier the plan relied on; a service near or past its limit is a finding.
-- **The last row of `verification.csv` for each check agrees with this review's own run**, which the session appends with the stage `review`, an upkeep round's too, with any change to `DEPENDENCIES.md`.
+- **The last row of `verification.csv` for each check agrees with this review's own run**, which the session appends with the stage `review`, with any change to `DEPENDENCIES.md`.

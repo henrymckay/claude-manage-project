@@ -1,9 +1,8 @@
 # Clear up after a project
 
-Where this touches a file that ships, run that file's checks again.
+In a build the acceptance run follows and proves what is left; anywhere else, where this touches a file that ships, run that file's checks again.
 
-- **Work from a note**: keep throwaway files in the session's own temporary folder, and note anything made outside it as it is made (a branch, a worktree, a process, a test table, an installed tool, a memory note).
-- **Delete only what that note, a commit or a process's own start shows Claude made for this project**; list the rest, each with the command that would remove it.
+- **Delete only what the note the build kept (`build-project`, Build it), a commit or a process's own start shows Claude made for this project**; list the rest, each with the command that would remove it.
   With nobody present only list whatever is in doubt.
 - **Take out dead work**: code, options, files and packages the finished version no longer uses, and tries that were given up.
 - **Delete Claude's own branches and worktrees once the host shows them merged**, the local branch first, with git's safe delete, then the host's copy; list an unmerged one, and in a cloud session, which cannot delete the host's copy, that too.

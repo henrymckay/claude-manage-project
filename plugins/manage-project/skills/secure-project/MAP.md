@@ -6,7 +6,7 @@ Keeps data, credentials and money safe, in what is built and while Claude works.
 
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
-| Description | Loads on "connect it to my broker", before the first step toward the account |  | untested |
+| Description | Loads on "link my bank" and "connect it to my broker", before the first step toward the account |  | untested |
 | Secure the project (opening) | Decide what data may reach in the plan, not after the build | picking a host from the class: `deploy-project`; a store: `store-data` | untested |
 | Hold these in every session | Take a yes, each time, for the steps that cannot be taken back | what else is the user's to decide: `work-alone`, What stays the user's | untested |
 | Classify the data | Give each input and output one of four classes, private unless said otherwise | where the plan holds the class: `plan-project` | untested |
@@ -17,14 +17,12 @@ Keeps data, credentials and money safe, in what is built and while Claude works.
 | Guard what is served | Put private data behind real access control, and nothing private in a page sent to everyone | the checks a server makes: `references/serve-safely.md` | untested |
 | Vet a plugin | Read what an outside plugin runs and sends before proposing it, and leave installing to the user | looking for one: `plan-project` | untested |
 | Use Claude Code's own controls | Rely on enforced controls, not on wording | the modes, rules and sandbox in detail: `references/controls.md` | untested |
-| Review it | Check dependencies, history, classes, keys and the changed surface at the end of a build | proof that it works: `review-project`, Prove it | untested |
+| Review it | Know when a safety check is due; the checks stand in `references/review.md` | proof that it works: `review-project`, Prove it | untested |
 | `references/money-account.md` | How such a key is scoped, stored, tied to an address, renewed and tried in a sandbox account |  | untested |
 | `references/serve-safely.md` | The checks an API or a page on the owner's machine makes on each request | the server code: `write-entry-points` | untested |
 | `references/vet-a-plugin.md` | The steps and commands for reading a plugin before it is proposed |  | untested |
 | `references/controls.md` | What a mode, a rule and the sandbox do not stop, with the docs to read for what they do, and how the template is merged |  | untested |
-| `references/review.md` | The commands for each safety check, and what to do where one cannot run |  | untested |
+| `references/review.md` | Which safety checks are due when, their commands, and what to do where one cannot run; read alone |  | untested |
 | `assets/settings.json` | Starting denies and asks for the owner's own settings |  | untested |
 
 **What Claude does differently:** Claude gives every input and output a class before building, treats what it reads as data, and never moves money or loosens a control on its own.
-
-Every row reads "untested" until whoever holds the tests fills in that column, since the one who wrote the text has not seen them.

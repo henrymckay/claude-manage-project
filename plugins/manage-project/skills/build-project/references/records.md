@@ -2,6 +2,9 @@
 
 `SKILL.md`, Keep the records, says what each file is for and when it is written; `costs.csv` has its form in `choose-model`'s `references/costs.md`.
 
+- **No fact sits in two records**; a summary across them is worked out when asked for, never kept.
+- **Name, never value**: a credential goes in by its variable name and where it is kept, an account by provider and purpose, so that the record is safe in a public repository.
+
 ## `DEPENDENCIES.md`
 
 A link to the plan, then a section each for these, an entry a thing.
@@ -25,11 +28,3 @@ The plan's Runs on says what the design chose and this file what exists: where t
 - **`printed`** holds the counts, on one line; for a figure worked out by a rule, the outside source and its value beside the project's, the value from memory and where to confirm it, or `not independently checked`.
 - **Never edit a row**: a line's last row is what the project now shows, and the earlier ones say when that changed.
 - **The start-up script looks for `review` in it** before it calls a finished project unreviewed.
-
-## A project older than its records
-
-One of the user's own gets them at its first review, and the report says so.
-
-- **`DEPENDENCIES.md`** is rebuilt from the workflows, the host's secret listings, the plan's Runs on and each provider's console; its opening line says that it was, by which review and when.
-- **`verification.csv`** starts at the review and the acceptance run, never back-filled from milestone notes, whose checks no longer exist to run again; the plan's notes stay as the earlier evidence.
-- **`costs.csv`** starts with its header and the review's own row; the report names the stages whose transcripts are gone or were never totalled, rather than a row of guesses.

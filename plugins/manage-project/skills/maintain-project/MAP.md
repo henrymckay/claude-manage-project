@@ -12,9 +12,7 @@ Looks after what is live, from its first real run until nothing of it is left st
 | Keep it running | Watch the real trigger fire and the real message arrive before saying "live", then see that something starts each upkeep round | what a round does: `references/upkeep.md` | untested |
 | Mend or undo a failure | Put the last good version back first where people are hurt, find the cause, and let the owner's merge deploy the fix | mending a fault's siblings: `review-project`, Fix what it found | untested |
 | Agree what goes and what stays | Settle in one yes what comes down, and take a separate yes for each step that cannot be undone | the list of steps always confirmed: `secure-project`, Hold these in every session | untested |
-| `references/upkeep.md` | What one upkeep round checks, updates and acts on | whether releases are current: `review-project`, `references/check-a-project.md` | untested |
+| `references/upkeep.md` | What one upkeep round checks, updates, acts on and records | whether releases are current: `review-project`, `references/check-a-project.md` | untested |
 | `references/take-down.md` | Stop, take offline, archive, delete, revoke, close, each proved by a command | clearing up after a build: `review-project`, Clear up | untested |
 
 **What Claude does differently:** Claude calls nothing live until its own trigger has fired, never mends a live thing by hand, and proves each removal with a command.
-
-Every row reads "untested" until whoever holds the tests fills in that column, since the one who wrote the text has not seen them.

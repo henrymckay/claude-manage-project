@@ -38,12 +38,3 @@ Some failures print nothing: a session given two repositories, or a thread in a 
 - **Keep secrets from the branch's CI**: GitHub withholds them only from a workflow triggered from a fork, so one the session edits runs on its own branch with the repository's secrets.
   Put a deploy's in a GitHub environment whose deployment branches allow the default branch alone; on GitHub Free those exist for public repositories only (docs.github.com, Deployments and environments, 2026-12-31).
 - **Put the CI workflow on the default branch before the first run**, so that CI runs what the owner wrote.
-
-## Read the branch
-
-The owner reads these first, against the default branch; for a first build, the whole workflow:
-
-- `.github/workflows/`;
-- tests removed, skipped or loosened;
-- coverage and other thresholds, and tool configuration;
-- `.claude/`, `CLAUDE.md`, `.pre-commit-config.yaml` and the build files, which run on their machine, or in CI with its secrets, once the branch is checked out or pushed.
