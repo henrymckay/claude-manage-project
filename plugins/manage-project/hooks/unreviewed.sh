@@ -16,7 +16,7 @@ recent() { tail -c 4000000 "$said" | grep -E '"type":"tool_use"' | grep -qE "$1"
 case "$session" in '' | *[!A-Za-z0-9_-]*) exit 0 ;; esac
 [ -L "$base/$session.unreviewed" ] && exit 0
 event '"stop_hook_active":true|"background_tasks":\[[^]]' && exit 0
-event '[Uu]nreviewed|[Nn]ot (been )?reviewed|[Nn]o review( (was|has|ran|yet)|[^ a-z])' && exit 0
+event '[Uu]nreviewed|[Nn]ot (been )?reviewed|[Nn]o review(er)?( (of|was|has|ran|yet)|[^ a-z])' && exit 0
 [ -f "$said" ] && recent 'PLAN\.md.*\[[xX]\]|\[[xX]\].*PLAN\.md' || exit 0
 plan=$(find_plan) && ! reviewed "$plan" || exit 0
 grep -qE '^- \[[xX]\] \*\*M[0-9]' "$plan" || exit 0

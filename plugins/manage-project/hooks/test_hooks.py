@@ -191,6 +191,10 @@ def test_when_eight_stops_race_then_one_speaks(session: _Session) -> None:
             {"last_assistant_message": "Finished; no review was made."},
             id="says so in other words",
         ),
+        pytest.param({"last_assistant_message": "No reviewer ran."}, id="no reviewer"),
+        pytest.param(
+            {"last_assistant_message": "No review of this was made."}, id="no review of"
+        ),
         pytest.param({"session_id": "../../etc"}, id="session not a plain id"),
         pytest.param({"transcript_path": "/none.jsonl"}, id="no transcript"),
     ],
