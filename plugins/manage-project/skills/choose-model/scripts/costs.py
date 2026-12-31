@@ -97,20 +97,6 @@ def _fail(reason: str) -> typing.NoReturn:
     raise SystemExit(_UNKNOWN)
 
 
-def _find_root(agent: str, *, parents: collections.abc.Mapping[str, str]) -> str:
-    """Return the top-level subagent a nested one was spawned under.
-
-    :param agent: The subagent's id, or the empty id of the session itself.
-    :param parents: Each subagent's parent, empty for one the session spawned.
-    :returns: The id of the stage the subagent belongs to.
-    """
-    seen = {agent}
-    while parents.get(agent, "") and parents[agent] not in seen:
-        agent = parents[agent]
-        seen.add(agent)
-    return agent
-
-
 def _find_transcript(
     cwd: pathlib.Path, *, projects: pathlib.Path, session: str
 ) -> pathlib.Path | None:
@@ -125,35 +111,24 @@ def _find_transcript(
     :param session: The running session's id, empty where it is not known.
     :returns: The transcript, or None where there is none.
     """
-    files = (
-        projects.glob("*/*.jsonl")
-        if session
-        else (projects / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))).glob("*.jsonl")
-    )
-    return max(
-        (file for file in files if not session or file.stem == session),
-        key=lambda file: file.stat().st_mtime,
-        default=None,
-    )
+    folder = "*" if session else re.sub(r"[^A-Za-z0-9]", "-", str(cwd))
+    files = projects.glob(f"{folder}/{session or '*'}.jsonl")
+    return max(files, key=lambda file: file.stat().st_mtime, default=None)
 
 
-def _is_under(
-    agent: str, *, ancestor: str, parents: collections.abc.Mapping[str, str]
-) -> bool:
-    """Return whether a subagent is the ancestor or was spawned beneath it.
+def _list_lineage(
+    agent: str, *, parents: collections.abc.Mapping[str, str]
+) -> list[str]:
+    """Return a subagent and those it was spawned under, nearest first.
 
-    :param agent: The subagent's id.
-    :param ancestor: The id of the subagent whose stage is wanted.
+    :param agent: The subagent's id, or the empty id of the session itself.
     :param parents: Each subagent's parent, empty for one the session spawned.
-    :returns: True where the ancestor is the subagent or one of its parents.
+    :returns: The ids, the last one the stage the subagent belongs to.
     """
-    seen: set[str] = set()
-    while agent and agent not in seen:
-        if agent == ancestor:
-            return True
-        seen.add(agent)
-        agent = parents.get(agent, "")
-    return False
+    lineage = [agent]
+    while (parent := parents.get(lineage[-1], "")) and parent not in lineage:
+        lineage.append(parent)
+    return lineage
 
 
 def _parse_message(
@@ -473,13 +448,14 @@ def total_session(
             wanted: [
                 t
                 for t in transcripts
-                if _is_under(t.agent, ancestor=wanted, parents=parents)
+                if wanted in _list_lineage(t.agent, parents=parents)
             ]
         }
     else:
         stages = collections.defaultdict(list)
         for transcript in transcripts:
-            stages[_find_root(transcript.agent, parents=parents)].append(transcript)
+            root = _list_lineage(transcript.agent, parents=parents)[-1]
+            stages[root].append(transcript)
     rows = [
         row
         for root, members in stages.items()
