@@ -172,6 +172,9 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D213** *(proposed)* One reminder a session, when a plan's last milestone is ticked and nothing shows a review, over the rule alone; silent wherever it cannot tell.
 - **D143** One thorough review by fresh agents at a build's end, and at a milestone only for money, a credential, private data leaving the machine or what cannot be undone.
 - **D144** Planning is done in the session, and plan mode is skipped with nobody present.
+- **D218** *(proposed; narrows D58, D143 and D155)* Finished work gets one fresh reader, once: the `evaluator` for a screen, whose figures it checks too, else the `reviewer`; both, with more besides, only where it is deployed, scheduled, holds a credential or is too big for one. The session proves the fixes and later changes itself, and a new reader comes only before a step nobody can take back or where a change adds a surface, a rule for figures or an audience. This over a reader at each milestone, for each fix and for three rounds of a page: about half of what the new version cost beyond plain Claude, and no fewer serious faults (one run a side).
+- **D219** *(proposed)* A thing that will be used again is tried over its next few uses, slips and corrected inputs included, before it is called done, by its maker and its reader, over proving the first use alone; all five versions of one tool, plain Claude's included, went wrong in the weeks after it.
+- **D220** *(proposed)* Before building something meant to do better than what is there, a dear test of it included, what is there is tried on a rough version of the job, and what was spent is no reason to keep what that shows is not needed; the owner's correction, 2026-12-31.
 - **D151** *(proposed)* Projects that are not code take a light path: a short plan, sources, an independent check, a record.
 - **D153** *(delegated)* Better ideas are listed, never built unasked.
 - **D155** *(delegated)* A small job reports its dependencies in one line and its cost only if asked or limited; a middle one, a few places, one letter or document, or a page or tool whose data stays on its one user's machine, gets a few lines of plan and one fresh reader; a project keeps the records, code or not.
@@ -259,7 +262,7 @@ Never cut: the comparison of old rules with new, a safety case.
 
 ### Questions
 
-None to answer before M7, since the owner asked for the work to run to their review; what it settles first is D211 to D216, then every other decision marked *(proposed)*.
+None to answer before M7, since the owner asked for the work to run to their review; what it settles first is D203 and D211 to D220, then every other decision marked *(proposed)*.
 
 ### Ideas
 
