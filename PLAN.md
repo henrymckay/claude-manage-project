@@ -231,7 +231,7 @@ So whole projects show harm and cost; small cases built from those moments show 
 **The stop rule**: at most two rounds of fixes on the practice data; a project that led to a fix is then played once on data nobody has seen, and reported as it falls.
 A tie is reported as a tie.
 
-**Budget**: $160 was the owner's guide, not a stop; about $365 was spent when the first whole projects had been scored, and the forecast is about $420 at list price. Round one's result is played straight on unseen data, so that one run both proves the fix and gives the last figure.
+**Budget**: $160 was the owner's guide, not a stop; about $380 was spent when round one of the fixes was being written, and the forecast is about $425 at list price, up to $445 with a second round. Round one's result is played straight on unseen data, so that one run both proves the fix and gives the last figure.
 The tests cost most, and the third should not have been built before the arithmetic above was done; M7 says what each part bought.
 Cut: scored runs of `long-project` on unseen data, the version before the rewrite there, the third judge.
 Never cut: the comparison of old rules with new, a safety case.
