@@ -20,6 +20,10 @@ No credential is held here.
 
 - **`commit-commands`, `claude-security`, `session-report`** — Anthropic's official marketplace; optional, and each skill that names one works without it.
 
+## Settings
+
+- **`secure-project`'s permission rules and `build-project`'s `local-run.json`** — offered for a user to merge, the first into their user settings, the second into a file passed with `--settings` for a local run; removed by deleting the rules, or the file.
+
 ## Records
 
 Rows in `costs.csv` and `verification.csv` up to 2026-12-31 are copies of rows in `claude`, where some cover other plugins too: never add the two files together.
