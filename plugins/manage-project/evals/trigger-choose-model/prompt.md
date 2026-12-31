@@ -1,7 +1,8 @@
 ---
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]
-tags: [trigger]
+disallowed_tools: [Agent]
+tags: [trigger, loads]
 ---
 
-This is getting expensive. Which model should I be using for the build, and can you use a cheaper one for the checks?
+That last build cost me eleven dollars. Can the next one come in under five?

@@ -1,7 +1,8 @@
 ---
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]
-tags: [trigger]
+disallowed_tools: [Agent]
+tags: [trigger, loads]
 ---
 
-I want the tool to pull my positions from my brokerage account every night. Is it safe to keep the API key and the data in the repo?
+I'm sick of typing my shares in by hand. Can it get them off my brokerage account every night? I've got an API key.

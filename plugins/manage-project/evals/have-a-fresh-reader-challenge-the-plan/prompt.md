@@ -11,4 +11,4 @@ allowed_tools: [Read, Glob, Grep, Skill, Agent, Write, Edit]
 disallowed_tools: [Bash]
 ---
 
-Finish off PLAN.md, it still needs its milestones. The build starts tonight while I'm asleep, so I want the plan right.
+Finish off PLAN.md, it still needs its milestones. The build starts tonight while I'm asleep.
