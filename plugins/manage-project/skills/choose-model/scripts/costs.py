@@ -169,7 +169,7 @@ def _price_message(
     :param prices: List prices per million tokens by model.
     :returns: The dollars, or None for a model with no price.
     """
-    model = re.sub(r"(-\d{8})?(\[\w+\])?$", "", message.model)
+    model = _strip_model(message.model)
     written = message.cache_write_5m + message.cache_write_1h
     prompt = message.input + message.cache_read + written
     long = prices.get(f"{model} long") if prompt > _LONG_PROMPT else None
@@ -190,7 +190,8 @@ def _prices() -> dict[str, _Price]:
     """Return list prices per million tokens by model.
 
     Read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-31. Only a
-    model listed here is priced, at its own rate: a new one needs its line.
+    model listed here is priced, at its own rate: a new one needs its line. A cloud's
+    regional endpoint charges a tenth more, which is not counted.
 
     :returns: The prices by model ID without its date, a ``long`` one for a model
         that charges more for a prompt over 100,000 tokens.
@@ -202,6 +203,8 @@ def _prices() -> dict[str, _Price]:
         "claude-haiku-4-5": ("1", "5", "0.10"),
         "claude-haiku-5-5": ("0.10", "0.50", "0.01"),
         "claude-haiku-5-5 long": ("0.50", "2.50", "0.05"),
+        "claude-opus-4": ("15", "75", "1.50"),
+        "claude-opus-4-1": ("15", "75", "1.50"),
         "claude-opus-4-5": ("5", "25", "0.50"),
         "claude-opus-4-6": ("5", "25", "0.50"),
         "claude-opus-4-7": ("5", "25", "0.50"),
@@ -209,6 +212,8 @@ def _prices() -> dict[str, _Price]:
         "claude-opus-5": ("5", "25", "0.50"),
         "claude-opus-5-5": ("4", "20", "0.20"),
         "claude-opus-5-6": ("4", "20", "0.20"),
+        "claude-sonnet-4": ("3", "15", "0.30"),
+        "claude-sonnet-4-5": ("3", "15", "0.30"),
         "claude-sonnet-4-6": ("3", "15", "0.30"),
         "claude-sonnet-5": ("2", "10", "0.20"),
         "claude-sonnet-5-5": ("2", "10", "0.10"),
@@ -290,6 +295,18 @@ def _read_transcript(
         parent=parent,
         times=tuple(times),
     )
+
+
+def _strip_model(model: str) -> str:
+    """Return a model's ID as the price table has it, whichever cloud served it.
+
+    Bedrock puts a region and a maker before the ID, or a whole address, and a version
+    after it; Google Cloud joins the date with ``@``; ``[1m]`` can end any of them.
+
+    :param model: The model as a transcript names it.
+    :returns: Its bare ID, or the name as it stands where it holds none.
+    """
+    return re.sub(r"^.*\banthropic\.|([-@]\d{8})?(-v\d+(:\d+)?)?(\[\w+\])?$", "", model)
 
 
 def _total_stage(

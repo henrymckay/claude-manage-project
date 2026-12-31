@@ -168,6 +168,23 @@ def mixed(tmp_path: pathlib.Path) -> pathlib.Path:
         pytest.param("claude-haiku-4-5-20251001", "2.35", id="with its date"),
         pytest.param("claude-haiku-5-5", "1.18", id="long prompt"),
         pytest.param("claude-opus-9", "", id="unknown, though its family is priced"),
+        pytest.param("global.anthropic.claude-opus-5-6", "9.20", id="Bedrock"),
+        pytest.param(
+            "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+            "7.05",
+            id="Bedrock, with its date and version",
+        ),
+        pytest.param(
+            "arn:aws:bedrock:us-east-2:1:inference-profile/us.anthropic.claude-opus-5-6",
+            "9.20",
+            id="Bedrock, by its address",
+        ),
+        pytest.param(
+            "arn:aws:bedrock:us-east-2:1:application-inference-profile/ours",
+            "",
+            id="Bedrock, by an address that names no model",
+        ),
+        pytest.param("claude-haiku-4-5@20251001", "2.35", id="Google Cloud"),
     ],
 )
 def test_when_model_priced_then_only_its_own_rate_used(
