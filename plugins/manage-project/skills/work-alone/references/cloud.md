@@ -2,9 +2,10 @@
 
 The owner's set-up, done once before the first such run; `leave.md` says what the run is given and what it brings back.
 How a session starts, what machine it gets and what that can reach move with each release: read code.claude.com/docs/en/claude-code-on-the-web.md and cloud-environments.md first.
+What this page says of them was read there on 2026-12-31.
 By default nothing of the owner's machine is in reach; a computer connected to the session is.
 It counts against the subscription's usage limits and has no spend cap of its own, so check spend during the run (`choose-model`'s `references/costs.md`).
-Scheduled tasks are a research preview, and their runs start in auto mode, which "does not guarantee safety" (code.claude.com/docs/en/routines.md).
+Scheduled tasks are a research preview, and their runs start in auto mode, which "does not guarantee safety" (routines.md and permission-modes.md there).
 
 ## Load the plugins from a reviewed commit
 
@@ -18,14 +19,14 @@ A run nobody watches gets them from a pinned commit, by a start-up hook, since a
    A plugin listed from a repository of its own needs a full SHA in that list too, or the hook refuses it.
 3. **Move the pin only after reading the diff between the two commits**, since the plugins' hooks run as commands in every session.
 
-On a failed step the hook puts back what it changed and prints a line telling the session to stop.
+On a failed step the hook puts back what it changed and prints a line telling the session to stop (tried on a machine, not yet in a cloud session).
 Some failures print nothing: a session given two repositories, or a thread in a claude.ai project, runs no hook from the repository at all, and a plugin that installs may still not load in that session; hence the prompt's opening line in `leave.md`.
 
 ## Protect the default branch
 
 - **Use the form that binds the session**: a ruleset with an empty bypass list, or a classic rule with "Do not allow bypassing the above settings".
   GitHub applies a rule to the access the owner connected, and a classic rule exempts administrators by default.
-- **It needs a public repository, or a paid GitHub plan for a private one.**
+- **It needs a public repository, or a paid GitHub plan for a private one** (docs.github.com, 2026-12-31).
 - **It stops a direct push, not a pull request the session opens and merges itself**: only auto mode's default block on merging an unapproved one stands against that.
   The session's git proxy refuses tags and branch deletions, but limits no branch a push updates (cloud-environments.md, GitHub proxy).
 - **Before the first run, have one push to the default branch from a cloud session refused**, and record it in `DEPENDENCIES.md`.

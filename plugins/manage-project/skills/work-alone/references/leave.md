@@ -11,12 +11,11 @@ Say of each safeguard whether it is enforced, a text the session follows or a st
 
 ## Agree what it may touch
 
-**In one message, before they leave, name what the run will read, call and add, and wait for the yes**: each piece of data and each read-only key, the hosts, the one schedule, and what could stall it (a permission prompt, a sleeping machine).
+**In one message, before they leave, name what the run will read, call and add beyond what they gave or ordered in this session, and wait for the yes**: each piece of data and each read-only key, the hosts, the one schedule, and what could stall it (a permission prompt, a sleeping machine).
 
 - **That yes covers those things and nothing else**: never a key to an account with money in it or one that can write, and no other outward action.
-- **It is the one thing that widens the run's reach.**
-  An approval written in the prompt or the plan does not, whatever it says, since nothing checks it.
-- **With no yes, build on made-up data** and leave those steps for the owner.
+- **Only that yes, and what they typed in this session, widen the run's reach** (`SKILL.md`, Know who is there).
+- **For data they neither gave nor agreed to, build on made-up rows**, and leave those steps for the owner.
 
 ## Give it nothing it could spend, leak or damage
 
@@ -26,7 +25,7 @@ An instruction slipped into something the run reads acts with whatever the run h
 - **A credential for an account with money in it**, as an environment variable or anywhere else.
 - **A second repository**, or `/web-setup`'s token, which reaches every repository the owner's `gh` login can.
 - **A connector**: a scheduled task includes every one on the account by default, writes included, and their traffic skips the network list, so remove each from the task.
-  The template's `mcp__*` deny refuses any that remains, in a session with one repository.
+  The template's `mcp__*` deny refuses any that remains, in a session with one repository (tried on a machine, not yet in a cloud session).
 
 Open every unattended prompt with "stop and say so unless `work-alone` is among your skills", and have the owner check the transcript's skill list before reading the branch; both are text, not a control.
 
@@ -36,8 +35,8 @@ Open every unattended prompt with "stop and say so unless `work-alone` is among 
 
 - **The work comes back as one branch of the project's own repository**, each milestone's branch merged into it and never into the default branch.
   Only text and auto mode's classifier hold the run to that, which is why the default branch is protected.
-- **The report is the batch of questions**, in the order `review-project`, Hand it over, gives, each with a recommended answer: first any requirement a house pick conflicted with, then the rest of what is the user's, then what would otherwise have waited.
-- **A deploy follows the owner's merge**, through the project's own CI on the default branch.
+- **The report is the batch of questions**, in the order `review-project`, Hand it over, gives, each with a recommended answer: first any requirement a skill's default conflicted with, then the rest of what is the user's, then what would otherwise have waited.
+- **A deploy they did not order in this session follows the owner's merge**, through the project's own CI on the default branch.
 
 ## Read the branch
 

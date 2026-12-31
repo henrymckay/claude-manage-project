@@ -33,6 +33,6 @@ Without one, build the list first from the repository, its workflows, each host'
 - **One yes covers the steps that can be undone, together**: a schedule disabled, a service paused, a page taken down that a redeploy restores.
 - **Each step that cannot be undone needs its own yes when it is reached**, naming the thing and what it holds: deleting a store, a bucket, a repository or an account, or revoking a credential.
 - **An account the owner uses for anything else** is never closed.
-- **With nobody present, remove nothing**: the list goes in the report.
+- **With nobody present, remove nothing** but what they ordered in this session and one step undoes: the rest goes in the report as a list.
 
 Read `references/take-down.md` before the first step.
