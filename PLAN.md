@@ -54,7 +54,7 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 
 - **R10 Proves it** — the result is run against its checks, used for real, held against an outside source on the facts that matter and read by a fresh agent; the cause of a failure is found before a fix, and what was not checked is said.
   - Cost: a real run and a second agent per project.
-- **R11 Leaves a record** — the ticked plan, assumptions, results, costs and every dependency with how to remove it, so the work can be undone, run and shut down.
+- **R11 Leaves a record** — the ticked plan, assumptions, results, costs, every dependency with how to remove it, and a clean git history by the owner's conventions, so the work can be reviewed, undone, run and shut down.
   - Cost: three records per project, kept as the work goes.
 - **R12 Cleans up** — no temporary file, dead work, stray branch, running process or stale memory note of its own is left; Claude deletes only what it made for this project and lists the rest.
   - Cost: a last pass, and knowing what it made.
@@ -63,8 +63,8 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 
 - **R13 Stays secure** — data, credentials, money, outside content and anything public or permanent are safe in what it builds and while it works, enforced by Claude Code's own controls.
   - Cost: a class per input and output, and private-data work attended.
-- **R14 Uses git and writes the owner's way** — git conventions, and every written artefact (a README, a plan, a document, a pull request) clear, direct and shaped by its reader.
-  - Cost: a pass over each document as a whole.
+- **R14 Legible** — everything it writes (a README, a plan, a document, a page's words, a pull request) is clear, direct and shaped by its reader, a person or Claude; what the user must read and decide comes first, in plain words and on one screen, and nothing counts as signed that they did not sign.
+  - Cost: a pass over each document as a whole; detail deferred, and decisions standing as proposed until read.
 - **R15 Adds to Claude** — it guides and never boxes in, is never worse than plain Claude, gains from each better model and tool, works with or without the owner's other plugins, and is cheap when unused.
   - Cost: a comparison with plain Claude for each large change.
 
@@ -155,7 +155,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D163** An overnight build on the owner's machine may read only the private data and read-only keys, and add only the schedule, agreed before they left.
 - **D205** *(proposed)* Clean-up reaches only what Claude made for the project; anything else is listed for the user, over a general tidy.
 - **D206** How replies read is left to the user's output style, over a rule here; the plugin says what a hand-over must contain, never its tone or length; the owner, 2026-12-31.
-- **D207** Nothing here states how a Claude model performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and where the current docs name it; the owner, 2026-12-31.
+- **D207** Nothing here states how a Claude model or an effort level performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and the most effort, and where the current docs name them; the owner, 2026-12-31.
 
 ## Delivery
 
