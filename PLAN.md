@@ -228,8 +228,8 @@ Never cut: plain Claude's second run, the comparison of old rules with new, the 
 
 - **A1** "Scale freely" means the design can take the next user, year or source without being redone (R6) — the plain reading beside "fits into its broader context"; if it meant the research, R3 gains a clause.
 - **A2** Work that is not code (a claim, an application, a letter that matters) stays covered — signed before and not withdrawn; dropping it would remove the light path.
-- **A4** Any kind of project is in scope, over the old limit to Python data, command-line, API and dashboard projects with a TypeScript front end or Worker — the owner's "whenever starting a new project"; if wrong, the limit returns to R1.
 - **A3** "Tidy up its memory" means the notes Claude's memory holds about the project — not notes on other projects; wider, and one project's end could lose another's facts.
+- **A4** Any kind of project is in scope, over the old limit to Python data, command-line, API and dashboard projects with a TypeScript front end or Worker — the owner's "whenever starting a new project"; if wrong, the limit returns to R1.
 
 ### Questions
 
