@@ -135,7 +135,7 @@ def test_when_spend_below_limit_then_within_it(session: pathlib.Path) -> None:
     rows = costs.total_session(session)
     assert costs.check_limit(rows, limit=costs.decimal.Decimal(50)) == (
         "within the limit: spent $43.00 of $50.00",
-        False,
+        0,
     )
 
 
@@ -143,23 +143,57 @@ def test_when_spend_equals_limit_then_reached(session: pathlib.Path) -> None:
     rows = costs.total_session(session)
     assert costs.check_limit(rows, limit=costs.decimal.Decimal(43)) == (
         "limit reached: spent $43.00 of $43.00",
-        True,
+        1,
     )
 
 
-def test_when_model_has_no_price_then_limit_line_names_it(
-    tmp_path: pathlib.Path,
-) -> None:
+@pytest.fixture
+def mixed(tmp_path: pathlib.Path) -> pathlib.Path:
     main = tmp_path / "s3.jsonl"
     _write(
         main,
-        [_response("r1", model="other-1", output=0, stamp="2026-11-19T10:00:00Z")],
+        [
+            _response(name, model=name, output=0, stamp="2026-11-19T10:00:00Z")
+            for name in ("claude-opus-5-5", "claude-opus-9")
+        ],
     )
-    rows = costs.total_session(main)
-    assert costs.check_limit(rows, limit=costs.decimal.Decimal(5)) == (
-        "within the limit: spent $0.00 of $5.00, not counting other-1 (no list price)",
-        False,
+    return main
+
+
+@pytest.mark.parametrize(
+    ("model", "dollars"),
+    argvalues=[
+        pytest.param("claude-opus-5-6", "9.20", id="current"),
+        pytest.param("claude-opus-4-8", "11.75", id="older, at its own rate"),
+        pytest.param("claude-haiku-4-5-20251001", "2.35", id="with its date"),
+        pytest.param("claude-haiku-5-5", "1.18", id="long prompt"),
+        pytest.param("claude-opus-9", "", id="unknown, though its family is priced"),
+    ],
+)
+def test_when_model_priced_then_only_its_own_rate_used(
+    dollars: str, model: str, tmp_path: pathlib.Path
+) -> None:
+    main = tmp_path / "s4.jsonl"
+    _write(main, [_response("r1", model=model, output=0, stamp="2026-11-19T10:00Z")])
+    assert [row["dollars"] for row in costs.total_session(main)] == [dollars]
+
+
+def test_when_model_has_no_price_then_limit_not_passed(mixed: pathlib.Path) -> None:
+    rows = costs.total_session(mixed)
+    assert costs.check_limit(rows, limit=costs.decimal.Decimal(50)) == (
+        "unknown, not passed: spent $9.20 of $50.00, "
+        "not counting claude-opus-9 (no list price)",
+        3,
     )
+
+
+def test_when_known_spend_passes_limit_then_reached_though_a_price_is_missing(
+    mixed: pathlib.Path,
+) -> None:
+    _, code = costs.check_limit(
+        costs.total_session(mixed), limit=costs.decimal.Decimal(9)
+    )
+    assert code == 1
 
 
 @pytest.fixture
@@ -232,4 +266,4 @@ def test_when_unknown_agent_selected_then_no_rows(session: pathlib.Path) -> None
 
 
 if __name__ == "__main__":
-    raise SystemExit(pytest.main([__file__, "-q"]))
+    raise SystemExit(pytest.main([__file__, "-q", "-p", "no:cacheprovider"]))
