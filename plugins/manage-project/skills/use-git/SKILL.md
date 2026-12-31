@@ -26,6 +26,7 @@ gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'
 ```
 
 - **Stage by path**, never `git add -A` or `git add .`: another session or tool may have changes in the same tree and index, and a blanket add commits them under your message.
+- **Never commit a secret**: `secure-project`, Keep secrets out, has the hook that stops one and what to do when one is already in the history.
 - **Look at `git log` before amending or resetting**, since `HEAD` may not be the commit you left.
 - **Write the header as a Conventional Commit**: `type(scope): subject`, the scope optional, `!` before the colon for a breaking change (`feat(api)!: drop v1`).
   The types are `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf` and `style`; the subject is imperative, at most 50 characters, with no full stop.
