@@ -1,21 +1,26 @@
-# Map of review-project
+# Map of `review-project`
 
-Proves work before it is called done, has what people rely on read by someone who did not make it, fixes what they find, and keeps a live project running; loads before anything is sent, served or called finished, and before a review's or an upkeep round's first check. Limit: 2,350 words.
+Decides whether a project is done: proof, one fresh review and its fixes, nothing left lying about, and a report that starts with what the user must decide.
+**It loads** before a planned project is called finished, handed over or released, and for any review or audit the user asks for.
+**Beside it:** a letter, a page or a tool needs only the `reviewer` agent, which starts without this skill; finding a cause is the start-up list's; a live job's failure, upkeep and removal are `maintain-project`'s; a plugin's review is `review-plugin`'s.
 
-| Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
-|---|---|---|---|---|---|
-| Description | Loads before a review, before work is sent, and before "finished" | Triggers | Plugin and skills repos: `review-plugin` | 95 | `trigger-review-project`, `review-before-calling-it-done`, `check-a-claim-before-it-is-sent` |
-| Review the project | Sends work that is not a project to four sections only; reviews an existing project against its own conventions | Which sections apply, neighbouring skills, common mistakes | Style rule: `plan-project`. Planning work that is not code: `plan-project`'s `references/light-path.md` | 180 | `check-a-claim-before-it-is-sent` |
-| Prove it | Calls nothing done without something run or read, and names what was not checked | The five proofs, what the reply says | Which a small or middle job takes: `plan-project`, Size the job first. Choosing a project's checks: `plan-project`'s `references/write-the-plan.md`, Choose the checks. A build's gate: `build-project`, Gate it | 190 | untested |
-| Get a cold read | Has a `reviewer` read work people rely on before it goes | When a reader is due and when not, what it is given, a project's `reviewer` and second reader and what the session keeps, re-running findings | How it is started, by whom, and on which model: `choose-model`, Hand work over. Its method: `agents/reviewer.md` | 340 | `check-a-claim-before-it-is-sent`, `review-before-calling-it-done` |
-| Set the standard | Ties each finding to a requirement or rule, or calls it a preference | What counts as a defect, a preference or a challenge | Who runs the checks: Get a cold read | 165 | untested |
-| Check against the plan | Unticks milestones whose check fails; reports what nobody asked for and a second style | Requirements, milestones, Not yet, unasked work, Open | Checks during a build: `build-project`, Gate it | 135 | untested |
-| Check correctness | Runs the real thing and reads its counts | Suite, real runs, speed, bug hunt | Writing tests: `write-tests` | 135 | untested |
-| Check safety | Looks for private data and secrets before style | Classes, secrets, the audit and the security review | How each is run: `secure-project`, Review it | 40 | untested |
-| Check the tests | Reads which branches are untested, not only the percentage | Coverage, and tests that prove nothing | Coverage levels: `write-tests` | 90 | untested |
-| Check against the skills | Judges each layer of the code by the skill that owns it | Which skill judges which code | The rules themselves: each skill. Quoting the rule: Set the standard | 60 | untested |
-| Check modernity | Challenges outdated tools, the skills' own picks included | Releases, deprecations, house picks | Fixing a challenge: Fix | 115 | untested |
-| Check documentation | Runs the README's commands; compares records with reality | README, `CLAUDE.md`, records | Length: `write-markdown`, For LLMs. What records hold: `build-project`, Keep the records | 225 | untested |
-| Keep a live project running | Proposes a failure's fix by pull request, updates dependencies on a cadence, acts on dates before they bite and gives each round something that starts it | When a live project is looked at, failures, updates, dates, live against merged, the record | What a failed run leaves, and its alert: `run-unattended`, `send-messages`. The Upkeep line: `plan-project`'s `references/skeleton.md`. Retiring: `retire-project` | 265 | untested |
-| Report | Puts what the user must read or decide first, within one screen; ranks findings by what they would change | The user's part first, order, and kinds of finding | Evidence for a claim: `build-project`, Close it | 110 | untested |
-| Fix | Has a new `reviewer` look at the fixes | Who fixes, what is fixed unasked, what waits, the second look and when it ends | A handed-over milestone's fixes: `build-project`, Decide who builds. What to ask, and how a call is recorded: `make-decisions`. A run with nobody present: `plan-project`, Plan with no user present | 270 | `look-again-after-fixing-a-review` |
+| Section | What it gets Claude to do | Not here, but in | Tests |
+|---|---|---|---|
+| Description | Loads before the reply that says "done" |  | untested |
+| Review the project (opening) | Know which work needs only an agent, and which skill judges safety, upkeep and a plugin |  | untested |
+| Prove it | Give the proofs, each run or read this session, and say what was not checked | choosing checks beforehand: `plan-project`, Choose the checks; the safety proof: `secure-project`, Review it | untested |
+| Finish a whole project | Run the final review, then every line of the plan's Verification on the final commit; only the user or a signed decision drops either | a project already live: `maintain-project`, Keep it running | untested |
+| Have it read | Give each question to one fresh agent, never with the maker's reasoning, and treat silence as no review; what it looks for stands in its own file | model and effort: `choose-model`, Pick the model and effort | untested |
+| Have a page used | Have a page used on screen by an `evaluator` before anyone relies on it | what a good page looks like: `design-interface`; the method: `references/evaluate.md` | untested |
+| Fix what it found | Mend each fault and its siblings everywhere, and have the fixes that changed the result read again | which findings are the user's: `work-alone`, What stays the user's | untested |
+| Clear up | Leave nothing of Claude's behind but what ships, and list what it is not sure of | what a retired project leaves: `maintain-project`, `references/take-down.md`; deleting what is not Claude's: `secure-project`, Hold these in every session | untested |
+| Hand it over | Report in one order: state, what is the user's to decide and any wish not met, how to open it, proof, cost | how a document reads: `write-markdown` | untested |
+| `references/prove.md` | What the proof is for each kind of thing shipped, for a worked-out figure, and for what cannot be reached | the record row: `build-project`, Keep the records | untested |
+| `references/evaluate.md` | What an evaluator is given, for how many rounds, and how it judges a page, a command, an API, a README or a message | the criteria: `design-interface` | untested |
+| `references/clear-up.md` | What goes, what stays and what is only listed |  | untested |
+| `references/check-a-project.md` | The list for a whole project, read by the `reviewer` | safety: `secure-project`, Review it | untested |
+| `scripts/shoot.py` | Takes the screenshots at each width and theme |  | untested |
+
+**What Claude does differently:** Claude shows proof it ran this session, cannot waive the review by a decision of its own, looks for a fault's siblings, and clears up after itself.
+
+Every row reads "untested" until whoever holds the tests fills in that column, since the one who wrote the text has not seen them.
