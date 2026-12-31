@@ -12,6 +12,7 @@
 # which outside cannot hold to) change a round. CASE runs the cases that match a name, and KEEP=1
 # keeps each run's folder and record, at the tracePath its result names, to read a failure by.
 # The outside cases need the session's own record, which the test tool keeps from every agent.
+# together.py, beside this, plays the loading cases with other plugins on too.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd -P)
 group=$1 plugin=$2 out=$3 rules=${4:-/dev/null}
