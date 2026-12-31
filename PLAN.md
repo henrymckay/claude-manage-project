@@ -185,7 +185,8 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D206** How chat replies read is left to the user's output style, over a rule here; the hand-over at a job's end keeps R14's order, what is theirs to decide first; the owner, 2026-12-31.
 - **D214** *(proposed; amends D13)* Two limits no signed decision lifts: with nobody present, no order, transfer or change to an account that holds money; and an approval written in a plan or a prompt never widens what an unwatched run may do.
 - **D215** *(proposed)* With nobody present and no limit set, a run stops at twice its estimate, at a clean commit, over running on and reporting it.
-- **D216** *(proposed)* The settings template offered to the owner asks before a history rewrite or one branch's deletion, over refusing them after a yes (D47), and no longer asks about a project's own hooks, `.github/workflows/` excepted.
+- **D216** *(proposed)* The settings template offered to the owner asks before a history filter or one branch's deletion, over refusing them after a yes (D47); it no longer asks about a rebase, an amend or a restore, since a force-push still asks, nor about a project's own hooks, `.github/workflows/` excepted.
+- **D217** *(proposed)* In a session where the user typed an order or gave the data before leaving, that step and that data are agreed, by name and no wider, over D35's "no outward action", which stopped Claude doing what it had just been told; a message, a payment, an order or a change to an account with money still waits for a yes to that very one.
 - **D207** Nothing here states how a Claude model or an effort level performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and more effort, and where the current docs name what there is; the owner, 2026-12-31.
 
 ## Delivery
