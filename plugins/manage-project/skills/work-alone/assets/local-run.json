@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__*"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "denyRead": [
+        "~/"
+      ],
+      "allowRead": [
+        "<absolute path of the project>",
+        "<agreed data, read only>"
+      ],
+      "denyWrite": [
+        "/private/tmp/claude-<uid>/-*",
+        "/private/tmp/claude-<uid>/s/*"
+      ]
+    },
+    "network": {
+      "allowedDomains": [
+        "<agreed host>"
+      ]
+    }
+  }
+}
