@@ -11,7 +11,7 @@ Say of each safeguard whether it is enforced, a text the session follows or a st
 
 ## Agree what it may touch
 
-**In one message, before they leave, name what the run will read, call and add beyond what is already agreed (`SKILL.md`, Know who is there) and, unless they want no questions, wait for the yes**: each piece of data and each read-only key, the hosts, the one schedule, and what could stall it (a permission prompt, a sleeping machine).
+**In one message, before they leave, name what the run will read, call and add beyond what is already agreed (`SKILL.md`, Know who is there) and, unless they want no questions, wait for the yes**: each piece of data (on their own machine, this project's earlier conversations too) and each read-only key, the hosts, the one schedule, and what could stall it (a permission prompt, a sleeping machine).
 
 - **That yes covers those things and nothing else**: never a key to an account with money in it or one that can write, and no other outward action; nothing written elsewhere widens it.
 - **For data they neither gave nor agreed to, a build uses made-up rows and a document leaves a marked blank**, and the steps that need the data wait for the owner.
