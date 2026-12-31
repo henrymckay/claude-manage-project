@@ -2,7 +2,7 @@
 
 Decides whether a project is done: proof, one fresh review and its fixes, nothing left lying about, and a report that starts with what the user must decide.
 **It loads** before a planned project is called finished, handed over or released, and for any review or audit the user asks for.
-**Beside it:** a letter, a page or a tool needs only the `reviewer` agent, which starts without this skill; finding a cause is the start-up list's; a live job's failure, upkeep and removal are `maintain-project`'s; a plugin's review is `review-plugin`'s.
+**Beside it:** a page, a letter or a tool needs one agent, `evaluator` for a screen and `reviewer` for the rest, which starts without this skill; finding a cause is the start-up list's; a live job's failure, upkeep and removal are `maintain-project`'s; a plugin's review is `review-plugin`'s.
 
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
@@ -10,8 +10,8 @@ Decides whether a project is done: proof, one fresh review and its fixes, nothin
 | Review the project (opening) | Aim for proof, one fresh review and nothing left lying about |  | untested |
 | Prove it | Give the proofs, each run or read this session, and say what was not checked | choosing checks beforehand: `plan-project`, Choose the checks; the safety proof: `secure-project`, `references/review.md` | untested |
 | Finish a whole project | Review, clear up, run every line of the plan's Verification on the final commit, then report; only the user or a signed decision drops a review or that run | a project already live: `maintain-project`, Keep it running | untested |
-| Have it read | Give each question to one fresh agent, never with the maker's reasoning, and treat silence as no review; what it looks for stands in its own file | model and effort: `choose-model`, Pick the model and effort | untested |
-| Have a page used | Have a page used on screen by an `evaluator` before anyone relies on it | what a good page looks like: `design-interface`; the brief and the rounds: `references/start-an-evaluator.md` | untested |
+| Have it read | Give the work to one fresh reader, never with the maker's reasoning, add `/simplify`, `/code-review` and the long list only where a missed fault would cost more, and treat silence as no review | model and effort: `choose-model`, Pick the model and effort | untested |
+| Have a page used | Have a page used on screen by an `evaluator` before anyone relies on it, once unless it changes; alone for a single page, beside the `reviewer` in a whole project | what a good page looks like: `design-interface`; the brief and the rounds: `references/start-an-evaluator.md` | untested |
 | Fix what it found | Mend each fault and its siblings everywhere, and have the fixes read again, but one that moves no fact, amount or argument | which findings are the user's: `work-alone`, What stays the user's | untested |
 | Clear up | Before the acceptance run, leave nothing of Claude's behind but what ships, and list what it is not sure of | what a retired project leaves: `maintain-project`, `references/take-down.md`; deleting what is not Claude's: `secure-project`, Hold these in every session | untested |
 | Hand it over | Report in one order: state, what is the user's to decide and any wish not met, how to open it, proof, cost | how a document reads: `write-markdown` | untested |

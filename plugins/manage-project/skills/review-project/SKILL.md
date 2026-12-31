@@ -1,7 +1,7 @@
 ---
 name: review-project
 description: >-
-  Finishing a whole project, or reviewing one: proof that it does everything asked, one fresh review and its fixes, leftovers cleared, a report that opens with what the user must decide. Load it before a planned project is called finished, handed over or released, and for any review or audit the user asks for, its fixes included — even if they just say "are we done?" or "is this any good?". One page, letter or tool needs only the reviewer agent. In a plugin repo, load review-plugin first.
+  Finishing a whole project, or reviewing one: proof that it does all that was asked, one fresh review and its fixes, leftovers cleared, a report led by what is the user's to decide. Load it before a planned project is called finished, handed over or released, and for any review or audit, fixes included — even if they just say "are we done?" or "is this any good?". One page, letter or tool needs one agent: evaluator for a screen, reviewer for the rest. In a plugin repo, load review-plugin first.
 ---
 
 # Review the project
@@ -27,7 +27,6 @@ Read `references/prove.md` for such a figure, for a library or content, and for 
 The end goes in this order:
 
 1. **The review**, after the last milestone, and its fixes (the next three sections).
-   On a build large enough to hide a repeat, run `/simplify` before it, so that the reviewers read the code that ships.
 2. **Clear up**, so that the next step proves what is left.
 3. **The acceptance run**: every line of the plan's Verification on the final commit, the Acceptance line last.
    A full-size line that already passed on that same commit is recorded from that run, not run again.
@@ -45,9 +44,12 @@ A project of the user's own that is older than the three record files gets them 
 - **The main session starts it even when told to do the work itself**, which forbids passing the work on whole, not a second reader.
 - **Give it what its description asks for, with the plan and the sources**, never your conclusions, which it would tend to confirm.
   Put the rules in the brief where it may not read the skills' folders; a read that never saw them is reported as partial.
-- **Where the build is deployed, scheduled, holds a credential or is more than one reader can take in**, that one reader also takes `${CLAUDE_SKILL_DIR}/references/check-a-project.md`.
-- **Meanwhile the session hunts for bugs with `/code-review`**, its level typed, or it reuses the last one: the user's, else what a judgement gets; where the whole project is under review it adds `--include-pre-existing`, within any cost limit.
-- **It runs the security review too** (`secure-project`'s `references/review.md`, read alone), in a project that already existed only on what the work changed and what that reaches.
+- **Most builds end with that reader alone**, beside a page's `evaluator` and a security review where one is due.
+- **Where the build is deployed, scheduled, holds a credential or is more than one reader can take in, it also gets**, since a missed fault costs more there than the extra agents:
+  - `/simplify` first, on a build large enough to hide a repeat, so that the reviewers read the code that ships;
+  - `${CLAUDE_SKILL_DIR}/references/check-a-project.md` in the reader's brief;
+  - a hunt for bugs meanwhile by the session with `/code-review`, its level typed, or it reuses the last one: the user's, else what a judgement gets; where the whole project is under review add `--include-pre-existing`, within any cost limit.
+- **The session runs the security review** where `secure-project`'s `references/review.md`, read alone, says one is due; in a project that already existed, it covers only what the work changed and what that reaches.
 - **One agent or tool goes to each question**, never two to one.
 - **Re-run each finding's evidence before you fix or report it** (open the line, run the command, redo the sum), since an agent's mistakes read as confidently as its catches; those of `claude-security` and of `/code-review`'s `ultra` level come already confirmed (code.claude.com/docs/en/code-review.md, 2026-12-31).
 - **Only findings, or "no findings" said outright, show that a reader ran**, and the session, not the reader, writes what a check changes: an untick, a record's row.
@@ -55,7 +57,8 @@ A project of the user's own that is older than the three record files gets them 
 ## Have a page used
 
 **A fresh `evaluator` uses each page or screen before it is shown as finished or put to use**, planned or not, since a builder grading its own page passes what it meant to build.
-It judges use and the `reviewer` facts, and neither stands in for the other.
+A page made on its own needs no other agent.
+In a whole project the `reviewer` judges its facts as well, neither standing in for the other, and a page that passed at its milestone is used again only where what its user sees or does has changed since.
 For each surface no evaluator saw, as most messages, commands and APIs, the reader's brief says so and names `design-interface`, by whose criteria it then judges.
 Read `references/start-an-evaluator.md` before starting one; a change of a few words or one value needs only your own look.
 
@@ -65,7 +68,7 @@ Read `references/start-an-evaluator.md` before starting one; a change of a few w
 A new `builder` may fix what one built.
 Where the user asked only for a review or an audit, report and change nothing.
 
-- **Settle a judgement call or a challenge that has a precedent or is cheap to undo**, and write it down (`build-project`, Write each call down).
+- **Settle a judgement call or a challenge that an earlier answer fits or that is cheap to undo**, and write it down (`build-project`, Write each call down).
   What is the user's (`work-alone`, What stays the user's) waits for their reply to the report.
 - **Commit each fix on its own**, run every check again at the end (in a build the acceptance run is that second run), and bring `PLAN.md` and the README up to date.
 - **Have the fixes read again before anything is called done**, a letter's as much as code's and whoever wrote the review: a new `reviewer` gets the fixes and the findings they answer, never your account of them.

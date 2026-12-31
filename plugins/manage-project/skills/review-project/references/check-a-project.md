@@ -17,7 +17,7 @@ The session meanwhile hunts for bugs and runs the security review, so leave both
 **Give each finding** an ID, its evidence (a file and line, or a command and its output) and the requirement, rule or source it breaks, quoted.
 
 - **One that cites none is a preference**: label it so, or drop it.
-- **A challenge is neither defect nor preference**: a house pick or a recorded decision that evidence shows fits this project badly (a measurement, current docs, a comparable tool, its standing since it was picked).
+- **A challenge is neither defect nor preference**: a skill's default or a recorded decision that evidence shows fits this project badly (a measurement, current docs, a comparable tool, its standing since it was picked).
   Report it with that evidence and a proposed change.
 
 ## Check the work against the plan
@@ -36,13 +36,14 @@ The session meanwhile hunts for bugs and runs the security review, so leave both
 
 ## Check the tests and tools
 
-- **Branch coverage meets both of `write-tests`' levels**, measured with the toolchain's own command: every core branch, and a floor for the whole that only rises.
+- **The whole suite passes**: run all of it once, with coverage and with deprecations as errors (for `pytest`, `-W error::DeprecationWarning` beside the coverage options), and read every failure and warning.
+- **Branch coverage meets both of `write-tests`' levels**, from that run: every core branch, and a floor for the whole that only rises.
   See that the report shows the package's import lines as run before trusting its number, and read which branches are uncovered: a high percentage over tests that assert nothing is a finding.
 - **Each fixture can show the failure its test looks for**, and each library default the project overrides is pinned by a test of its effect.
 - **It uses the latest stable version of its language**, in what it requires and in the syntax that allows.
 - **Its dependencies are at their current releases**: `uv tree --outdated --depth 1` under `uv`, `npm outdated` in each TypeScript package; read the changelog before recommending a major upgrade.
-- **Nothing its makers have retired is in use**: run the suite with deprecations as errors, for `pytest` `uv run pytest -W error::DeprecationWarning`.
-  A tool that only differs from `setup-python`'s house picks, or from their pre-commit revisions, is a finding where those are the project's standard.
+- **Nothing its makers have retired is in use**, which that run shows for its libraries.
+  A tool that only differs from the ones `setup-python` picks, or from their pre-commit revisions, is a finding where those are the project's standard.
 
 ## Check what is written down
 

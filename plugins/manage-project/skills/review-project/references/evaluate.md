@@ -5,7 +5,7 @@ For the `evaluator`; how the session starts one is in `start-an-evaluator.md`.
 ## Take the screenshots
 
 ```bash
-uv run --script <path>/shoot.py <url> <out>
+CHROME="<chrome>" uv run --script <path>/shoot.py <url> <out>
 ```
 
 `<path>` is the `scripts` folder beside this file's own.
@@ -15,13 +15,14 @@ It moves between screens by the page's `data-view` controls and waits for its `d
 - **A page with no `data-ready`**, such as a single file opened by hand: set `READY=html` and pass its `file://` address, or the script waits 30 seconds for the signal and fails.
 - **Light and dark** come from the browser's `color_scheme`, which a page follows by default, so the script never clicks the page's toggle.
 - **Sideways scroll** is measured (`scrollWidth` against the window), since a full-page screenshot hides a page wider than the phone.
-- **Playwright's headless shell goes in the project**, in a git-ignored folder, so that nothing lands in the user's caches or updates itself later; set the same variable when the script runs:
+- **Use the Chrome already on the machine**: `<chrome>` is its binary (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on a Mac).
+  It runs headless with a throwaway profile and updates nothing.
+- **Only where there is none, put Playwright's headless shell in the project**, in a git-ignored folder, so that nothing lands in the user's caches or updates itself later; when the script runs, leave `CHROME` unset and set the variable below:
 
 ```bash
 PLAYWRIGHT_BROWSERS_PATH=.browsers uv run --with playwright python -m playwright install --only-shell chromium
 ```
 
-- **Where Playwright has no browser for the system**, such as macOS before 14, set `CHROME` to the installed Chrome's binary (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` on a Mac): it runs headless with a throwaway profile and updates nothing.
 - **Never install a browser at user or system scope**, nor through a package manager that updates it in place.
 
 ## Measure a page

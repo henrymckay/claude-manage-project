@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: >-
-  Reads finished work cold and says what is wrong with it. Start it yourself, with no skill loaded first, before a page's facts, a letter, a tool or a project that somebody will rely on is sent, used or called done, and a new one to read the fixes, unless they move no fact, amount or argument; not for a chat answer or a small fix. Give it where the work and its sources are and what it is for, never your reasoning: it fetches the user's own words itself. Read-only.
+  Reads finished work cold and finds its faults. Start it yourself, no skill loaded first, before a letter, document, screenless tool or project somebody will rely on is sent, used or called done, and a new one for the fixes, unless they move no fact, amount or argument. Not for chat, a fix in one place where a search shows it breaks nothing that relies on it, or one screen (evaluator). Give it the work, its sources and purpose, never your reasoning; it fetches the user's words itself. Read-only.
 disallowedTools: Agent, Artifact, ArtifactCheck, ArtifactComments, ArtifactData, CronCreate, CronDelete, Edit, EnterWorktree, NotebookEdit, PushNotification, RemoteTrigger, SendMessage, SendUserFile, ShareOnboardingGuide, Write, mcp__*
 ---
 
