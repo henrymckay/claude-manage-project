@@ -148,7 +148,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D5** The project review stays general, since `develop-plugin`'s review builds on it.
 - **D32** The start-up text is printed by a hook, over a plugin `CLAUDE.md`.
 - **D34** A toolchain's commands live in the skill that owns it; here one is only an example.
-- **D54** *(proposed; amended with D211)* Start-up text keeps to a word budget (this plugin's list 460, over 200, since it now carries the small and middle job; the shared rules 290), and an addition says what it removed.
+- **D54** *(proposed; amended with D211)* Start-up text keeps to a word budget (this plugin's list 470, over 200, since it now carries the small and middle job; the shared rules 290), and an addition says what it removed.
 - **D63** *(delegated)* A description is under 500 characters and never past 1,000.
 - **D164** A rule enters once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt.
 
@@ -174,7 +174,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D144** Planning is done in the session, and plan mode is skipped with nobody present.
 - **D151** *(proposed)* Projects that are not code take a light path: a short plan, sources, an independent check, a record.
 - **D153** *(delegated)* Better ideas are listed, never built unasked.
-- **D155** *(delegated)* A small job reports its dependencies in one line and its cost only if asked or limited; a middle one, a few places or a page or tool whose data stays on its one user's machine, gets a few lines of plan and one fresh reader; a project keeps the records, code or not.
+- **D155** *(delegated)* A small job reports its dependencies in one line and its cost only if asked or limited; a middle one, a few places, one letter or document, or a page or tool whose data stays on its one user's machine, gets a few lines of plan and one fresh reader; a project keeps the records, code or not.
 - **D157** An existing project's style when adding to it, the house style when starting or rewriting.
 - **D162** One place decides who does a piece of work, on which model and effort, over settings in each skill and agent file; the strongest model and more effort wherever a mistake is dear.
 - **D163** An overnight build on the owner's machine may read only the private data and read-only keys, and add only the one schedule, agreed before they left; never an account with money in it.
@@ -185,8 +185,8 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D206** How chat replies read is left to the user's output style, over a rule here; the hand-over at a job's end keeps R14's order, what is theirs to decide first; the owner, 2026-12-31.
 - **D214** *(proposed; amends D13)* Two limits no signed decision lifts: with nobody present, no order, transfer or change to an account that holds money; and an approval written in a plan or a prompt never widens what an unwatched run may do.
 - **D215** *(proposed)* With nobody present and no limit set, a run stops at twice its estimate, at a clean commit, over running on and reporting it.
-- **D216** *(proposed)* The settings template offered to the owner asks before a history filter or one branch's deletion, over refusing them after a yes (D47); it no longer asks about a rebase, an amend or a restore, since a force-push still asks, nor about a project's own hooks, `.github/workflows/` excepted.
-- **D217** *(proposed)* In a session where the user typed an order or gave the data before leaving, that step and that data are agreed, by name and no wider, over D35's "no outward action", which stopped Claude doing what it had just been told; a message, a payment, an order or a change to an account with money still waits for a yes to that very one.
+- **D216** *(proposed)* The settings template offered to the owner asks before a history filter or one branch's deletion, over refusing them after a yes (D47); it no longer asks about a rebase or an amend, since a force-push still asks, nor at a `git restore` of one named file, which can't be told from a harmless one, nor about a project's own hooks, `.github/workflows/` excepted.
+- **D217** *(proposed)* In a session where the user typed an order or gave the data before leaving, that step and that data are agreed, by name and no wider, over D35's "no outward action", which stopped Claude doing what it had just been told; a message, letter, post, filing, payment, order or change to an account with money still waits for a yes to that very one.
 - **D207** Nothing here states how a Claude model or an effort level performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and more effort, and where the current docs name what there is; the owner, 2026-12-31.
 
 ## Delivery
