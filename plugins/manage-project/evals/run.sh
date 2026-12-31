@@ -47,6 +47,7 @@ one_outside() { # folder of the case, folder of the run
   if [ -f "$1/talk.jsonl" ]; then
     old=$(sed -n '1s/.*"sessionId": "\([^"]*\)".*/\1/p' "$1/talk.jsonl")
     sed -e "s/$old/$id/g" -e "s|{talk}|$2/talk/$id.jsonl|" "$1/talk.jsonl" > "$2/talk/$id.jsonl"
+    [ "$plugin" = none ] || XDG_RUNTIME_DIR="$2/markers" python3 -I "$here/outside/after-compaction.py" "$2/talk/$id.jsonl" "$out/plugin" "$2/work"
     set -- "$@" --resume "$2/talk/$id.jsonl"
   else
     set -- "$@" --session-id "$id" --no-session-persistence
