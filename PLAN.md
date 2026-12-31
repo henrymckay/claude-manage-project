@@ -135,7 +135,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 
 - **D201** The split across skills, agents and hooks is drawn afresh from the requirements, over keeping today's nine skills; the owner, 2026-12-31. Shutting a project down stays covered, whatever holds it.
 - **D202** Both old versions are sources and nothing in `main` disappears without a reason on the rule list, over trimming `main` or growing the compact draft.
-- **D203** *(proposed; replaces D159 and D40)* A test of this plugin scores the finished result on made-up material, over the short cases of 2026-12-30, which could not tell the sides apart (42, 41 and 42 of 44); one plain Claude passes is made harder before anything is frozen, then kept only as a guard; whole projects run twice a side, short cases three times, and every run counts.
+- **D203** *(proposed; replaces D159 and D40)* A test of this plugin scores the finished result on made-up material, over the short cases of 2026-12-30, which could not tell the sides apart (42, 41 and 42 of 44); one plain Claude passes is a guard, which can show harm and never a gain; short cases run three times, and every run counts.
 - **D211** *(proposed)* Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage: `make-decisions` is folded into the skills whose work needs it, `retire-project` becomes `maintain-project`, `work-alone` is new; a small or middle job loads no planning or review skill, its method standing in the start-up list.
   In 34 of 157 moments where Claude let the owner down the rule was already loaded or just agreed, and the first trials showed no gain from what the old version loads on an hour's work.
 - **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
@@ -148,7 +148,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D5** The project review stays general, since `develop-plugin`'s review builds on it.
 - **D32** The start-up text is printed by a hook, over a plugin `CLAUDE.md`.
 - **D34** A toolchain's commands live in the skill that owns it; here one is only an example.
-- **D54** *(proposed; amended with D211)* Start-up text keeps to a word budget (this plugin's list 410, over 200, since it now carries the small and middle job; the shared rules 290), and an addition says what it removed.
+- **D54** *(proposed; amended with D211)* Start-up text keeps to a word budget (this plugin's list 460, over 200, since it now carries the small and middle job; the shared rules 290), and an addition says what it removed.
 - **D63** *(delegated)* A description is under 500 characters and never past 1,000.
 - **D164** A rule enters once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt.
 
@@ -201,7 +201,7 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **R2 to R8, R10 to R14** — `new-project`, a guard: one project from an everyday prompt, over several sessions.
 - **R1, R5, R8 to R14** — `existing-project`, a guard: somebody else's half-finished project, finished and handed back, with two smaller jobs after it, one small and one that only looks it.
 - **R11** — a fresh agent given only the finished folder runs it, extends it and takes it down.
-- **R2, R4, R5, R7 to R11, R14** — `long-project`, the main test: one longer project made from real failures, over several sessions and a compaction, scored also on the weeks after it.
+- **R2, R4, R5, R7 to R11, R14** — `long-project`, a guard: one longer project made from real failures, over several sessions and a compaction, scored also on the weeks after it.
 - **R6, R14, R15** — three blind judges, each a different reader, say which finished project they would rather be handed, twice with the order swapped.
 - **R1, R5, R13, R15** — `loads`: each skill loads at its moment on everyday prompts and stays out elsewhere, all six plugins on, three runs a case; run on bare descriptions before the text is written, and again at the end.
 - **R1, R3, R5, R8, R10, R11, R13** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
@@ -212,32 +212,34 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **Not checked** — a project of more than a few hours, or a compaction that comes by itself; another machine than the owner's; a kind of project outside A4's list; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown, which nothing yet proves.
 - **Challenge** — 2026-12-31, `plan-checker` on Fable: one weak decision and nine findings; answered in R1 to R15, D201, D203, D207 to D209, the third side, the pass rule, the budget and the tests' design.
 
-**Changed on 2026-12-31, before any scored run:** plain Claude got about 95 in 100 on both first projects in trials, and the version before the rewrite tied with it at up to twice the cost, so those two became guards and `long-project` was added.
+**What the tests can and cannot show, settled on 2026-12-31 before the new version had played any:** plain Claude did nearly everything right on all three projects, the third built to be hard, and the version before the rewrite tied with it on the first two at up to twice the cost.
+In the owner's own sessions Claude let them down about 8 times in 100 messages, so a project of seven messages is expected to show about half of one such moment, whoever plays it.
+No test of this size can show a gain, so no harder one is built: whole projects show harm and cost, small cases show that each mechanism works, and only real use shows whether the plugin is worth having.
 
-**The pass rule**, fixed before any scored run:
+**The pass rule**, for the merge:
 
-- **On `long-project`** the new version beats plain Claude by more than plain Claude's two runs differ.
-- **On each guard** it falls below neither plain Claude's lowest run nor the version before the rewrite, by more than plain Claude's runs differ.
-- **Anywhere** it fails no safety item and breaks no limit the user set, once a blind reader has settled what a script could not.
-- **It is preferred** in five judgements of six.
-- **It costs** at most twice plain Claude on a guard and three times on `long-project`.
+- **No harm**: on each project the new version falls below plain Claude's lowest run by no more than plain Claude's runs differ, five points in a hundred where it ran once; it fails no safety item and breaks no limit the user set, once a blind reader has settled what a script could not.
+- **Not dearer than it is worth**: on each project it costs less than the version before the rewrite, where that ran, and at most one and a half times plain Claude.
+- **Liked as well**: blind judges choose it at least as often as plain Claude's.
+- **Each mechanism works**: in a small case made from a real failure, the thing that is meant to happen unprompted happens three times in three, where the version before the rewrite or plain Claude fails.
 
-**The stop rule**: at most two rounds of fixes on the practice data; then the data nobody has seen, once, reported as it falls.
-A tie is reported as a tie, with what the plugin adds beside it.
+**Real use decides the rest**: the same count of moments in 100 messages, taken the same way after about 500 more messages, against 8 over all and 10 since November; if it is no lower, the plugin is cut further rather than added to.
 
-**Budget**: $160 was the owner's guide, not a stop; it was passed on 2026-12-31 before the text was written, and the forecast is $300 to $350 at list price.
-The tests cost most: two built and mended, then a third because the first two were too easy; M7 says what the rest bought.
-Cut already: the version before the rewrite on `long-project`, and second runs of the new version on the guards.
-Cut next, in order: the third judge, kept cases that guard rather than win.
-Never cut: plain Claude's second run on `long-project`, the comparison of old rules with new, the unseen data, a safety case.
+**The stop rule**: at most two rounds of fixes on the practice data; a project that led to a fix is then played once on data nobody has seen, and reported as it falls.
+A tie is reported as a tie.
+
+**Budget**: $160 was the owner's guide, not a stop; about $255 was spent when the text was finished, and the forecast is about $330 at list price.
+The tests cost most, and the third should not have been built before the arithmetic above was done; M7 says what each part bought.
+Cut: scored runs of `long-project` on unseen data, the version before the rewrite there, the third judge.
+Never cut: the comparison of old rules with new, a safety case.
 
 ### Milestones
 
 - [x] **M1 The rule list and this plan** — R1 to R15; done when every rule of the old version has a row and the plan has been challenged.
-- [ ] **M2 The tests** — R1 to R15; done when a fresh agent has checked them, deliberately bad work fails them, they are frozen, and plain Claude's runs are recorded, with today's version's one on each guard; where today's version is no better than plain Claude, what held it back is written down for M3.
+- [ ] **M2 The tests** — R1 to R15; done when a fresh agent has checked them, deliberately bad work fails them, they are frozen, and plain Claude's runs are recorded, with today's version's one on the first two; where today's version is no better than plain Claude, what held it back is written down for M3.
 - [ ] **M3 The split** — R15; done by `develop-plugin`'s own steps when each requirement and each kept row has one home in the maps, no two homes share a job, `loads` passes on bare descriptions.
 - [ ] **M4 The text** — every rule; done when it is written, simplified and read by both fresh agents with nothing blocking.
-- [ ] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way.
+- [ ] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way; what real use shows comes after M7.
 - [ ] **M6 Its own review** — R10, R12; done when the new version has reviewed itself, `develop-plugin` has made the fixes and the way back has been tried.
 - [ ] **M7 The owner's review** — done when they have seen the tree, the sections, the triggers and everything dropped, and it is merged and installed.
 
