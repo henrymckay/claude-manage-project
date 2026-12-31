@@ -21,9 +21,9 @@ event '[Uu]nreviewed|[Nn]ot (been )?reviewed|[Nn]o review(er)?( (of|was|has|ran|
 plan=$(find_plan) && ! reviewed "$plan" || exit 0
 grep -qE '^- \[[xX]\] \*\*M[0-9]' "$plan" || exit 0
 grep -qE '^- \[ \] \*\*M[0-9]' "$plan" && exit 0
-recent '"subagent_type":"(manage-project:)?reviewer"|"skill":"(code-review:)?(code-review|review)"' && exit 0
+recent '"subagent_type":"(manage-project:)?(reviewer|evaluator)"|"skill":"(code-review:)?(code-review|review)"' && exit 0
 
-# Making a link is atomic and fails on any name already there: one hook wins, once.
+# Making a link is atomic and fails on an existing name: one hook wins, once.
 # session-start.sh clears links in this folder after seven days.
 [ -L "$base" ] && exit 0
 [ -d "$base" ] || (umask 077 && mkdir -p "$base") 2>/dev/null

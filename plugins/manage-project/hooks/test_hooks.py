@@ -134,12 +134,8 @@ def _link_markers(session: _Session) -> None:
     session.markers.symlink_to(elsewhere)
 
 
-def _run_code_review(session: _Session) -> None:
-    _append(session.transcript, _call("Skill", skill="code-review"))
-
-
-def _run_reviewer(session: _Session) -> None:
-    _append(session.transcript, _call("Agent", subagent_type="manage-project:reviewer"))
+def _run(name: str, **given: str) -> collections.abc.Callable[[_Session], None]:
+    return lambda session: _append(session.transcript, _call(name, **given))
 
 
 def test_when_last_milestone_ticked_unreviewed_then_reminder_is_valid_json(
@@ -195,7 +191,7 @@ def test_when_eight_stops_race_then_one_speaks(session: _Session) -> None:
         pytest.param(
             {"last_assistant_message": "No review of this was made."}, id="no review of"
         ),
-        pytest.param({"session_id": "../../etc"}, id="session not a plain id"),
+        pytest.param({"session_id": "../../etc"}, id="unsafe session id"),
         pytest.param({"transcript_path": "/none.jsonl"}, id="no transcript"),
     ],
 )
@@ -208,8 +204,13 @@ def test_when_event_leaves_doubt_then_silent(
 @pytest.mark.parametrize(
     "change",
     argvalues=[
-        pytest.param(_run_reviewer, id="reviewer ran"),
-        pytest.param(_run_code_review, id="code review ran"),
+        pytest.param(
+            _run("Agent", subagent_type="manage-project:evaluator"), id="evaluator"
+        ),
+        pytest.param(
+            _run("Agent", subagent_type="manage-project:reviewer"), id="reviewer"
+        ),
+        pytest.param(_run("Skill", skill="code-review"), id="code-review"),
         pytest.param(
             lambda s: _append(s.records, "x,y,z,Acceptance,ok,pass,review"),
             id="review recorded",
@@ -218,12 +219,12 @@ def test_when_event_leaves_doubt_then_silent(
             lambda s: s.plan.write_text(_PLAN.replace("[x] **M2", "[ ] **M2")),
             id="milestone open",
         ),
-        pytest.param(_forget_tick, id="ticked in another session"),
+        pytest.param(_forget_tick, id="ticked elsewhere"),
         pytest.param(lambda s: s.plan.unlink(), id="no plan"),
         pytest.param(
             lambda s: s.plan.write_text("# List\n\n- [x] milk\n"), id="another form"
         ),
-        pytest.param(_block_markers, id="marker folder cannot be written"),
+        pytest.param(_block_markers, id="marker folder unwritable"),
         pytest.param(_link_markers, id="marker folder is a link"),
     ],
 )
