@@ -79,7 +79,7 @@ Never skipped are that outside source, or the line in its place, and a review th
 ## Review a milestone early
 
 The one thorough review comes at the build's end (`review-project`, Have it read).
-A milestone gets a fresh `reviewer` on its diff and a security review of its own (`secure-project`'s `references/review.md`), both passed before its tick and the security fixes looked at again, only where a fault in it would do harm before then:
+A milestone gets a fresh `reviewer` on its diff and a security review of its own (`secure-project`'s `references/review.md`), both passed before its tick, only where a fault in it would do harm before the build's end:
 
 - it moves money or holds a credential;
 - it serves private or personal data, sends it off the machine, or reads content another person writes (an app that keeps its one user's own entries on their machine does none of these);

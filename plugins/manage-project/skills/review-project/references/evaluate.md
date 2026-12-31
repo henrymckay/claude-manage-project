@@ -1,6 +1,6 @@
 # Judge a surface in use
 
-For the `evaluator`; how the session starts one is in `start-an-evaluator.md`.
+For the `evaluator`, or a `reviewer` given another surface.
 
 ## Take the screenshots
 

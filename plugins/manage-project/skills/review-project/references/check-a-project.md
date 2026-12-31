@@ -1,7 +1,7 @@
 # Check a whole project
 
 For the one `reviewer` given a whole project.
-The session meanwhile hunts for bugs and runs the security review, so leave both.
+Leave bugs and the security review to the session, any screen to its `evaluator`.
 
 ## Set the standard
 
@@ -30,7 +30,7 @@ The session meanwhile hunts for bugs and runs the security review, so leave both
 
 ## Run it
 
-- **Every command, endpoint or screen, against real input**: read the counts, not the exit code.
+- **Every command or endpoint, against real input**: read the counts, not the exit code.
 - **Each performance requirement**: time and memory, on input of the size the plan gives.
   With no such budget, time the real surface and flag only what is slow at its real input size, profiling before naming a cause.
 

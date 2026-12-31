@@ -17,7 +17,7 @@ Decides whether a project is done, by proof, one fresh read and a report that st
 3. **It breaks nothing that worked**: what passed before the change still passes, earlier milestones' tests included.
 4. **It agrees with an independent source** on each fact that matters: a figure, a date, a rule, a name.
    A figure worked out by a rule and acted on (an amount, a rate, a date, a score, not a value passed through or a count of the run) needs a source outside the project, since code and tests written from one misreading pass together.
-5. **It stays right in use**: where it will be used again, act out its next few uses, with a step forgotten or late, an input back corrected or typed another way, one of a batch left out.
+5. **It stays right in use**: where it will be used again, act out its next few uses on a copy, with a step forgotten or late, an earlier input corrected or typed another way, one of a batch left out.
    Nothing used before is counted twice or lost without a word, and what the work cannot settle it asks about.
 
 **Say what was not checked and why**, since silence reads as a pass.
@@ -50,12 +50,12 @@ It sees what a maker passes over, but costs its own work and all its report sets
 - **Give it what its description asks for, with the plan and the sources**, never your conclusions, which it would tend to confirm; for an evaluator, see `references/start-an-evaluator.md`.
   Where it may not read the skills' folders put the rules in the brief, and report a read that never saw them as partial.
 - **It judges any message, command or API too**, by `design-interface` and `references/evaluate.md`, named in a `reviewer`'s brief.
-- **Where the build is deployed, scheduled, holds a credential or is more than one reader can take in, it also gets**, since a missed fault costs more there:
+- **A build that is deployed, scheduled, holds a credential or is more than one reader can take in gets more**, since a missed fault costs more there:
   - `/simplify` first, on a build large enough to hide a repeat, so that the readers see the code that ships;
-  - the `reviewer`, `${CLAUDE_SKILL_DIR}/references/check-a-project.md` in its brief, beside any screen's `evaluator`;
+  - one `reviewer`, `${CLAUDE_SKILL_DIR}/references/check-a-project.md` in its brief, beside any screen's `evaluator`;
   - a hunt for bugs meanwhile by the session with `/code-review`, its level typed, or it reuses the last one: the user's, else what a judgement gets; where the whole project is under review add `--include-pre-existing`, within any cost limit.
 - **The session runs the security review** where `secure-project`'s `references/review.md`, read alone, says one is due; in a project that already existed, it covers only what the work changed and what that reaches.
-- **One agent or tool goes to each question**, never two, and what a milestone's own reader saw is not read again.
+- **One agent or tool goes to each question**, and what a milestone's own reader saw, unchanged since, is not read again.
 - **Re-run each finding's evidence before you fix or report it** (open the line, run the command, redo the sum), since an agent's mistakes read as confidently as its catches; those of `claude-security` and of `/code-review`'s `ultra` level come already confirmed (code.claude.com/docs/en/code-review.md, 2026-12-31).
 - **Only findings, or "no findings" said outright, show that a reader ran**, and the session, not the reader, writes what a check changes: an untick, a record's row.
 

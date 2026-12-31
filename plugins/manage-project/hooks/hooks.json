@@ -47,7 +47,7 @@
         ]
       },
       {
-        "matcher": "^manage-project:(reviewer|plan-checker)$",
+        "matcher": "^manage-project:(evaluator|reviewer|plan-checker)$",
         "hooks": [
           {
             "type": "command",
