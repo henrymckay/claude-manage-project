@@ -42,13 +42,16 @@ Settle this first, since it decides what the build can reach and how the user se
 **A call is made by writing it down, in the plan or notes the work came from, before building on it or replying**, since the next session never reads this chat: a library picked, a schema shaped, an error policy chosen.
 An existing project's own way of recording decisions, such as a decision log, takes each call in its own form.
 
-- **State the rule, not the instance, with its source**, under Decisions: by precedent where one settled it, else *(proposed)*, so that the user tells derived from invented and overrides by number.
-- **Applying a decision the plan already holds is a call too**, where somebody would dispute the case or it changes a result: that decision's own line gains the case and its treatment, marked applied with the date, and other cases stay out.
+- **Write it under Decisions as a rule for every such case, not only this one, with what settled it**: the earlier answer it follows, such as a signed decision or a skill's default, else *(proposed)*.
+  The user then sees which calls were derived and which invented, and overrides either by its number.
+- **Using a decision the plan already holds is a call too, where somebody could dispute the case or it changes a result**: add the case and how it was treated to that decision's own line, with the date.
+  A case nobody would dispute is not added.
 - **An assumption goes under Assumptions and an idea under Ideas**, as each comes up.
-- **A signed plan takes new, precedent and applied calls alike**, and none of them joins or changes what was signed.
+- **A signed plan takes new calls too**, but they stand as unsigned and change nothing that was signed.
 - **Ticking an item records no call**: before replying, find in the file each call the reply reports, and add any that is missing.
 
-**A report, a milestone's or a review's, gives each proposed decision as a choice made, not a question**, and those settled by precedent as one line with their count and IDs, each citing its source in the plan, so that the user reads only the calls that need them; one that changes a result is named, not only counted.
+**A report, a milestone's or a review's, gives each proposed decision as a choice made, not a question**, so that the user reads only the calls that need them.
+Calls that an earlier answer settled share one line, their count and IDs, each with its source in the plan; one that changes a result is named, not only counted.
 
 ## Prove it before the tick
 
@@ -65,7 +68,7 @@ In a plugin's repository `write-plugin` says what proves a skill.
   A long build loses an early limit or correction first: each one the user gave is in the plan and holds in the diff.
 - **The linter and the type checker are clean**, and the dependency audit where a lock file changed (`secure-project`'s `references/review.md`).
 - **Any performance requirement it covers is met**, on input of the size the plan's Inputs gives.
-- **A page not yet finished** you have opened and used yourself.
+- **A page or screen it finishes has passed a fresh `evaluator`** (`review-project`, Have a page used); one not yet finished you have opened and used yourself.
 
 **When a check fails**, see the fault happen, read the whole error, and test one possible cause at a time, the nearest assumption first; where it once worked, look for the change that broke it.
 In place of a third fix, give a new agent, on the model and effort for a hard bug, the failure and what was tried, never a theory, and build on meanwhile with what does not depend on it.
@@ -99,9 +102,10 @@ Read `references/records.md` before starting one or adding an entry.
 - **At each milestone's end they say how things stand and what comes next**, so that nobody has to ask for either, or for a save before a compaction.
 
 **Report each milestone**: what now works, a line for each idea and assumption it added to the plan, and its decisions as Write each call down says.
+Once the first slice of several runs, say what to open and carry on without waiting: a wrong turn seen at the first milestone costs one milestone.
 
 **File skill feedback before the tick, never in the plan**, by the session's skill-feedback rule (without `develop-plugin`, in the report):
 
 - a skill gap the milestone hit;
 - two skills that settle a small point differently, once you have picked one and proposed it;
-- another project's decision used as precedent, by its shape, never its data, with the skill to hold it, since `review-plugin` turns one that recurs into a default.
+- another project's decision that settled a call here, by its shape, never its data, with the skill to hold it, since `review-plugin` turns one that recurs into a default.
