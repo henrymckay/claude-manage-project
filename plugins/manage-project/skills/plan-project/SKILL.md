@@ -1,7 +1,7 @@
 ---
 name: plan-project
 description: >-
-  Planning work too big for a few lines: what exists learned first, the fewest wants in the user's words, the simplest design, hard checks, one batch of questions, one PLAN.md. Load it before the first file of a project that will be deployed, scheduled, hold a credential, serve others or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or a PLAN.md change beyond a tick — even for "build me an app" or "help me dispute this". Not for one user's page.
+  Planning work too big for a few lines: what exists learned first, the fewest wants, the simplest design, hard checks, one batch of questions, one PLAN.md. Load it before the first file of a project that will be deployed, scheduled, hold a credential, serve others or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or a PLAN.md change beyond ticks and noted choices — even for "build me an app" or "help me dispute this". Not for one user's page.
 ---
 
 # Plan the project

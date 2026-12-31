@@ -1,14 +1,14 @@
 ---
 name: build-project
 description: >-
-  Building a planned project to the end: a thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the records kept. Load it before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session or after a compaction — even if the user just says "build it", "go" or "carry on".
+  Building a planned project to the end: a thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the records kept. Load it before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session or after a compaction — even if the user just says "build it", "go" or "carry on". Not for a small or middle job in one.
 ---
 
 # Build the project
 
 Builds a planned project from its `PLAN.md`, one milestone at a time.
 Whether to stop or go on is `work-alone`'s, and the finished build `review-project`'s.
-Without a `PLAN.md`, size the job by the start-up list: a sizeable one comes back here once `plan-project` has written its plan, and a small or middle one takes none of these steps.
+Size a job that no milestone covers by the start-up list: a sizeable one comes back here once `plan-project` has planned it, and a small or middle one, in a planned project too, takes none of these steps, its choices written in the plan as that list says.
 
 ## Know where it runs
 
@@ -98,7 +98,7 @@ Three files at the project's root, named under the plan's title, hold what the p
 
 Read `references/records.md` before starting one or adding an entry.
 
-- **Write each as the work happens, never at the end**: the plan and records change on the milestone's branch, in the commit that made them true, since a later session resumes from them, not from the conversation.
+- **Write each as the work happens, never at the end**: the plan, the records and, where the milestone changed what a user runs, the README change on its branch, in the commit that made them true, since a later session resumes from them, not from the conversation.
 - **At each milestone's end they say how things stand and what comes next**, so that nobody has to ask for either, or for a save before a compaction.
 
 **Report each milestone**: what now works, a line for each idea and assumption it added to the plan, and its decisions as Write each call down says.

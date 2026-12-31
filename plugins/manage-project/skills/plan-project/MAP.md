@@ -1,7 +1,7 @@
 # Map of `plan-project`
 
 Turns a sizeable request into the few things that are wanted, the simplest design that gives them, the checks that prove them and one `PLAN.md`, with one batch of questions.
-**It loads** before the first file of a project that will be deployed, scheduled, relied on by others or outgrow one page or tool; before a claim, a dispute, an application, an event or a letter hard to take back; and before any change to a `PLAN.md` but a tick.
+**It loads** before the first file of a project that will be deployed, scheduled, relied on by others or outgrow one page or tool; before a claim, a dispute, an application, an event or a letter hard to take back; and before any change to a `PLAN.md` beyond ticks and noted choices.
 **Beside it:** a small or middle job needs only the start-up list; building is `build-project`'s, going on once the answers are in is `work-alone`'s, and proving the result `review-project`'s.
 
 | Section | What it gets Claude to do | Not here, but in | Tests |
