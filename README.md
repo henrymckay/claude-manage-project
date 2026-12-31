@@ -18,12 +18,12 @@ A [Claude Code](https://code.claude.com/docs) plugin that takes a job, code or n
 - **Agents that work apart from the session:**
   - [`plan-checker`](plugins/manage-project/agents/plan-checker.md) challenges a plan.
   - [`builder`](plugins/manage-project/agents/builder.md) builds one milestone.
-  - [`evaluator`](plugins/manage-project/agents/evaluator.md) uses a page as the person it is for.
+  - [`evaluator`](plugins/manage-project/agents/evaluator.md) uses a page or screen as the person it is for.
   - [`reviewer`](plugins/manage-project/agents/reviewer.md) reads finished work.
-- **Hooks that print a reminder**, and never block or ask:
+- **Hooks that print a reminder**; none blocks an action, asks for approval or changes a file:
   - [`where-it-stands.sh`](plugins/manage-project/hooks/where-it-stands.sh) shows, at each start, where the project's plan stands.
   - [`asked-for.sh`](plugins/manage-project/hooks/asked-for.sh) points a checking agent at the user's own words, read from this machine's record of the session.
-  - [`unreviewed.sh`](plugins/manage-project/hooks/unreviewed.sh) says, once a session, that a finished project has had no review.
+  - [`unreviewed.sh`](plugins/manage-project/hooks/unreviewed.sh) says, once a session, that a finished project has had no review, which gives Claude one more turn.
 
 A small job needs none of the skills: the [start-up list](plugins/manage-project/hooks/context.md) holds the whole method for it.
 Each skill's `MAP.md` says in a line what every section gets Claude to do.
