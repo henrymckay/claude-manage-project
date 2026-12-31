@@ -4,7 +4,8 @@ A plan's challenge reads this alone; it needs nothing else of `choose-model`.
 
 **The strongest model there is that day, at the effort its docs recommend for the hardest work, is for a call that is dear and hard to undo**: a plan's challenge before a long build, an outside review, a call on security or money.
 Its cost goes in the estimate, and is never a reason to judge on less in silence.
-With nobody present, use it only where the user has said yes to it, else the session's own: a stronger model can bill outside the plan's allowance, and a headless run bills it without asking.
+Where an existing project's settings pin a model or effort, work to that and say where the call merits more.
+With nobody present, use the strongest only where the user has said yes to it, else the session's own: a stronger model uses up the plan's allowance faster or bills outside it, and a headless run bills it without asking (model-config.md, 2026-12-31).
 
 Which setting wins over which, and how the sliders save a level, move with each release: code.claude.com/docs/en/sub-agents.md and model-config.md say.
 The traps:

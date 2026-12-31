@@ -7,9 +7,9 @@ Decides who does each piece of work, on which model and effort, and what it may 
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
 | Description | Loads before work is given away and when money is named |  | untested |
-| Choose the model (opening) | Treat every named model and tool as today's default, and use the better one that has arrived | an estimate, a limit or a ledger row: `references/costs.md` | untested |
-| Do the work in the session | Hand work over only for one of four reasons |  | untested |
-| Pick the model and effort | Give a judgement more than ordinary work gets, in relative words, keep a project's pin for the rest, and read today's names from the docs | how to set them, and when the strongest model is earned: `references/set-a-model.md` | untested |
+| Choose the model (opening) | Treat every named model and tool as today's default, use the better one that has arrived, and hold two limits on money | an estimate, a limit or a ledger row: `references/costs.md` | untested |
+| Do the work in the session | Hand work over only for one of five reasons |  | untested |
+| Pick the model and effort | Give a judgement more than ordinary work gets, in relative words, work to what a project pins, and read today's names from the docs | how to set them, and when the strongest model is earned: `references/set-a-model.md` | untested |
 | Hand work over | Brief a capable stranger without your theory, wait for the result, and check it before building on it | which kind of agent, and a milestone's builder: `references/pick-an-agent.md` | untested |
 | Spend tokens well within a stage | Keep the conversation small and its output capped, since all of it is sent again each time |  | untested |
 | Leave to the user | Suggest the settings only the user can change, and never assume they did |  | untested |

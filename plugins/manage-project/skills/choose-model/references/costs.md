@@ -25,8 +25,9 @@ uv run --script <skill>/scripts/costs.py --limit <dollars>
 
 - **It prints which transcript it read and the spend so far**, and exits 0 within the limit and 1 once it is reached.
   Exit 3 means it found nothing to read, or a model it has no price for: the spend is unknown, which is no pass.
+  It uses list prices whichever cloud served the model, and does not count the tenth more that another cloud's regional endpoint charges (the pricing page, 2026-12-31).
 - **It reads one session**: for a job that spans several, take off the limit what `costs.csv` already holds.
-- **A cloud session has no spend cap**, so there this check is the only brake.
+- **A cloud session has no spend cap** (none in its docs, 2026-12-31), so there this check is the only brake.
 - **A headless run takes `--max-budget-usd` as its backstop**, which spend can pass, so leave headroom.
 
 **With no limit set, the estimate is what you report against**: say so as soon as spend passes it, and why.

@@ -2,7 +2,7 @@
 
 ## The kinds
 
-What there is today is at code.claude.com/docs/en/agents.md.
+What there is today is at code.claude.com/docs/en/agents.md; what follows was read there, in sub-agents.md and in headless.md on 2026-12-31.
 
 - **A preset agent's file carries the role's brief, tools and skills**; where it cannot be started, give a general agent that file's text.
 - **`Explore` and `Plan` start without `CLAUDE.md`**, so they do not see the owner's instructions.
