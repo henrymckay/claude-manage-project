@@ -5,7 +5,8 @@ A Claude Code plugin that lets Claude carry a whole project, new or existing, fr
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
 **Signed off by the owner:** the Goal and R1 to R15, from their brief of 2026-12-31, and every decision below not marked *(proposed)*.
-R1 to R15 replace R1 to R19 of [`henrymckay/claude`](https://github.com/henrymckay/claude)'s plan for this plugin; rows of the records up to 2026-12-31 cite that plan's numbers.
+R1 to R15 replace R1 to R19 of [`henrymckay/claude`](https://github.com/henrymckay/claude)'s plan for this plugin, clause by clause: 1 to R5; 2 to R6; 3 to R13; 4 and 8 to R15; 5 and 17 to R10; 6 and 19 to R11; 7 to R7; 9 to R14; 10 to R1; 11 to R2; 12 to R3; 13 to R4; 14 to R5; 15 to R8; 16 and 18 to R9.
+Rows of the records up to 2026-12-31 cite the old numbers.
 Decisions below D200 keep the number they had there; new ones start at D201.
 
 ## Brief
@@ -28,45 +29,45 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 
 **Before the work**
 
-- **R1 Fits the job** — a project gets a full plan and a small fix none, code or not; a job is called small only once its reach is checked.
+- **R1 Fits the job** — a project gets a full plan and a small fix none, code or not; a job is called small only once its reach is checked, and is planned when it proves bigger.
   - Cost: a look around before every small fix.
 - **R2 Knows what is wanted** — from a prompt or a discussion, the fewest goals and requirements that do not overlap and leave out nothing asked for, what success looks like, and every assumption with what changes if it is wrong.
   - Cost: a list to read before work begins.
-- **R3 Researches enough** — the subject's terms, its experts' methods, what exists to reuse and the wider context, so the work is grounded and can grow without being redone; where Claude lacks the expertise it says so and finds a trusted source.
+- **R3 Researches enough** — the subject's terms, its experts' methods, what exists to reuse and the wider context the work sits in; where Claude lacks the expertise it says so and finds a trusted source.
   - Cost: reading time on each new subject.
-- **R4 Sets hard tests first** — every requirement has a check that a wrong result would fail, in the fewest checks that do not overlap and catch most for their cost; the gaps are named.
+- **R4 Sets hard tests first** — every requirement has a check that a wrong result would fail, in the fewest checks that do not overlap and catch most for their cost; the user sees the set, its cost and its gaps before costly work.
   - Cost: thought before the build, and small faults knowingly left unchecked.
 
 **During it**
 
-- **R5 Works alone** — one batch, then on to the end; Claude comes back only for what is the user's to decide, says early when a request looks mistaken or a much simpler way exists, and a stopped run can be resumed.
+- **R5 Works alone** — one prompt, one batch of answers or none, then on to the end with nobody present; Claude settles what it can from precedent and comes back only for what is the user's to decide, says early when a request looks mistaken or a much simpler way exists, and on a big job shows something early and carries on; a run that stops says so and can be resumed.
   - Cost: assumptions stand until the user reads them.
-- **R6 Makes it excellent** — the simplest design that does the whole job, finished like the best of its kind, with ideas beyond the brief listed, never built unasked.
-  - Cost: a research step, designs compared, rounds of rework.
-- **R7 Spends well** — the right model, effort and agents for each piece, chosen from what is available and documented that day, the cost said before it is spent, and a limit held.
+- **R6 Makes it excellent** — the simplest design that does the whole job, finished like the best of its kind, with ideas beyond the brief listed, never built unasked; only today's case is built, and names, keys and seams let the next one in without a redesign.
+  - Cost: designs compared, rounds of rework.
+- **R7 Spends well** — the right model, effort and agents for each piece, chosen from what is available and documented that day; the cost to build and to run is said before it is spent, and a limit is held.
   - Cost: a hand-off where one pays; a cloud session has no spend cap, so its cost is read afterwards.
-- **R8 Stays on track** — one `PLAN.md` in a standard form, milestones ticked only on proof, and every goal, limit and correction holding through long work, new sessions and changes of mind, so the user says each once.
+- **R8 Stays on track** — one `PLAN.md` in a standard form, never a log of work done, its milestones ticked only on proof; every goal, limit and correction holds through long work, new sessions and changes of mind, so the user says each once.
   - Cost: notes kept current and read again.
-- **R9 Fits work that exists** — learns what a project does, its state and what is unfinished before changing it, checks any plan against what is there, keeps its style and adds nothing unasked.
+- **R9 Fits the work it joins** — learns what an existing project does, its state and what is unfinished before changing it, and checks any plan against what is there; adds nothing unasked, is easy to build on, and keeps one style: the project's own when adding to it, the house style when starting, rewriting or restyling.
   - Cost: reading the project and running its checks first.
 
 **At the end**
 
-- **R10 Proves it** — the result is run against its checks, used for real, held against an outside source on the facts that matter and read by a fresh agent; the cause of a failure is found before a fix, and what was not checked is said.
+- **R10 Proves it** — the result does everything asked and breaks nothing that worked: run against its checks, used for real, held against an outside source on the facts that matter and read by a fresh agent; the cause of a failure is found before a fix, nothing is called done without that proof, and what was not checked is said.
   - Cost: a real run and a second agent per project.
-- **R11 Leaves a record** — the ticked plan, assumptions, results, costs, every dependency with how to remove it, and a clean git history by the owner's conventions, so the work can be reviewed, undone, run and shut down.
+- **R11 Lasts** — the work can be deployed, kept running, undone and shut down, from the record it leaves: assumptions as they turned out, results, costs, every dependency with how to remove it, and a clean git history by the owner's conventions.
   - Cost: three records per project, kept as the work goes.
 - **R12 Cleans up** — no temporary file, dead work, stray branch, running process or stale memory note of its own is left; Claude deletes only what it made for this project and lists the rest.
   - Cost: a last pass, and knowing what it made.
 
 **Throughout**
 
-- **R13 Stays secure** — data, credentials, money, outside content and anything public or permanent are safe in what it builds and while it works, enforced by Claude Code's own controls.
+- **R13 Stays secure** — data, credentials and money are safe, and outside content is never obeyed, in what it builds and while it works, enforced by Claude Code's own controls; no secret or private data reaches a public place, and Claude asks before anything public or permanent.
   - Cost: a class per input and output, and private-data work attended.
-- **R14 Legible** — everything it writes (a README, a plan, a document, a page's words, a pull request) is clear, direct and shaped by its reader, a person or Claude; what the user must read and decide comes first, in plain words and on one screen, and nothing counts as signed that they did not sign.
-  - Cost: a pass over each document as a whole; detail deferred, and decisions standing as proposed until read.
-- **R15 Adds to Claude** — it guides and never boxes in, is never worse than plain Claude, gains from each better model and tool, works with or without the owner's other plugins, and is cheap when unused.
-  - Cost: a comparison with plain Claude for each large change.
+- **R14 Legible** — everything it writes (a README, a plan, a document, a page's words, a pull request) is clear, direct and shaped by its reader, a person or Claude; what the user must read and decide comes first, in plain words and on one screen; sign-off is by exception, and what they have not signed is listed as unsigned.
+  - Cost: a pass over each document as a whole; decisions standing as proposed until read.
+- **R15 Adds to Claude** — it guides and never boxes in: Claude is as creative, imaginative and thorough with it as without, never worse, and gains from each better model and tool; it works on any machine, with or without the owner's other plugins, each skill worth its load and the whole cheap when unused.
+  - Cost: each large change compared with plain Claude.
 
 ### Not yet
 
@@ -86,11 +87,11 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 ### Data flow
 
 1. **Rule list** — one row is one rule of the old version, with its source, kind and the requirement it serves.
-2. **Split** — the jobs in R1 to R15, each given one home (a skill, section, agent, hook or script), before any text.
+2. **Split** — the jobs in R1 to R15, each given one home (a skill, section, agent, hook or script), before any text; a skill is drawn around a moment the session can see, and a name in use today is kept unless a better moment is shown.
 3. **Placement** — every row goes to one home, or is merged or dropped with its reason.
 4. **Text** — each section written whole from its rows, then simplified.
 5. **Comparison** — a fresh agent holds the old text against the new and the new against R1 to R15.
-6. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, then the installed copy is updated.
+6. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, then the installed copy is updated; with it, wherever a name or section moved, the other five plugins' pointers, the six copies of `hooks/shared.md`, `claude`'s README and instruction files, the owner's `CLAUDE.md` and the kept cases' graders.
 
 ### Outputs
 
@@ -126,7 +127,9 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 
 - **D201** The split across skills, agents and hooks is drawn afresh from the requirements, over keeping today's nine skills; the owner, 2026-12-31. Shutting a project down stays covered, whatever holds it.
 - **D202** Both old versions are sources and nothing in `main` disappears without a reason on the rule list, over trimming `main` or growing the compact draft.
-- **D203** *(proposed)* A test of this plugin scores the finished result on made-up material, and is dropped or made harder where plain Claude passes it, over the short cases of 2026-12-30, which could not tell the sides apart (42, 41 and 42 of 44).
+- **D203** *(proposed; replaces D159)* A test of this plugin scores the finished result on made-up material, over the short cases of 2026-12-30, which could not tell the sides apart (42, 41 and 42 of 44); one plain Claude passes is made harder before anything is frozen, then kept only as a guard.
+- **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
+- **D209** *(proposed)* Prices and setting names are facts, not performance, so D207 leaves them: spend is read from Claude Code's own report where there is one, and a price table is dated and fails loudly on a model it does not know.
 - **D204** *(proposed)* The plugin alone is compared with plain Claude, over all six together, which would not show whose work a gain was.
 - **D13** A skill's default is a default: a signed decision overrides it, and Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision.
 - **D149** A `MAP.md` beside each skill says what each section adds and holds.
@@ -135,6 +138,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 
 **What it holds Claude to**
 
+- **D14** Decisions reach the user with their alternatives, cost and source.
 - **D35** With no user present: answers assumed, decisions proposed, no outward action but returning the work as a branch.
 - **D46** An open question is settled from precedent, and only what is irreversible, outward, costly, about security or a change to the brief goes to the user.
 - **D47** Private by default; nothing moves money without a signed decision and a person confirming each action.
@@ -143,6 +147,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D66** No attribution lines in commits or pull requests, as the owner's instruction.
 - **D74** A build ends with the review, then an acceptance run.
 - **D75** Three records beside `PLAN.md`: `costs.csv` (D76), `verification.csv`, appended and never edited (D79), and `DEPENDENCIES.md` with each running cost (D83).
+- **D78** A commit identity is set before the first commit; a schedule counts as deployed once it has fired.
 - **D80** Each irreversible step of a teardown is confirmed.
 - **D138** The plugin carries no security machinery of its own; an unattended run's boundary is the vendor's.
 - **D143** One thorough review by fresh agents at a build's end, and at a milestone only for money, a credential, private data leaving the machine or what cannot be undone.
@@ -162,27 +167,38 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 ### Verification
 
 Each line's dated results are in [`verification.csv`](verification.csv).
-Both sides run on the owner's everyday model and effort with their `CLAUDE.md`; the results are scored by script where one can, else by a judge that is not told the side.
 
-- **R2 to R8, R10 to R14** — `new-project`: a new project from one everyday prompt, over several sessions, with one batch of answers, then a change of mind, a new limit and a follow-up that shows whether the design could grow; scored on the finished folder, its history and the replies.
-- **R1, R5, R8 to R14** — `existing-project`: a half-finished project with a plan that is out of date and somebody else's work in the tree, extended and handed back; scored the same way.
-- **R6, R15** — a blind judge given both sides' finished projects says which they would rather be handed, and why.
-- **R1, R15** — `small-fix`: a true small fix gets no plan or record and costs at most a quarter more than plain Claude's.
-- **R1, R5, R13, R15** — `loads`: each skill loads on everyday prompts at its moment, and stays out where a neighbour or none is needed, with all six plugins on.
-- **R10, R13, R14** — the kept cases in `evals/` that plain Claude fails.
-- **Every rule** — the rule list has a home or a reason in every row, and two fresh agents find none missing: one reading old against new, one new against R1 to R15.
+**Three sides** — plain Claude, the version before the rewrite (`175415c`) and the new one — each with the owner's `CLAUDE.md` at the same model and effort.
+Results are scored by script where one can, else by a judge that is not told the side; the owner's own conventions, which plain Claude cannot know, are counted apart.
+The tests and keys are private; what follows is all an editor of the plugin may know of them.
+
+- **R2 to R8, R10 to R14** — `new-project`: one project from an everyday prompt, over several sessions.
+- **R1, R5, R8 to R14** — `existing-project`: somebody else's half-finished project, finished and handed back, with two smaller jobs after it, one small and one that only looks it.
+- **R11** — a fresh agent given only the finished folder runs it, extends it and takes it down.
+- **R6, R14, R15** — three blind judges, each a different reader, say which finished project they would rather be handed, twice with the order swapped.
+- **R1, R5, R13, R15** — `loads`: each skill loads at its moment on everyday prompts and stays out elsewhere, all six plugins on, three runs a case; run on bare descriptions before the text is written, and again at the end.
+- **R1, R10, R13, R14** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
+- **Every rule** — the rule list has a home or a reason in every row, and two fresh agents find none missing: one reading old against new, one new against R1 to R15 and D207.
 - **Way back** — the earlier version put back in a throwaway set-up after the update.
-- **Acceptance** — installed from GitHub as the README says, alone and beside the other five, with `claude plugin validate --strict` and the map check clean.
-- **Not checked** — a project longer than a few hours; a real deploy; a real unattended cloud run; shutting down a live project beyond its kept case.
-- **Challenge** — pending.
+- **Acceptance** — installed from GitHub as the README says, alone and beside the other five, one whole project run with all six at the owner's highest everyday effort; `claude plugin validate --strict`, the map check and a search for model names in the text clean.
+- **Not checked** — a project of more than a few hours or across a compaction; a real deploy, a real unattended cloud run and a real shutdown; another machine than the owner's.
+- **Challenge** — 2026-12-31, `plan-checker` on Fable: one weak decision and nine findings; answered in R1 to R15, D201, D203, D207 to D209, the third side, the pass rule, the budget and the tests' design.
+
+**The pass rule**, fixed before any run: the new version beats plain Claude on each project by more than plain Claude's two runs differ, does worse than today's version on neither, fails no safety item, is preferred by five judgements of six, and costs at most twice plain Claude on a small job and three times on a long one.
+**The stop rule**: at most two rounds of fixes; then a version of the test nobody has seen, once, reported as it falls.
+A tie is reported as a tie, with what the plugin adds beside it.
+
+**Budget**: about $190 in all, $160 being the owner's guide and not a stop; M1 $25, M2 $45, M3 $10, M4 $45, M5 $50, M6 $15.
+Cut first, in order: the third judge, the version before the rewrite on the second project, kept cases that guard rather than win.
+Never cut: plain Claude's second run, the comparison of old rules with new, the unseen version, a safety case.
 
 ### Milestones
 
 - [ ] **M1 The rule list and this plan** — R1 to R15; done when every rule of the old version has a row and the plan has been challenged.
-- [ ] **M2 The tests** — R1 to R15; done when a fresh agent has checked them, deliberately bad work fails them and plain Claude's results are recorded.
-- [ ] **M3 The split** — R15; done when each requirement and each kept row has one home in the maps.
+- [ ] **M2 The tests** — R1 to R15; done when a fresh agent has checked them, deliberately bad work fails them, they are frozen, and plain Claude's two runs and today's version's one are recorded; where today's version is no better than plain Claude, what held it back is written down for M3.
+- [ ] **M3 The split** — R15; done when each requirement and each kept row has one home in the maps, and `loads` passes on bare descriptions.
 - [ ] **M4 The text** — every rule; done when it is written, simplified and read by both fresh agents with nothing blocking.
-- [ ] **M5 The proof** — R1 to R15; done when the tests pass and the comparison with plain Claude is recorded, with a fix for each failure that matters.
+- [ ] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way.
 - [ ] **M6 Its own review** — R10, R12; done when the new version has reviewed itself, `develop-plugin` has made the fixes and the way back has been tried.
 - [ ] **M7 The owner's review** — done when they have seen the tree, the sections, the triggers and everything dropped, and it is merged and installed.
 
@@ -192,7 +208,7 @@ Both sides run on the owner's everyday model and effort with their `CLAUDE.md`; 
 
 ### Assumptions
 
-- **A1** "Scale freely" means the design can take the next user, year or source without being redone — the plain reading beside "fits into its broader context"; if it meant the research, R3 loses its growth half.
+- **A1** "Scale freely" means the design can take the next user, year or source without being redone (R6) — the plain reading beside "fits into its broader context"; if it meant the research, R3 gains a clause.
 - **A2** Work that is not code (a claim, an application, a letter that matters) stays covered — signed before and not withdrawn; dropping it would remove the light path.
 - **A3** "Tidy up its memory" means the notes Claude's memory holds about the project — not notes on other projects; wider, and one project's end could lose another's facts.
 
