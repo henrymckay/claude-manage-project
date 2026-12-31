@@ -69,3 +69,5 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 87,,,21.92,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"older tests: plain Claude, the upgrade, the version in use and the short manage-project",2026-12-30,
 0,,,4.69,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices, and a $0.04 probe",older tests and two fixes: coordinator,2026-12-30,
 ,,,31.00,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the tools' own reports, from a running total (about)",test rounds of 2026-12-30 after round 5: the tidy-up and the older tests on the short plugins,2026-12-30,
+1,,,1.81,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the agent's transcript,"research on clear, direct replies",2026-12-31,
+0,,,7.37,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row in claude-develop-plugin, at costs.py's prices",planning with the owner and a repository of its own: coordinator,2026-12-31,
