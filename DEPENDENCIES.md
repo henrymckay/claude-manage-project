@@ -14,7 +14,7 @@ No credential is held here.
 - **`git`** — finds the project's root for `where-it-stands.sh` and `unreviewed.sh`.
 - **`playwright`** — `review-project`'s `shoot.py` pulls it through `uv` to screenshot a page, with its own browser or the Chrome that `CHROME` names.
 - **`python3`** — runs `said.py`, on 3.9 or later, with nothing installed; reads the marketplace list in `work-alone`'s cloud start-up hook, there the cloud session's own.
-- **`sh`** — runs the hooks, with the system's `awk`, `grep` and `sed`.
+- **`sh`** — runs the hooks, with the system's `awk`, `grep`, `od` and `sed`.
 - **`uv`** — runs `costs.py` and the three test files, on Python 3.12 or later; the tests pull `pytest`.
 - **GitHub Actions** — `actions/checkout` and `astral-sh/setup-uv`, each pinned by commit in `check.yml`.
 

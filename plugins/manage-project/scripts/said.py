@@ -6,18 +6,34 @@
 
 import argparse
 import collections.abc
+import dataclasses
 import json
 import os
 import pathlib
+import re
 import typing
 
-_NOT_TYPED: typing.Final = (
-    "<command-",
-    "<local-command",
-    "<system-reminder",
-    "<task-notification",
-    "Caveat:",
+_ABOUT: typing.Final = """\
+Every line of a message starts with "> ", under the time it was sent.
+"the user" heads only what the session's record says they typed or answered.
+"source not confirmed" heads text whose record names no sender, such as the prompt a
+script started the run with: check the work against it too, and say so where a fault
+rests on it alone.
+Text between <pasted_content> tags is something the user pasted: what they were looking
+at, not their instruction.
+"""
+_HARNESS: typing.Final = re.compile(
+    r"\s*(<[a-z]|\[request interrupted|caveat:)", re.IGNORECASE
 )
+
+
+@dataclasses.dataclass(frozen=True)
+class Message:
+    """A message of the session, and who its record says it is from."""
+
+    sender: str
+    sent: str
+    text: str
 
 
 def _find_transcripts() -> list[pathlib.Path]:
@@ -31,48 +47,65 @@ def _find_transcripts() -> list[pathlib.Path]:
     return sorted(projects.glob(f"*/{session}.jsonl")) if session else []
 
 
-def _is_typed(record: collections.abc.Mapping[str, typing.Any], *, text: str) -> bool:
-    """Return whether a user record holds the user's own words.
-
-    :param record: The transcript's record.
-    :param text: The text it carries.
-    :returns: False for what a command, a tool, a reminder, a summary or another
-        agent wrote; the record's own ``origin`` decides where it has one.
-    """
-    if record.get("isMeta") or record.get("isCompactSummary") or not text.strip():
-        return False
-    origin = record.get("origin")
-    if isinstance(origin, dict):
-        return origin.get("kind") == "human"
-    return not text.lstrip().startswith(_NOT_TYPED)
-
-
-def _list_blocks(
-    record: collections.abc.Mapping[str, typing.Any], *, kind: str
-) -> list[dict[str, typing.Any]]:
+def _list_blocks(content: object, *, kind: str) -> list[dict[str, typing.Any]]:
     """Return a message's content blocks of one kind.
 
-    :param record: The transcript's record.
-    :param kind: The block type wanted, ``text`` or ``tool_use``.
-    :returns: Its blocks, a plain string counting as one of text.
+    :param content: The message's content, a plain string counting as one text block.
+    :param kind: The block type wanted, such as ``text`` or ``tool_use``.
+    :returns: Its blocks.
     """
-    content = (record.get("message") or {}).get("content") or []
-    blocks = (
-        [{"text": content, "type": "text"}] if isinstance(content, str) else content
-    )
+    if isinstance(content, str):
+        content = [{"text": content, "type": "text"}]
+    blocks = content if isinstance(content, list) else []
     return [b for b in blocks if isinstance(b, dict) and b.get("type") == kind]
 
 
-def _read_answers(record: collections.abc.Mapping[str, typing.Any]) -> str:
-    """Return the user's answers to a question prompt, each under its question.
+def _name_sender(record: collections.abc.Mapping[str, typing.Any], *, text: str) -> str:
+    """Return who a message is from, as its heading says it.
 
     :param record: The transcript's record.
-    :returns: The answers, empty where the record holds none.
+    :param text: The text it carries.
+    :returns: The user only where the record says so, and nothing for what a command,
+        a tool, a summary or another agent wrote.
     """
-    result = record.get("toolUseResult")
-    answers = result.get("answers") if isinstance(result, dict) else None
-    pairs = answers.items() if isinstance(answers, dict) else ()
-    return "\n".join(f"[asked: {question}]\n{answer}" for question, answer in pairs)
+    if record.get("isMeta") or record.get("isCompactSummary") or not text.strip():
+        return ""
+    origin = record.get("origin")
+    if origin is None:
+        return "" if _HARNESS.match(text) else "source not confirmed"
+    human = isinstance(origin, dict) and origin.get("kind") == "human"
+    return "the user" if human else ""
+
+
+def _read_answers(result: collections.abc.Mapping[str, typing.Any]) -> str:
+    """Return the user's answers to a question prompt, each under its question.
+
+    :param result: What the question tool returned.
+    :returns: The answers, with the note the user typed beside one.
+    """
+    notes = result.get("annotations") or {}
+    lines = []
+    for question, answer in (result.get("answers") or {}).items():
+        note = (notes.get(question) or {}).get("notes")
+        lines += [
+            f"[asked: {question}]",
+            f"{answer}",
+            f"[noted: {note}]" if note else "",
+        ]
+    return "\n".join(filter(None, lines))
+
+
+def _unwrap(record: dict[str, typing.Any]) -> dict[str, typing.Any]:
+    """Return a message sent while Claude was at work in the form of one that waited.
+
+    :param record: The transcript's record.
+    :returns: The message an attachment holds, any other record as it stands.
+    """
+    queued = record.get("attachment") or {}
+    if queued.get("type") != "queued_command":
+        return record
+    message = {"content": queued.get("prompt")}
+    return {**record, **queued, "message": message, "type": "user"}
 
 
 def main() -> None:
@@ -89,24 +122,29 @@ def main() -> None:
     for path in paths:
         with path.open(encoding="utf-8", errors="replace") as lines:
             messages, skills = parse_lines(lines)
-        words = sum(len(text.split()) for _, text in messages)
-        print(f"# {len(messages)} messages the user typed, {words} words\n")
-        for sent, text in messages:
-            print(f"## {sent[:16].replace('T', ' ')} UTC\n\n{text.strip()}\n")
+        words = sum(len(message.text.split()) for message in messages)
+        print(f"# {len(messages)} messages, {words} words\n\n{_ABOUT}")
+        for message in messages:
+            quoted = "\n".join(
+                f"> {line}" for line in message.text.strip().splitlines()
+            )
+            sent = message.sent[:16].replace("T", " ")
+            print(f"## {sent} UTC, {message.sender}\n\n{quoted}\n")
         print(f"# Skills the session loaded\n\n{', '.join(skills) or 'none'}")
 
 
 def parse_lines(
     lines: collections.abc.Iterable[str],
-) -> tuple[list[tuple[str, str]], list[str]]:
+) -> tuple[list[Message], list[str]]:
     """Return what the user typed in a transcript and the skills it loaded.
 
     :param lines: The transcript's lines, one JSON record each; a broken one, such
         as the last line of a session still running, is passed over.
-    :returns: Each message with the time it was sent, oldest first and counted once
-        where a resumed session repeats its record, then the skills' names.
+    :returns: Each message, oldest first and counted once where a resumed session
+        repeats its record, then the skills' names.
     """
-    messages: dict[str, tuple[str, str]] = {}
+    asked: set[str] = set()
+    messages: dict[str, Message] = {}
     skills: dict[str, None] = {}
     for line in lines:
         try:
@@ -115,20 +153,31 @@ def parse_lines(
             continue
         if not isinstance(record, dict) or record.get("isSidechain"):
             continue
+        record = _unwrap(record)
+        content = (record.get("message") or {}).get("content")
         if record.get("type") == "assistant":
-            for block in _list_blocks(record, kind="tool_use"):
+            for block in _list_blocks(content, kind="tool_use"):
                 name = (block.get("input") or {}).get("skill")
                 if block.get("name") == "Skill" and name:
                     skills[name] = None
+                elif block.get("name") == "AskUserQuestion":
+                    asked.add(block.get("id"))
         elif record.get("type") == "user":
-            blocks = _list_blocks(record, kind="text")
-            text = "\n".join(block.get("text", "") for block in blocks)
-            said = _read_answers(record) or (
-                text if _is_typed(record, text=text) else ""
-            )
-            if said:
+            result = record.get("toolUseResult")
+            calls = {
+                b.get("tool_use_id") for b in _list_blocks(content, kind="tool_result")
+            }
+            if calls and calls <= asked and isinstance(result, dict):
+                sender, text = "the user", _read_answers(result)
+            else:
+                text = "\n".join(
+                    b.get("text", "") for b in _list_blocks(content, kind="text")
+                )
+                sender = _name_sender(record, text=text)
+            if sender and text:
                 key = record.get("uuid") or f"line {len(messages)}"
-                messages.setdefault(key, (record.get("timestamp", ""), said))
+                sent = record.get("timestamp") or ""
+                messages.setdefault(key, Message(sender=sender, sent=sent, text=text))
     return list(messages.values()), list(skills)
 
 
