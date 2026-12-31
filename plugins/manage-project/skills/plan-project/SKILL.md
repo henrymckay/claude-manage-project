@@ -16,7 +16,7 @@ The start-up list holds the whole method of a small and a middle job: one that p
 What that list leaves out:
 
 - **Small** is one place, where a search shows the fix breaks nothing that relies on it: a one-line bug is small though other code calls the function.
-  One edit undoes it, and it adds nothing new that a person or program reads; where it is not code, it is a page or less that commits the user to nothing hard to take back.
+  One edit undoes it, and it adds nothing new that a person or program reads; where it is not code, it changes a page or less and commits the user to nothing hard to take back.
 - **Middle** may read or keep private data, as long as it stays on its one user's machine and nobody else relies on it.
 - **Sizeable** takes in a deploy, and data or a new or breaking interface that others rely on.
   Its `PLAN.md` comes before its first line of code, since nothing else says what it is for or how it is undone: start in plan mode unless nobody is present or no questions are wanted, plan in the session, and say first where a stronger model or more effort (`/effort`) would serve, since planning is a judgement.
