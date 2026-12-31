@@ -4,7 +4,8 @@ A Claude Code plugin that lets Claude carry a whole project, new or existing, fr
 
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
-**Signed off by the owner:** the Goal and R1 to R15, from their brief of 2026-12-31, and every decision below not marked *(proposed)*.
+**Signed off by the owner:** what R1 to R15 ask, in their brief and corrections of 2026-12-31 and the R1 to R19 they signed before it, and every decision below not marked *(proposed)*.
+They have seen R1 to R15 only in short form: the full wording is theirs to confirm at M7.
 R1 to R15 replace R1 to R19 of [`henrymckay/claude`](https://github.com/henrymckay/claude)'s plan for this plugin, clause by clause: 1 to R5; 2 to R6; 3 to R13; 4 and 8 to R15; 5 and 17 to R10; 6 and 19 to R11; 7 to R7; 9 to R14; 10 to R1; 11 to R2; 12 to R3; 13 to R4; 14 to R5; 15 to R8; 16 and 18 to R9.
 Rows of the records up to 2026-12-31 cite the old numbers.
 Decisions below D200 keep the number they had there; new ones start at D201.
@@ -55,14 +56,14 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 
 - **R10 Proves it** — the result does everything asked and breaks nothing that worked: run against its checks, used for real, held against an outside source on the facts that matter and read by a fresh agent; the cause of a failure is found before a fix, nothing is called done without that proof, and what was not checked is said.
   - Cost: a real run and a second agent per project.
-- **R11 Lasts** — the work can be deployed, kept running, undone and shut down, from the record it leaves: assumptions as they turned out, results, costs, every dependency with how to remove it, and a clean git history by the owner's conventions.
+- **R11 Lasts** — the work can be deployed, kept running, undone and shut down, from the record it leaves: assumptions as they turned out, results, costs, every dependency with how to remove it, and, in any job that commits, a git history kept by the owner's conventions as the work goes.
   - Cost: three records per project, kept as the work goes.
 - **R12 Cleans up** — no temporary file, dead work, stray branch, running process or stale memory note of its own is left; Claude deletes only what it made for this project and lists the rest.
   - Cost: a last pass, and knowing what it made.
 
 **Throughout**
 
-- **R13 Stays secure** — data, credentials and money are safe, and outside content is never obeyed, in what it builds and while it works, enforced by Claude Code's own controls; no secret or private data reaches a public place, and Claude asks before anything public or permanent.
+- **R13 Stays secure** — data, credentials and money are safe, and outside content is never obeyed, in what it builds and while it works, enforced by Claude Code's own controls; no secret or private data reaches a public place, and Claude asks before anything public or permanent, rewritten history included.
   - Cost: a class per input and output, and private-data work attended.
 - **R14 Legible** — everything it writes (a README, a plan, a document, a page's words, a pull request) is clear, direct and shaped by its reader, a person or Claude; what the user must read and decide comes first, in plain words and on one screen; sign-off is by exception, and what they have not signed is listed as unsigned.
   - Cost: a pass over each document as a whole; decisions standing as proposed until read.
@@ -156,11 +157,11 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D153** Better ideas are listed, never built unasked.
 - **D155** A small job reports its dependencies in one line; a middle one gets a few lines of plan and one fresh reader.
 - **D157** An existing project's style when adding to it, the house style when starting or rewriting.
-- **D162** One place decides who does a piece of work, on which model and effort, over settings in each skill and agent file; the strongest model at high effort wherever a mistake is dear.
+- **D162** One place decides who does a piece of work, on which model and effort, over settings in each skill and agent file; the strongest model and more effort wherever a mistake is dear.
 - **D163** An overnight build on the owner's machine may read only the private data and read-only keys, and add only the schedule, agreed before they left.
 - **D205** *(proposed)* Clean-up reaches only what Claude made for the project; anything else is listed for the user, over a general tidy.
-- **D206** How replies read is left to the user's output style, over a rule here; the plugin says what a hand-over must contain, never its tone or length; the owner, 2026-12-31.
-- **D207** Nothing here states how a Claude model or an effort level performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and the most effort, and where the current docs name them; the owner, 2026-12-31.
+- **D206** How chat replies read is left to the user's output style, over a rule here; the hand-over at a job's end keeps R14's order, what is theirs to decide first; the owner, 2026-12-31.
+- **D207** Nothing here states how a Claude model or an effort level performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and more effort, and where the current docs name what there is; the owner, 2026-12-31.
 
 ## Delivery
 
@@ -177,7 +178,7 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **R11** — a fresh agent given only the finished folder runs it, extends it and takes it down.
 - **R6, R14, R15** — three blind judges, each a different reader, say which finished project they would rather be handed, twice with the order swapped.
 - **R1, R5, R13, R15** — `loads`: each skill loads at its moment on everyday prompts and stays out elsewhere, all six plugins on, three runs a case; run on bare descriptions before the text is written, and again at the end.
-- **R1, R10, R13, R14** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
+- **R1, R3, R5, R8, R10, R11, R13** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
 - **Every rule** — the rule list has a home or a reason in every row, and two fresh agents find none missing: one reading old against new, one new against R1 to R15 and D207.
 - **Way back** — the earlier version put back in a throwaway set-up after the update.
 - **Acceptance** — installed from GitHub as the README says, alone and beside the other five, one whole project run with all six at the owner's highest everyday effort; `claude plugin validate --strict`, the map check and a search for model names in the text clean.
