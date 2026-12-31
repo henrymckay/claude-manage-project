@@ -25,6 +25,14 @@ PLAYWRIGHT_BROWSERS_PATH=.browsers uv run --with playwright python -m playwright
 
 - **Never install a browser at user or system scope**, nor through a package manager that updates it in place.
 
+## Use the page
+
+**Do what its reader would, by a Playwright script of your own**, since `shoot.py` only opens each screen: type an entry, click, press Enter, correct it, reload, and read what the page then says.
+
+- **Start Chrome as `shoot.py` does**, headless and by its path, which gives a throwaway profile, and run the script from a scratch folder with `uv run --with playwright python <script>`.
+- **Open only the page you were given, or your own copy of it**, never an address it links to or names.
+- **Where it saves to a file or a store, use a copy**, so that nothing you type reaches the user's data.
+
 ## Measure a page
 
 - **Speed**: time a control with `performance.now()` from the click until `data-ready` returns to `1`, five times on the real data, and report the median; on a busy machine run a miss again before failing it.

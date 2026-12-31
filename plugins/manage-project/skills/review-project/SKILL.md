@@ -37,16 +37,18 @@ The end goes in this order:
 **Four things are never skipped where they apply**: the fresh reader, the security review, the acceptance run and, for a figure worked out by a rule, the outside source or the line saying none was reached.
 Only the user's words or a signed decision drop one, never a proposed decision: a build that sizes itself down skips the review that would find its defects.
 
-**A later change is proved on what it touches**, its lines of Verification and any security review or new reader due included, not by this whole end again; a sizeable one keeps the acceptance run.
+**A later change is proved on what it touches**, its lines of Verification and any security review due included, not by this whole end again.
+It gets a reader only where it adds a surface, a rule for figures or an audience, and a sizeable one keeps the acceptance run.
 
 A project of the user's own older than the three record files gets them now (`references/late-records.md`).
 
 ## Have it read
 
 **One fresh agent reads the finished work, once, before the reply that hands it over**, whoever asked for it: the `evaluator` where its user mainly meets a page or screen, whose figures and facts it holds against their data too, else the `reviewer`.
-It sees what a maker passes over, but costs all its report sets off: a build read three times kept twice the serious faults of one read once (2026-12-31).
+It sees what a maker passes over, but costs all its report sets off, and in the one comparison made, a finished tool a side, more readers left no fewer serious faults (2026-12-31).
 
 - **The main session starts it even when told to do the work itself**, which forbids passing the work on whole, not a reader.
+- **For a sizeable job ask for the effort in the call that starts it**: at least what the current docs give for hard judgement, and never less than the session's (`choose-model`'s `references/set-a-model.md`).
 - **Give a `reviewer` what its description asks for, with the plan and the sources, an `evaluator` what `references/start-an-evaluator.md` lists**, never your conclusions, which it would tend to confirm.
   Where it may not read the skills' folders put the rules in the brief, and report a read that never saw them as partial.
 - **It judges every lesser surface too**, by `design-interface` and `references/evaluate.md`, named in a `reviewer`'s brief.
@@ -69,7 +71,7 @@ Where the user asked only for a review or audit, report and change nothing.
   What is the user's (`work-alone`, What stays the user's) waits for their reply to the report.
 - **Prove each fix yourself**: run the finding's own evidence again, and look at a page's new picture; at the end run every check again, which in a build is the acceptance run.
 - **Commit each fix on its own**, and bring `PLAN.md` and the README up to date.
-- **Start a new reader only where a fix moved a fact, an amount, an argument or what the thing does, and the next step cannot be taken back**: money moved, something sent, filed, deleted or put live.
+- **Start a new reader only where a fix moved a fact, an amount, an argument or what the thing does, and the next step cannot be taken back**: money moved, something sent, filed, deleted or put live; or where it is a milestone's security fix (`secure-project`'s `references/review.md`).
   It gets the fixes and the findings they answer, never your account.
 - **That second look is the last**, unless it finds a fault that changes the result: fix that, have a third read it, and report what still fails.
   Anything smaller it finds is fixed and named in the report.
