@@ -1,11 +1,14 @@
-# Vet a plugin
+# Read a plugin before proposing it
 
-What to read before a plan names an outside Claude Code plugin, for `SKILL.md`'s Vet a plugin, which says why and when one is refused.
-Say what each check found beside the proposal (code.claude.com/docs/en/plugins/security, read 2026-12-30).
+What plugins may do, and what each marketplace checks, is at code.claude.com/docs/en/plugins/security.md; what follows was read on 2026-12-30.
 
-- **Who publishes it.** `claude plugin marketplace list` prints each marketplace's source; the official names, such as `claude-plugins-official`, are accepted only from `github.com/anthropics/`, the community names pin nearly every entry to a commit, and every other marketplace is third-party, whatever its name suggests.
-Anthropic's own install warning says it does not control or verify what a plugin includes, so a listing is not a review.
-- **What it runs.** Clone its source at the version the listing names, read `hooks/hooks.json`, `.mcp.json`, any language-server configuration and every file in `bin/`, and run `claude --plugin-dir <clone> plugin details <name>`, which reads the files without starting a session, for its component inventory; a skill-only plugin runs nothing, while a hook, monitor or server runs on every session it is enabled in.
-- **Where it sends data.** A server or hook that calls an outside service is an outside service in `SKILL.md`'s class table (Decide where each class may go), so a project holding private data names it in a signed-off decision or does without it.
-- **Its licence and upkeep** — a licence that allows the use, and a source maintained recently enough to follow the tool it covers.
-- **Its version, pinned.** Record the version or commit installed; auto-update is on by default for the official marketplaces and off for the rest, so a reviewed plugin can change on disk after it was vetted, and a review reads the installed version again (`claude plugin list`).
+- **Who publishes it**: `claude plugin marketplace list` prints each marketplace's source.
+  The official names (`claude-plugins-official`) are accepted only from `github.com/anthropics/`, the community names pin nearly every entry to a commit, and every other marketplace is third-party, whatever its name suggests.
+  A listing is not a review: Anthropic's install warning says it does not verify what a plugin includes.
+- **What it runs**: clone its source at the version the listing names, and read `hooks/hooks.json`, `.mcp.json`, any language-server configuration and every file in `bin/`.
+  `claude --plugin-dir <clone> plugin details <name>` lists its parts without starting a session.
+  A plugin of skills alone runs nothing; a hook, monitor or server runs in every session it is enabled in.
+- **Its licence and upkeep**: the licence allows the use, and the source is maintained recently enough to follow the tool it covers.
+- **Where it sends data**: a server or hook that calls an outside service is one in the class table, so a project holding private data names it in a signed decision or does without it.
+- **What was installed**: record the version or commit.
+  Official marketplaces update by themselves and the rest do not, so a vetted plugin can change on disk: a review reads the installed version again (`claude plugin list`).

@@ -1,20 +1,37 @@
-# Use Claude Code's own controls
+# What Claude Code's controls leave open
 
-What each of Claude Code's controls does and leaves open, for `SKILL.md`'s Use Claude Code's own controls, which holds the rules for using them (code.claude.com/docs/en/permissions, permission-modes, sandboxing, sandbox-reference and managed-settings, read 2026-12-30).
+What each does today is in its docs, under code.claude.com/docs/en/: `permission-modes.md`, `permissions.md`, `sandboxing.md` and `settings.md`.
+What follows is what they do not stop, read on 2026-12-31.
 
-## Know what each control does
+## Modes and rules
 
-- **A permission mode**: `default`, shown as Manual, asks before edits, commands and network requests; `acceptEdits` takes file edits and common file commands in the working folder unasked; `plan` reads, plus commands the classifier approves where auto mode is available; `auto` runs without routine prompts while a classifier checks each action, and is the mode a terminal session (from Claude Code 2.1.283) and a scheduled task's run start in; `dontAsk` refuses every call that would otherwise prompt, though an installed mod can still approve some, and is the mode for a local run nobody watches; `bypassPermissions` asks about almost nothing, though no mode auto-approves a tool an explicit ask rule matches.
-- **Permission rules** under `permissions.deny`, `ask` and `allow`, checked in that order with the first match deciding: deny `Read` of `.env` and every secret store; a connector's tool is `mcp__<server>__<tool>`, its whole server `mcp__<server>__*`.
-The docs call Bash rules that constrain arguments fragile — `*` matches spaces, and only a fixed set of wrappers is stripped — so such a rule is never the only thing between a command and a secret.
-- **The built-in sandbox**, off by default and turned on with `/sandbox` or `sandbox.enabled`: it confines shell commands' writes to the working folder and a temporary folder, and their network to `sandbox.network.allowedDomains`, which starts empty; Claude's file tools, MCP servers and hooks run outside it, a refused command may be retried unsandboxed unless `allowUnsandboxedCommands` is false, and where the platform has no sandbox (native Windows) commands run unsandboxed unless `failIfUnavailable` is true.
-The temporary folder is per user, not per session — `/tmp/claude-<uid>`, which holds every other session's scratch folder — so a sandboxed command can change a script another session will later run unsandboxed unless `sandbox.filesystem.denyWrite` names those folders; and it reads most of the machine and inherits Claude Code's environment, exported secrets included, unless `sandbox.filesystem.denyRead` and `sandbox.credentials` narrow it (`build-project`'s `assets/local-run.json` does the first two).
-From Claude Code 2.1.341 it hides the common credential folders from sandboxed commands by default (`~/.ssh`, `~/.aws`, the Google Cloud, Azure and GnuPG folders, Claude Code's own sign-in files), but not the keychain, the npm, GitHub CLI, Docker and Kubernetes credentials or a project's `.env`; and though writes to `.git/hooks` and `.git/config` can fail, the rest of `.git` stays writable, where a planted file can run a program outside the sandbox on the next git command, unless `denyWrite` names the folder, which also stops a sandboxed `git commit`.
-**"Bash sandboxing isn't a security boundary"**: whoever chooses the commands can get round it, so what must be contained runs in a container or virtual machine.
-- **Managed settings**, at `/Library/Application Support/ClaudeCode/managed-settings.json` on macOS and `/etc/claude-code/managed-settings.json` on Linux, override every other level, and only they can set `allowManagedPermissionRulesOnly`, `allowManagedHooksOnly` and `strictKnownMarketplaces`, so a project's own settings cannot loosen them; a cloud session reads none of a device's.
+- **`auto`, the mode a session may start in, does not guarantee safety**, by its own docs.
+- **`dontAsk` refuses whatever would otherwise prompt**, though an installed mod can still approve some; it is the mode for a local run nobody watches, where an ask rule becomes a refusal.
+- **`bypassPermissions` asks about almost nothing**, though no mode approves a tool that an explicit ask rule matches.
+- **A Bash rule that constrains arguments is fragile** (`*` matches spaces, and few wrappers are stripped), so it is never the only thing between a command and a secret.
+- **A cloud session reads none of a device's managed settings.**
 
-## Start from the settings template
+## The sandbox
 
-**Start from `assets/settings.json`, a starting set of denies and asks, permission rules and nothing else.**
-It denies Claude's file tools the usual secret files at any depth (`Read(//**/.env)`) and stores (`~/.ssh`, `~/.aws`, the keychain and the CLI credential files), edits inside `.git`, printing a stored `gh`, git or keychain credential, a mirror or pruning push, a branch deleted by push and a history filter; and it asks before an edit to `.claude/`, `CLAUDE.md`, the owner's own settings, hooks, plugins, rules and skills under `~/.claude` (not its memory), CI workflows or the pre-commit configuration (stricter than `SKILL.md`, which has a project's own only reported), a force-push in its common spellings, a destructive git command, printing the environment, and a connector tool whose name orders, converts, transfers, pays, sends, posts, shares or deletes — an ask that `dontAsk` turns into a refusal when nobody is present.
-**What it does not stop**: a command that reads a file without naming it — in a session with the template, the Read tool and `cat .env` were refused while a `python3` one-liner printed the file (tried 2026-11-22, Claude Code 2.1.330); the sandbox stops that for a path it is told to hide, and on Linux takes no wildcard such as `//**/.env`, so name each; a shell write (`echo >`, `cp`) into a file whose edit the template only asks about; a git command written another way (`git -C . push`, `git -C . credential fill`, a push of `:branch`), since these patterns catch a slip and are no boundary; and a connector tool named otherwise, since the globs match case and spelling, so list each tool a connector offers that acts by its exact name.
+**Only the sandbox, with its unsandboxed retry off and the secret's path under `sandbox.filesystem.denyRead`, keeps a script from a secret**: a deny rule stops Claude's file tools and the commands it recognises, not a one-liner that opens the file another way.
+
+- **Claude's file tools, MCP servers and hooks run outside it.**
+- **A refused command may be tried again outside it** unless `allowUnsandboxedCommands` is false.
+- **Where the platform has none**, such as native Windows, commands run without it unless `failIfUnavailable` is true.
+- **It reads most of the machine and inherits the environment**, exported secrets included, unless `sandbox.filesystem.denyRead` and `sandbox.credentials` narrow it.
+  It hides the common credential folders, but not the keychain, the `npm`, GitHub CLI, Docker and Kubernetes credentials or a project's `.env`: name those, one by one on Linux, which takes no wildcard such as `//**/.env`.
+- **Its temporary folder is the user's, not the session's** (`/tmp/claude-<uid>`), so a command in it can change a script another session will later run outside it, unless `sandbox.filesystem.denyWrite` names those folders.
+- **Most of `.git` stays writable**, where a planted file can run a program outside the sandbox on the next git command, unless `denyWrite` names the folder, which also stops a sandboxed `git commit`.
+- **"Bash sandboxing isn't a security boundary"**: whoever chooses the commands can get round it, so what must be contained runs in a container or a virtual machine.
+
+## The settings template
+
+`assets/settings.json` is a starting set of denies and asks, permission rules and nothing else.
+**The owner merges it** into their user settings, or into the `--settings` file of a local run nobody watches, never into a project's settings, where its asks would stop a cloud run for an answer it cannot get.
+
+It does not stop:
+
+- a command that reads a file without naming it, which only the sandbox does;
+- a shell write (`echo >`, `cp`) into a file whose edit it asks about;
+- a git command written another way (`git -C . push`, `git -C . credential fill`, a push of `:branch`), since its patterns catch a slip and are no boundary;
+- a connector's tool named otherwise, since they match case and spelling: list each tool a connector offers that acts, by its exact name.
