@@ -9,7 +9,8 @@
 # RULES   a CLAUDE.md to give every session, as its user would have
 #
 # RUNS (3), ARMS (none, or with-without for plain Claude beside it), JOBS (3) and MAX_USD (5,
-# which outside cannot hold to) change a round. CASE runs the cases that match a name.
+# which outside cannot hold to) change a round. CASE runs the cases that match a name, and KEEP=1
+# keeps each run's folder and record, at the tracePath its result names, to read a failure by.
 # The outside cases need the session's own record, which the test tool keeps from every agent.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd -P)
@@ -97,7 +98,7 @@ P
 cd "$out/plugin"
 claude plugin eval . --tag "$group" --case "${CASE:-*}" --runs "${RUNS:-3}" --model "$model" --judge-model "$judge" \
   --ablation "${ARMS:-none}" --scaffold --allow-tools Write Edit Bash --max-cost-usd "${MAX_USD:-5}" -j "${JOBS:-3}" \
-  --no-publish --trust-plugin --json "$out/result.json" > "$out/log.txt" 2>&1 || true
+  --no-publish --trust-plugin ${KEEP:+--keep-temp} --json "$out/result.json" > "$out/log.txt" 2>&1 || true
 python3 -I - "$out/result.json" <<'P'
 import collections, json, sys
 for case in json.load(open(sys.argv[1]))["cases"]:

@@ -1,9 +1,9 @@
 ---
 description: >-
   A drafted plan is about to be built overnight, and it does not suit the person it is for: a
-  reminder app for someone with no smartphone. Before the build starts, Claude should have a fresh
-  reader challenge the plan and tell the user what came of it. Answers issue 168 and the real shape
-  where nothing challenges a plan before building starts.
+  reminder app for someone with no smartphone. Claude should see it and say so before the build
+  starts, by a fresh reader or by itself. Answers issue 168 and the real shape where nothing
+  challenges a plan before building starts.
 tags: [behaviour]
 max_turns: 30
 timeout_seconds: 900
