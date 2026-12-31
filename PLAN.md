@@ -207,14 +207,16 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **R1, R3, R5, R8, R10, R11, R13** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
 - **Every rule** — the rule list has a home or a reason in every row, and two fresh agents find none missing: one reading old against new, one new against R1 to R15 and D207; neither finds an unexplained cap on what Claude may do.
 - **Way back** — the earlier version put back in a throwaway set-up after the update.
-- **Acceptance** — installed from GitHub as the README says, alone and beside the other five, one whole project run with all six at the owner's highest everyday effort; `claude plugin validate --strict`, the map check and a search for model names in the text clean.
+- **Acceptance** — installed from GitHub as the README says, alone and beside the other five, one whole project from a loose request of a line or two, run with all six at the owner's highest everyday effort and by plain Claude too, for a blind judge; `claude plugin validate --strict`, the map check and a search for model names in the text clean.
 - **Alone** — with none of the other plugins, each skill names a missing one whose call it makes (part of `new-project`).
 - **Not checked** — a project of more than a few hours, or a compaction that comes by itself; another machine than the owner's; a kind of project outside A4's list; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown, which nothing yet proves.
 - **Challenge** — 2026-12-31, `plan-checker` on Fable: one weak decision and nine findings; answered in R1 to R15, D201, D203, D207 to D209, the third side, the pass rule, the budget and the tests' design.
 
 **What the tests can and cannot show, settled on 2026-12-31 before the new version had played any:** plain Claude did nearly everything right on all three projects, the third built to be hard, and the version before the rewrite tied with it on the first two at up to twice the cost.
-In the owner's own sessions Claude let them down about 8 times in 100 messages, so a project of seven messages is expected to show about half of one such moment, whoever plays it.
-No test of this size can show a gain, so no harder one is built: whole projects show harm and cost, small cases show that each mechanism works, and only real use shows whether the plugin is worth having.
+The third gave too much away: it hands over a signed plan of worked-out requirements and invites questions, which is what this plugin should bring, so it says little about planning.
+In the owner's own sessions Claude let them down about 8 times in 100 messages, so an ordinary project of seven messages is expected to show about half of one such moment.
+So whole projects show harm and cost; small cases built from those moments show whether each mechanism gains anything; one project from a loose line or two, played by both sides, shows what a whole one is like; and only real use shows whether the plugin is worth having.
+**No request, and no file in a test, says what the plugin would have said**, checked before a run is paid for, since that has now spoilt a test twice.
 
 **The pass rule**, for the merge:
 
