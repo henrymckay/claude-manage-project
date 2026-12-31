@@ -145,6 +145,11 @@ def test_when_last_milestone_ticked_unreviewed_then_reminder_is_valid_json(
     assert "unreviewed" in reminder["hookSpecificOutput"]["additionalContext"]
 
 
+def test_when_reminded_then_whole_report_asked_for_again(session: _Session) -> None:
+    said = json.loads(session.stop())["hookSpecificOutput"]["additionalContext"]
+    assert "end with the whole report again" in said
+
+
 def test_when_started_outside_the_project_then_plan_found_from_transcript(
     session: _Session,
 ) -> None:
@@ -210,6 +215,10 @@ def test_when_event_leaves_doubt_then_silent(
         pytest.param(
             _run("Agent", subagent_type="manage-project:reviewer"), id="reviewer"
         ),
+        pytest.param(
+            _run("Agent", subagent_type="develop-plugin:fresh-reader"),
+            id="another plugin's reader",
+        ),
         pytest.param(_run("Skill", skill="code-review"), id="code-review"),
         pytest.param(
             lambda s: _append(s.records, "x,y,z,Acceptance,ok,pass,review"),
@@ -240,6 +249,14 @@ def test_when_a_skill_only_named_for_review_loaded_then_reminded(
     session: _Session, skill: str
 ) -> None:
     _append(session.transcript, _call("Skill", skill=skill))
+    assert session.stop() != ""
+
+
+@pytest.mark.parametrize("agent", argvalues=["general-purpose", "plan-checker"])
+def test_when_only_an_agent_of_another_job_ran_then_reminded(
+    agent: str, session: _Session
+) -> None:
+    _append(session.transcript, _call("Agent", subagent_type=agent))
     assert session.stop() != ""
 
 
