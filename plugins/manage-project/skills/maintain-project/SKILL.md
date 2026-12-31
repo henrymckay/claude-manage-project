@@ -22,9 +22,10 @@ Without one, build the list first from the repository, its workflows, each host'
 
 ## Mend or undo a failure
 
-- **Where people are being hurt by it, put the last good version back first**, by the host's own way back, taken from its docs; then look for the cause.
+- **Where people are being hurt by it, propose first to put the last good version back**, by the host's own way back, taken from its docs, and do it on the owner's yes, since it is a deploy; with nobody there, prepare it and open the report with it.
+  Then look for the cause.
 - **Read the failure from the job's own output**, which the owner or a session they start does.
-- **Change nothing by hand on the host**: propose the fix as a pull request with the failing case as a test, and the owner's merge deploys it.
+- **Change nothing else by hand on the host**: propose the fix as a pull request with the failing case as a test, and the owner's merge deploys it.
 - **Try a restore into a scratch copy**, never over the live data.
 
 ## Agree what goes and what stays
@@ -33,6 +34,6 @@ Without one, build the list first from the repository, its workflows, each host'
 - **One yes covers the steps that can be undone, together**: a schedule disabled, a service paused, a page taken down that a redeploy restores.
 - **Each step that cannot be undone needs its own yes when it is reached**, naming the thing and what it holds: deleting a store, a bucket, a repository or an account, or revoking a credential.
 - **An account the owner uses for anything else** is never closed.
-- **With nobody present, remove nothing** but what they ordered in this session and one step undoes: the rest goes in the report as a list.
+- **With nobody present, remove only what is already agreed (`work-alone`, Know who is there) and one step undoes**: the rest goes in the report as a list.
 
 Read `references/take-down.md` before the first step.
