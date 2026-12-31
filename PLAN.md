@@ -43,7 +43,7 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
   - Cost: assumptions stand until the user reads them.
 - **R6 Makes it excellent** — the simplest design that does the whole job, finished like the best of its kind, with ideas beyond the brief listed, never built unasked.
   - Cost: a research step, designs compared, rounds of rework.
-- **R7 Spends well** — the right model, effort and agents for each piece, the cost said before it is spent, and a limit held.
+- **R7 Spends well** — the right model, effort and agents for each piece, chosen from what is available and documented that day, the cost said before it is spent, and a limit held.
   - Cost: a hand-off where one pays; a cloud session has no spend cap, so its cost is read afterwards.
 - **R8 Stays on track** — one `PLAN.md` in a standard form, milestones ticked only on proof, and every goal, limit and correction holding through long work, new sessions and changes of mind, so the user says each once.
   - Cost: notes kept current and read again.
@@ -63,8 +63,8 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 
 - **R13 Stays secure** — data, credentials, money, outside content and anything public or permanent are safe in what it builds and while it works, enforced by Claude Code's own controls.
   - Cost: a class per input and output, and private-data work attended.
-- **R14 Uses git and writes the owner's way** — git conventions, Markdown shaped by its reader, and replies that are clear, direct and short.
-  - Cost: some always-on text.
+- **R14 Uses git and writes the owner's way** — git conventions, and every written artefact (a README, a plan, a document, a pull request) clear, direct and shaped by its reader.
+  - Cost: a pass over each document as a whole.
 - **R15 Adds to Claude** — it guides and never boxes in, is never worse than plain Claude, gains from each better model and tool, works with or without the owner's other plugins, and is cheap when unused.
   - Cost: a comparison with plain Claude for each large change.
 
@@ -154,7 +154,8 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D162** One place decides who does a piece of work, on which model and effort, over settings in each skill and agent file; the strongest model at high effort wherever a mistake is dear.
 - **D163** An overnight build on the owner's machine may read only the private data and read-only keys, and add only the schedule, agreed before they left.
 - **D205** *(proposed)* Clean-up reaches only what Claude made for the project; anything else is listed for the user, over a general tidy.
-- **D206** *(proposed)* The few lines on how replies read are always on, over a skill, which would have to load before every reply.
+- **D206** How replies read is left to the user's output style, over a rule here; the plugin says what a hand-over must contain, never its tone or length; the owner, 2026-12-31.
+- **D207** Nothing here states how a Claude model performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and where the current docs name it; the owner, 2026-12-31.
 
 ## Delivery
 
