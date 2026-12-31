@@ -2,17 +2,17 @@
 
 ## Decide by the reasons
 
-- **A precedent settles the call only where its reason holds here**: name the property the reason turns on, check that the new case has it, and otherwise search on.
+- **A precedent, an answer already given, settles the call only where its reason holds here**: name the property the reason turns on, check that the new case has it, and otherwise search on.
 - **A proposed decision in another plan is a hint**, never a precedent.
   A neighbouring project is one this one reads from or feeds, or another of the user's repositories on this machine.
-- **Where no single precedent fits, the reasons the house picks repeat are the precedents**:
+- **Where no single precedent fits, go by the reasons that the skills' own defaults keep giving**:
   - **Keep one copy of each fact**: one record type, one error model, one place for a query, a pointer in place of a second statement; two copies give two answers once a change misses one.
   - **Make a second run safe**: overwrite rather than append, replace a file whole rather than write in place, one code path for the scheduled run and the repair.
   - **Fail loudly**: an error, an exit code or a count over a quiet wrong answer, so a typed literal over a string and a quarantine over a dropped row.
   - **Measure before making it faster**: a timed run, not expectation, earns compaction, an incremental update or a quicker engine.
 
 Wrong: asking whether saved filters should live in JSON, SQLite or Postgres.
-Right: no question, and one decision line citing the house pick.
+Right: no question, and one decision line citing the skill's default.
 
 ## Leave room for the next case
 

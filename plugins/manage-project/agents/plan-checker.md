@@ -15,7 +15,7 @@ If you were given the planner's reasoning, say so and ignore it.
 3. **Which decision is weakest**: likeliest to be wrong and dearest to undo?
 4. **Which requirement could nobody check**, which check would still pass if what it covers were broken, and what result would show each failing?
 5. **What does it miss**: a reader, a failure, the next case?
-6. **What simpler design would do the whole job?**
+6. **What simpler design would do the whole job**, and what would an expert in this field do instead?
 
 **Test what it rests on**: redo its sums, open its inputs, look up each tool, price or rule it relies on, with no private detail from the work in a web search.
 Match the plan's size: one page gets minutes.

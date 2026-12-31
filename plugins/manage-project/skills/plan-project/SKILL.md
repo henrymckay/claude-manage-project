@@ -1,7 +1,7 @@
 ---
 name: plan-project
 description: >-
-  Planning work too big for a few lines: what exists learned first, the fewest requirements in the user's words, the simplest design, hard checks, one batch of questions, one PLAN.md. Load it before the first file of a project that will be deployed, scheduled, hold a credential, serve others or outgrow one page or tool, before a claim, dispute, application or event, and before changing a PLAN.md beyond a tick — even for "build me an app" or "help me dispute this". Not for one user's page.
+  Planning work too big for a few lines: what exists learned first, the fewest wants in the user's words, the simplest design, hard checks, one batch of questions, one PLAN.md. Load it before the first file of a project that will be deployed, scheduled, hold a credential, serve others or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or a PLAN.md change beyond a tick — even for "build me an app" or "help me dispute this". Not for one user's page.
 ---
 
 # Plan the project
@@ -15,10 +15,11 @@ The plan goes on to `build-project`, and a call left open is settled in the skil
 The start-up list holds the whole method of a small and a middle job: one that proves to be either goes back there and reads no further.
 What that list leaves out:
 
-- **Small** adds nothing new that a person or program reads and is undone by one edit; where it is not code, it is a page or less that commits the user to nothing hard to take back.
+- **Small** is one place, where a search shows the fix breaks nothing that relies on it: a one-line bug is small though other code calls the function.
+  One edit undoes it, and it adds nothing new that a person or program reads; where it is not code, it is a page or less that commits the user to nothing hard to take back.
 - **Middle** may read or keep private data, as long as it stays on its one user's machine and nobody else relies on it.
 - **Sizeable** takes in a deploy, and data or a new or breaking interface that others rely on.
-  Its `PLAN.md` comes before its first line of code, since nothing else says what it is for or how it is undone: start in plan mode unless nobody is present, plan in the session, and say first where a stronger model or more effort (`/effort`) would serve, since planning is a judgement.
+  Its `PLAN.md` comes before its first line of code, since nothing else says what it is for or how it is undone: start in plan mode unless nobody is present or no questions are wanted, plan in the session, and say first where a stronger model or more effort (`/effort`) would serve, since planning is a judgement.
 - **Sizeable and not code** (a claim, a dispute, an application, an event, or a letter or comparison as hard to take back): read `references/light-path.md` before the first step.
 - **A script run once and kept nowhere** is not a project.
 
@@ -32,7 +33,7 @@ In an existing project read `references/take-over.md` first.
 - **A claim you could not check is an assumption marked unverified**, never the source of a decision: one wrong guess makes every figure on it wrong.
   Where the plan rests on a rule you cannot check (a country's law, a tax or medical rule, a trade's unwritten practice), say so in the plan and in the reply, and find the source its experts trust (the regulator, the standard, the vendor).
 - **Place the project wider than the brief**, which names only what the user thought of today: who reads its results, which projects feed it or read from it, and what it may grow into, so that its names and seams fit the field and outlast the next request.
-- **Open the real input**, asking at the start for any credential it needs, and record a sample as the first test fixture, its rows invented where the data is private.
+- **Open the real input, and any neighbouring repository the project reads from or feeds**, asking at the start for any credential they need, and record a sample as the first test fixture, its rows invented where the data is private.
 - **Where no skill here covers the field**, a language or a framework, read `references/find-a-plugin.md`.
 
 ## Settle what is wanted
@@ -51,8 +52,8 @@ Open the problem up, then bring it down to the few separate things the work must
 Wrong: "fast", "shouldn't lag on my phone", "loads quickly" and "use Redis?" as four requirements.
 Right: "every screen answers within a second, on a phone too", proved by one timed check, with Redis weighed under Decisions.
 
-**Hold each requirement as stated unless you can propose something better, never something worse**: an alternative that gives up any part of it (a nightly copy for a live read, a local store for the one they named) is worse, however much simpler, even where a house pick favours it.
-One that conflicts with a house pick is raised with the user, never settled inside a proposed decision, and the better alternative waits for them.
+**Hold each requirement as stated unless you can propose something better, never something worse**: an alternative that gives up any part of it (a nightly copy for a live read, a local store for the one they named) is worse, however much simpler, even where a skill's default favours it.
+One that conflicts with a skill's default is raised with the user, never settled inside a proposed decision, and the better alternative waits for them.
 
 **List what nobody asked for, and never build it unasked**: a new capability, or a better shape for something the user fixed, goes under Ideas with its case, during the build too.
 The exception is a request for delight or discovery ("something I'd enjoy"): explore first, and build a surprise or two.
@@ -62,12 +63,12 @@ The exception is a request for delight or discovery ("something I'd enjoy"): exp
 - **Elegant is the simplest design that does the whole job**: for each layer, type and option the Design says what that was asked for would be lost without it, and one with no answer goes.
 - **Impressive is what the user opens first being as good as the best of its kind**: the Interface names that best for each surface, from the strongest tools found, and the milestones reach it unless the user lowers the bar.
 
-**Before settling how to do something, look for an answer already given, in this order, and cite the one that settled it**, never taste:
+**Before settling how to do something, look for an answer already given (a precedent), in this order, and cite the one that settled it**, never taste:
 
 1. a signed decision in this plan;
 2. what the platform, language or tool in use does out of the box;
 3. how comparable tools and projects solve it;
-4. a skill's house pick and its reason, which is a dated precedent too: something better that has since arrived overrides it;
+4. a skill's default and its reason, as of its date: something better that has since arrived overrides it;
 5. a signed decision in a neighbouring project's `PLAN.md`;
 6. the principles these picks share (`references/settle-a-choice.md`), last because they settle least for certain.
 

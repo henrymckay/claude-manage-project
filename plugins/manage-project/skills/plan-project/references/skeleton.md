@@ -138,5 +138,5 @@ The rest:
 - **Use only the letters R, D, M, A, Q and I**, since every record cites by them; one component's requirements are grouped under a label, never given a letter of their own.
 - **Use the Terms everywhere**, in one sense, in the plan and for each module, function, column and option in the code: a second name reads as a second thing.
 - **Give each decision its rejected alternative and its source**: without the first it is reopened or quietly reversed, and without the second nobody can check it.
-  One applied to a case gains it on its own line: "**D10 Refunds count in the month paid** over the month sold — the ledger's own dates; part refunds too (applied, 2026-03-14)".
+  One applied to a case gains the case on its own line (`build-project`, Write each call down): "**D10 Refunds count in the month paid** over the month sold — the ledger's own dates; part refunds too (applied, 2026-03-14)".
 - **Keep only what changes the build**: a line no milestone or check would read differently without belongs in the README.
