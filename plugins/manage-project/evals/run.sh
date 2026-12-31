@@ -23,14 +23,14 @@ if [ "$plugin" != none ]; then
   mkdir "$out/plugin/evals"
 fi
 
-# Run what a session may have changed: no network, no variables of ours, no writing but in one folder.
+# Run what a session may have changed: no network, no other program to ask, no variables of ours, no writing but in one folder.
 confined() { # folder, command...
   spot=$1
   shift
   if command -v sandbox-exec > /dev/null; then
-    set -- sandbox-exec -D "SPOT=$spot" -p '(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath (param "SPOT")) (literal "/dev/null"))' "$@"
+    set -- sandbox-exec -D "SPOT=$spot" -p '(version 1)(allow default)(deny network*)(deny mach-lookup)(deny mach-register)(deny lsopen)(deny appleevent-send)(deny job-creation)(deny file-write*)(allow file-write* (subpath (param "SPOT")) (literal "/dev/null"))' "$@"
   elif command -v bwrap > /dev/null; then
-    set -- bwrap --ro-bind / / --dev /dev --bind "$spot" "$spot" --unshare-net --die-with-parent "$@"
+    set -- bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /run --bind "$spot" "$spot" --unshare-all --new-session --die-with-parent "$@"
   else
     echo "no sandbox-exec or bwrap here: the outside cases are not graded" >&2
     return 1
