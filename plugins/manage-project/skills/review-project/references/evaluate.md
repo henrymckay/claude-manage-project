@@ -1,6 +1,6 @@
 # Judge a surface in use
 
-For the `evaluator`, or a `reviewer` given another surface.
+For whichever agent judges the surface.
 
 ## Take the screenshots
 

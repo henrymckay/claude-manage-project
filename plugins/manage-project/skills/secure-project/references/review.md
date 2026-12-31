@@ -3,7 +3,7 @@
 Read alone; only the class table is in `SKILL.md`, Decide where each class may go.
 
 - **At a milestone that changes a lock file, and in every review**: audit the locked dependencies for known vulnerabilities.
-- **At the end of every build or review that touches a credential, an outside call, a served surface or a class boundary**, and on a milestone's branch where `build-project` says so: run a security review, and look at its fixes again.
+- **At the end of every build or review that touches a credential, an outside call, a served surface or a class boundary**, and on a milestone's branch where `build-project` says so: run a security review; a milestone's security fixes get a new reader.
 - **In every review**:
   - scan the whole history for secrets, which the commit hook cannot do for what came before it;
   - every input and output has a class, and every destination is allowed for it;

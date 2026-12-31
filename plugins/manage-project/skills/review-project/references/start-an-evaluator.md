@@ -10,6 +10,6 @@ The session that proved the work starts the `evaluator`, and waits for its repor
 
 **Mend what failed and look at the same screens yourself**: `SKILL.md`, Fix what it found, and the agent's description say when another is due.
 
-- **Report** the criteria passed and failed, what you changed and, where there is a plan, its cost from its own `costs.csv` row.
+- **Report** the criteria passed and failed, what you changed and, where there is a plan, its cost from its own `costs.csv` row and its `review` row in `verification.csv`.
 - **What you could not mend** goes under the plan's Questions, or in the reply, with the evaluator's evidence and proposed change; a milestone is unticked only where that breaks a requirement.
 - **A fix that would loosen another rule** is reported, not made.

@@ -37,19 +37,19 @@ The end goes in this order:
 **Four things are never skipped where they apply**: the fresh reader, the security review, the acceptance run and, for a figure worked out by a rule, the outside source or the line saying none was reached.
 Only the user's words or a signed decision drop one, never a proposed decision: a build that sizes itself down skips the review that would find its defects.
 
-**A later small or middle change is proved on what it touches**, its lines of Verification and any security review or new reader due included, not by this whole end again.
+**A later change is proved on what it touches**, its lines of Verification and any security review or new reader due included, not by this whole end again; a sizeable one keeps the acceptance run.
 
 A project of the user's own older than the three record files gets them now (`references/late-records.md`).
 
 ## Have it read
 
-**One fresh agent reads the finished work, once, before the reply that hands it over**, whoever asked for it: the `evaluator` where its user opens a page or screen, whose figures and facts it holds against their data too, else the `reviewer`.
-It sees what a maker passes over, but costs its own work and all its report sets off: a build read three times kept twice the serious faults of one read once (2026-12-31).
+**One fresh agent reads the finished work, once, before the reply that hands it over**, whoever asked for it: the `evaluator` where its user mainly meets a page or screen, whose figures and facts it holds against their data too, else the `reviewer`.
+It sees what a maker passes over, but costs all its report sets off: a build read three times kept twice the serious faults of one read once (2026-12-31).
 
 - **The main session starts it even when told to do the work itself**, which forbids passing the work on whole, not a reader.
-- **Give it what its description asks for, with the plan and the sources**, never your conclusions, which it would tend to confirm; for an evaluator, see `references/start-an-evaluator.md`.
+- **Give a `reviewer` what its description asks for, with the plan and the sources, an `evaluator` what `references/start-an-evaluator.md` lists**, never your conclusions, which it would tend to confirm.
   Where it may not read the skills' folders put the rules in the brief, and report a read that never saw them as partial.
-- **It judges any message, command or API too**, by `design-interface` and `references/evaluate.md`, named in a `reviewer`'s brief.
+- **It judges every lesser surface too**, by `design-interface` and `references/evaluate.md`, named in a `reviewer`'s brief.
 - **A build that is deployed, scheduled, holds a credential or is more than one reader can take in gets more**, since a missed fault costs more there:
   - `/simplify` first, on a build large enough to hide a repeat, so that the readers see the code that ships;
   - one `reviewer`, `${CLAUDE_SKILL_DIR}/references/check-a-project.md` in its brief, beside any screen's `evaluator`;
@@ -57,7 +57,7 @@ It sees what a maker passes over, but costs its own work and all its report sets
 - **The session runs the security review** where `secure-project`'s `references/review.md`, read alone, says one is due; in a project that already existed, it covers only what the work changed and what that reaches.
 - **One agent or tool goes to each question**, and what a milestone's own reader saw, unchanged since, is not read again.
 - **Re-run each finding's evidence before you fix or report it** (open the line, run the command, redo the sum), since an agent's mistakes read as confidently as its catches; those of `claude-security` and of `/code-review`'s `ultra` level come already confirmed (code.claude.com/docs/en/code-review.md, 2026-12-31).
-- **Only findings, or "no findings" said outright, show that a reader ran**, and the session, not the reader, writes what a check changes: an untick, a record's row.
+- **Only findings, or "no findings" said outright, show that a reader ran**, and the session writes what a check changes: an untick, the `review` row in `verification.csv`.
 
 ## Fix what it found
 
@@ -69,8 +69,8 @@ Where the user asked only for a review or audit, report and change nothing.
   What is the user's (`work-alone`, What stays the user's) waits for their reply to the report.
 - **Prove each fix yourself**: run the finding's own evidence again, and look at a page's new picture; at the end run every check again, which in a build is the acceptance run.
 - **Commit each fix on its own**, and bring `PLAN.md` and the README up to date.
-- **Start a new reader only where a fix moved an amount, an argument or what the thing does, and the next step cannot be taken back**: money moved, something sent, filed, deleted or put live.
-  It gets the fixes and the findings they answer, never your account of them.
+- **Start a new reader only where a fix moved a fact, an amount, an argument or what the thing does, and the next step cannot be taken back**: money moved, something sent, filed, deleted or put live.
+  It gets the fixes and the findings they answer, never your account.
 - **That second look is the last**, unless it finds a fault that changes the result: fix that, have a third read it, and report what still fails.
   Anything smaller it finds is fixed and named in the report.
 
