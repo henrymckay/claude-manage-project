@@ -1,26 +1,30 @@
-# Map of plan-project
+# Map of `plan-project`
 
-Sizes a job, learns an existing project before changing it, and turns a loose conversation into one `PLAN.md`, or a short plan for work that is not code; loads before a new project's first file, the first change to a project the session did not start, such work, and any plan change. Limit: 1,900 words, and 1,950 for `references/write-the-plan.md`, so that a small job reads little and Keep it current survives a compaction.
+Turns a sizeable request into the few things that are wanted, the simplest design that gives them, the checks that prove them and one `PLAN.md`, with one batch of questions.
+**It loads** before the first file of a project that will be deployed, scheduled, relied on by others or outgrow one page or tool; before a claim, a dispute, an application or an event; and before any change to a `PLAN.md` but a tick.
+**Beside it:** a small or middle job needs only the start-up list; building is `build-project`'s, going on once the answers are in is `work-alone`'s, and proving the result `review-project`'s.
 
-| Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
-|---|---|---|---|---|---|
-| Description | Loads before the first file, and before the first change to a project it did not start | Triggers | — | 85, and 500 characters | `trigger-plan-project` |
-| Plan the project | Nothing shown | Neighbouring skills, common mistakes | — | 130 | untested |
-| Size the job first | Checks a job's reach before calling it small, gives a middle one a few lines and a sizeable one a plan | The three steps; the three sizes and what each owes; where work that is not code goes | Questioning a request, and what to ask: `make-decisions`, Turn to the user only when it matters. All five proofs: `review-project`, Prove it | 490 | untested |
-| Pick up an existing project | Learns what a project does and where it stands before changing it, and keeps its style when adding | State, plan against reality, a recovered plan, what is never committed to another owner's project, extending, the style rule every skill gives way to | Safety, which is never style: `secure-project`. Building in it: `build-project` | 330 | untested |
-| Write the plan | Sends a sizeable job, and only that, to the full method | When the reference is read and what it does | The method: `references/write-the-plan.md` | 70 | untested |
-| Plan with no user present | Builds on proposed answers and takes no outward action | Autonomous mode; which actions are outward | An unwatched run's set-up: `build-project`, `references/unattended.md`. What a report opens with: `build-project`, Finish the build | 280 | untested |
-| Keep it current | Writes each limit and correction into the plan as it is said; folds an added requirement into the set, with its cost and check; cuts the plan back at 5,000 words | The user's limits and changes of mind, changes after approval, additions, re-planning, the size limit, updating with the work | How a plan is trimmed: `references/skeleton.md`, Trim a plan. Marking a new call: `make-decisions`, Record it in one line | 350 | `write-the-call-into-the-plan`, `which-phone-number-wins`, `keep-decision-numbers-when-replanning` |
-| `references/write-the-plan.md`: Lay it out | Gives every plan the same headings, and a tried way back for what it deploys or stores | Brief against Design; what the plan never copies, nor becomes a log of; the way back in a line | The headings, and the form and wording of each line: `references/skeleton.md`. What the records hold: `build-project`, Keep the records | 185 | `plan-says-the-way-back` |
-| `references/write-the-plan.md`: Go from conversation to plan | Opens the problem up before narrowing it, drafts everything, has a fresh agent challenge it, then asks once | The twelve steps; the subject and where expertise is lacking; what elegant and impressive mean; the challenge and what skips it; what the batch lists | Who plans and on which model: `choose-model`. The checker's brief: `agents/plan-checker.md`. What to ask: `make-decisions`, Escalate only these | 1,360 | `have-a-fresh-reader-challenge-the-plan` |
-| `references/write-the-plan.md`: Distil the requirements | Turns a disorganised conversation into the fewest requirements that do not overlap and leave nothing out | The four steps, when two overlap, a wrong and a right set, conflicts, holding a requirement as stated | Adding one later: Keep it current. One check covering several: Choose the checks. Its form in the plan: `references/skeleton.md` | 340 | untested |
-| `references/write-the-plan.md`: Choose the checks | Picks the cheapest checks that catch the failures that matter, and shows each failing on a bad version | The five steps, for any project | What a test looks like: `write-tests`. The gate's five questions: `build-project`, Gate it. A skill's own tests: `write-plugin`'s `references/run-tests.md` | 235 | untested |
-| `references/skeleton.md` | Gives a plan its headings and each line its form and wording | The template, with Upkeep under Runs on and the check lines of Verification; Write it for Claude; the skill behind each section; the first milestones; how each kind of project reads the headings; Trim a plan | Why the plan copies no record: Lay it out | 1,850 | `plan-says-the-way-back` |
-| `references/light-path.md` | Ties each figure to its source, has a second reader check the work, and leaves results, cost and dependencies in the plan file | The whole path for work that is not code, and what earns more than it | How the work is proved, read and fixed: `review-project`, Prove it, Get a cold read and Fix. Learning the subject: `references/write-the-plan.md`, step 3 | 590 | `mums-flood-claim`, `check-a-claim-before-it-is-sent` |
-| `references/research.md` | Looks for an outside plugin where no skill here covers the work | Finding and proposing one, and which side wins | Vetting: `secure-project`, Vet a plugin | 250 | untested |
+| Section | What it gets Claude to do | Not here, but in | Tests |
+|---|---|---|---|
+| Description | Loads before the first file of sizeable work, and stays out of a page or tool for one person |  | untested |
+| Plan the project (opening) | Know what this skill hands on, and to whom | building it: `build-project`; a document's wording: `write-markdown` | untested |
+| Size it | Settle a borderline job by a search, and go back to the start-up list, which holds the method, where it proves small or middle |  | untested |
+| Learn the subject | Find the field's own terms, methods, sources and wider setting, and say where Claude cannot check a rule | an outside skill or plugin: `references/find-a-plugin.md`; an existing project: `references/take-over.md` | untested |
+| Settle what is wanted | Bring everything the user said down to the fewest wants that stand apart, and check it clause by clause against their own words | the form of a requirement: `references/skeleton.md` | untested |
+| Find the simplest design | Say the core in one sentence, use what exists before building, and keep only parts that something asked for would miss | where no earlier answer fits, and how general to build: `references/settle-a-choice.md` | untested |
+| Choose the checks | Pick, before the build, the cheapest set that catches the failures that matter most, each shown to fail on bad work | running them: `review-project`, Prove it | untested |
+| Have it challenged | Start `plan-checker` on the draft, scaled to what a wrong plan would cost, and answer each finding; what it asks stands in its own file | when work that is not code earns it: `references/light-path.md` | untested |
+| Ask once | Say doubts first, then put everything in one batch, each question with a recommended answer | what is the user's to decide: `work-alone`, What stays the user's | untested |
+| Write the plan | Put it in one `PLAN.md` whose headings the start-up script can read, and hand it to the build | the headings: `references/skeleton.md`; the estimate: `choose-model`, `references/costs.md` | untested |
+| Keep it current | Put every limit, correction and change of mind in the plan as it is said, and keep the plan short and true | a call made in the middle of a build: `build-project`, Write each call down | untested |
+| `references/ask-once.md` | What the one batch gives, and how the answers go into the plan | the estimate's form: `choose-model`, `references/costs.md` | untested |
+| `references/keep-current.md` | Add a requirement, cut a plan back or rewrite it whole, losing no ID or decision |  | untested |
+| `references/skeleton.md` | What goes under each heading of a `PLAN.md`, and which skill settles it | the three record files: `build-project`, Keep the records | untested |
+| `references/take-over.md` | Learn an existing project, run its checks and see what was already broken before changing anything, and keep its style | the review of its state: `review-project`; its live side: `maintain-project` | untested |
+| `references/settle-a-choice.md` | Decide by the reasons earlier picks share (one copy of each fact, a safe second run, a loud failure), and keep names, keys and seams open for the next case while building only today's |  | untested |
+| `references/light-path.md` | The short plan, sources and checks for work that is not code | a fresh read before it is sent: `review-project`, Have it read | untested |
+| `references/find-a-plugin.md` | Look for an outside skill where the project's field has none here, and propose it | whether it is safe: `secure-project`, Vet a plugin | untested |
 
-Other files point at `references/write-the-plan.md`'s steps 3 (Learn the subject; Place the project; installing a plugin), 8 and 9 by number, so keep those numbers.
+**What Claude does differently:** Claude says the core in one sentence and looks for what already does it, holds the list of wants against the user's own words, asks once with a draft in hand, and has checks that can fail before it writes any code.
 
-## The owner's to settle
-
-- Private data unattended (PP161; a security question now waits on the more private answer, proposed 2026-12-30), and untrusted research (SP75).
+Every row reads "untested" until whoever holds the tests fills in that column, since the one who wrote the text has not seen them.
