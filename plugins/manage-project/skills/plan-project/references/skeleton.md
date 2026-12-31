@@ -61,7 +61,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 ### Runs on
 
 - **<artefact>** — <its host and tier, the limit that matters and the expected use of it, its expected cost a month ($0 inside the tier), how it is deployed from the repository, the date the tier was checked>.
-- **Way back** — <how each is put back, and the milestone that tries it>.
+- **Way back** — <for each artefact and each store: how it is put back, and the milestone that tries it once>.
 - **Upkeep** — <for anything that keeps running: who is told when a run fails and how a fix reaches them, how often dependencies are updated, what starts each round (a scheduled task, a calendar entry, a reminder), and the dates to act on, such as a credential's rotation or a tier's limit>.
 - **Teardown** — <what is kept when the project is retired (the plan, the records, which data is archived and where) and what is left standing>.
 - **Threat model** — <only with a credential or data that is not public: each secret and class, each input that may carry instructions and what reads it, each outside call and served surface, what could reach or leak each, and the control that stops it>.
@@ -80,7 +80,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 ### Verification
 
 - **R1, R2** — `<test or command>`: <the result expected, the bad version it was seen to fail on, its cost where it is not free>.
-- **Way back** — <the last good version put back, a restore run from a backup, and what shows that each worked>.
+- **Way back** — <each artefact's last good version put back, each store restored from its backup, and what shows that each worked>.
 - **Acceptance** — <what no single line shows: installed from a fresh clone as the README says, the suite at the agreed coverage levels, the real path run end to end on the finished project>.
 - **Not checked** — <each failure these leave uncaught, and why that is accepted>.
 - **Challenge** — <the date, what `plan-checker` found and the IDs that answer it, or why it was skipped>.
@@ -110,6 +110,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 **Write what is decided as fact**, since a "could" in the Design gets built as either, and draft each part from the skill that owns it, pointing there rather than restating it:
 
+- **Inputs and Outputs**: the class of each, and where it may go, from `secure-project`, loaded before the first of them where any data is not public.
 - **Data flow**: its layers and boundary from `structure-python`, its style from `be-functional` and, for frames, `use-polars`; each table's grain, layer, load, freshness and contract from `design-pipeline`, settled before `store-data` picks the store; a query other projects read a table by from `write-sql`.
 - **Interface**: its entry point from `write-entry-points`, its look, wording and bar from `design-interface`, any message to the user from `send-messages`.
 
@@ -121,7 +122,7 @@ The rest:
   **M2 of a job that runs unattended** makes it run and fail visibly with nobody watching (the schedule, the lock, the exit codes, a status command) before any screen, since a pipeline that stops silently leaves no data worth showing.
 - **What starts each upkeep round** is listed in `DEPENDENCIES.md` too.
 - **Runs on** names a host for every artefact that runs when the user is not at the shell, a `launchd` or `systemd` unit on their own machine included, from the picks of `deploy-project` and `run-unattended`.
-- **Way back** is settled before the first bad deploy or lost disk asks for it: the last good version of each deployed artefact and, for each store whose data cannot be fetched again (private records, hand-entered data, history the source no longer serves), its backup, how long one is kept and the milestone that restores from it.
+- **Way back** is settled before the first bad release or lost disk asks for it, and each part's is tried once, at a milestone the plan names, since a restore that works says nothing of a bad release: the last good version of each artefact, wherever it runs, and, for each store whose data cannot be fetched again (private records, hand-entered data, history the source no longer serves), its backup and how long one is kept.
 - **A figure worked out by a rule** names, in its Verification line, the outside source it is held against, such as the publisher's worked example or table, and the case compared; how it came out goes in `verification.csv`.
 - **A notification** is in a milestone only where a requirement asks for one.
 - **Next**, a list under Milestones, holds what comes after them where work goes on: five to ten lines, in order, for a fresh session.
