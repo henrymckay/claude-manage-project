@@ -4,7 +4,7 @@ A Claude Code plugin that lets Claude carry a whole project, new or existing, fr
 
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
-**Signed off by the owner:** what R1 to R15 ask, in their brief and corrections of 2026-12-31 and the R1 to R19 they signed before it, and each decision below with no mark.
+**Signed off by the owner:** R1 to R15, read in full on 2026-12-31, and each decision below with no mark.
 **Not signed:** decisions marked *(proposed)*; those marked *(delegated)*, made with their leave; and the tests, pass rule, stop rule and budget under Verification.
 R1 to R15 replace R1 to R19 of the `claude` marketplace's plan for this plugin: 1 and 14 went to R5; 2 to R3 and R6; 3 to R13; 4 and 8 to R15; 5 and 17 to R10; 6 to R11; 7 to R7 and R15; 9 to R14; 10 to R1; 11 to R2; 12 to R3; 13 to R4; 15 to R8; 16 and 18 to R9; 19 to R8 and R11.
 A fresh agent held them against the old wording, clause by clause, on 2026-12-31.
@@ -214,7 +214,7 @@ Never cut: plain Claude's second run, the comparison of old rules with new, the 
 
 - [ ] **M1 The rule list and this plan** — R1 to R15; done when every rule of the old version has a row and the plan has been challenged.
 - [ ] **M2 The tests** — R1 to R15; done when a fresh agent has checked them, deliberately bad work fails them, they are frozen, and plain Claude's two runs and today's version's one are recorded; where today's version is no better than plain Claude, what held it back is written down for M3.
-- [ ] **M3 The split** — R15; done by `develop-plugin`'s own steps when each requirement and each kept row has one home in the maps, no two homes share a job, `loads` passes on bare descriptions, and the owner has been shown R1 to R15 in full.
+- [ ] **M3 The split** — R15; done by `develop-plugin`'s own steps when each requirement and each kept row has one home in the maps, no two homes share a job, `loads` passes on bare descriptions.
 - [ ] **M4 The text** — every rule; done when it is written, simplified and read by both fresh agents with nothing blocking.
 - [ ] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way.
 - [ ] **M6 Its own review** — R10, R12; done when the new version has reviewed itself, `develop-plugin` has made the fixes and the way back has been tried.
@@ -229,7 +229,7 @@ Never cut: plain Claude's second run, the comparison of old rules with new, the 
 - **A1** "Scale freely" means the design can take the next user, year or source without being redone (R6) — the plain reading beside "fits into its broader context"; if it meant the research, R3 gains a clause.
 - **A2** Work that is not code (a claim, an application, a letter that matters) stays covered — signed before and not withdrawn; dropping it would remove the light path.
 - **A3** "Tidy up its memory" means the notes Claude's memory holds about the project — not notes on other projects; wider, and one project's end could lose another's facts.
-- **A4** Any kind of project is in scope, over the old limit to Python data, command-line, API and dashboard projects with a TypeScript front end or Worker — the owner's "whenever starting a new project"; if wrong, the limit returns to R1.
+- **A4** Any kind of project is in scope, over the old limit to Python data, command-line, API and dashboard projects with a TypeScript front end or Worker — the owner's "whenever starting a new project", and told to them with R1 to R15; if wrong, the limit returns to R1.
 
 ### Questions
 
