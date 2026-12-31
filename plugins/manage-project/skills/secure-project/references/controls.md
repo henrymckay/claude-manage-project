@@ -35,7 +35,7 @@ It does not stop:
 
 - a command that reads a file without naming it, which only the sandbox does;
 - a shell write (`echo >`, `cp`) into a file whose edit it asks about;
-- a `git restore` that throws work away, whatever its form, since patterns that caught them all would also ask at each harmless `git restore --staged`; `SKILL.md`, Hold these in every session, covers it;
+- `git restore <path>`, which throws that file's changes away, since a pattern for it would also ask at each harmless `git restore --staged`; it asks where the command names `.`, `--`, a source or the working tree, and `SKILL.md`, Hold these in every session, covers the rest;
 - a rebase or an amend, which reach nobody until the force-push it does ask about;
 - a git command written another way (`git -C . push`, `git -C . credential fill`, a push of `:branch`), since its patterns catch a slip and are no boundary;
 - a connector's tool named otherwise, since they match case and spelling: list each tool a connector offers that acts, by its exact name.
