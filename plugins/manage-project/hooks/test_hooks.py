@@ -187,6 +187,10 @@ def test_when_eight_stops_race_then_one_speaks(session: _Session) -> None:
         pytest.param(
             {"last_assistant_message": "Finished, but unreviewed."}, id="says so"
         ),
+        pytest.param(
+            {"last_assistant_message": "Finished; no review was made."},
+            id="says so in other words",
+        ),
         pytest.param({"session_id": "../../etc"}, id="session not a plain id"),
         pytest.param({"transcript_path": "/none.jsonl"}, id="no transcript"),
     ],
@@ -224,6 +228,20 @@ def test_when_state_leaves_doubt_then_silent(
 ) -> None:
     change(session)
     assert session.stop() == ""
+
+
+@pytest.mark.parametrize("skill", argvalues=["review-project", "review-plugin"])
+def test_when_a_skill_only_named_for_review_loaded_then_reminded(
+    session: _Session, skill: str
+) -> None:
+    _append(session.transcript, _call("Skill", skill=skill))
+    assert session.stop() != ""
+
+
+def test_when_reply_mentions_no_review_comments_then_reminded(
+    session: _Session,
+) -> None:
+    assert session.stop(last_assistant_message="No review comments are open.") != ""
 
 
 def test_when_session_starts_then_plan_state_printed(session: _Session) -> None:
