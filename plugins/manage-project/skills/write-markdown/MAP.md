@@ -1,15 +1,21 @@
-# Map of write-markdown
+# Map of `write-markdown`
 
-Sets how Markdown is written for people and for models; loads before the first line of any Markdown. Limit: 1,700 words.
+Makes a written document answer the question its reader comes with, in words they know, then lays it out.
+**It loads** before a README, a guide, a report, a letter, a long pull request, a `CLAUDE.md` or a prompt.
+**Beside it:** a `PLAN.md` takes its form from `plan-project`; a page's or message's own words are `design-interface`'s; what a report must contain is `review-project`'s; a skill's text is also `write-plugin`'s; chat replies are the user's output style.
 
-| Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
-|---|---|---|---|---|---|
-| Description | Loads before any Markdown is written | Triggers | — | 80 | `trigger-write-markdown` |
-| Write Markdown | Settles who the reader is before writing; matches an existing project's style when adding to it | The two readers, common mistakes | Style rule: `plan-project` | 155 | untested |
-| Universal principles | Nothing shown: a heading with no text | Only what serves both readers, in the four sections below | One reader only: For humans, For LLMs | 10 | untested |
-| Words | Uses British spelling, and matches neighbouring sections' length; meant to correct a dead command in the file, which it only reported before | Truth of what is kept and how much to check, wording, density, instructions | A plan's wording: `plan-project`'s `references/skeleton.md`, Write it for Claude | 300 | `shorten-without-losing-an-exception` |
-| Structure | Gives each section something no other has; writes short sentence-case headings; prefers lists to tables | One job per section, headings, lists, tables | A skill's sections: `write-plugin`, Give each job one home | 210 | untested |
-| Formatting | Puts each sentence on its own line | Line breaks, bold, code names | Emoji and full stops: For humans | 175 | untested |
-| Code blocks | Leaves comments and alignment out of commands | Commands and examples | Code style: `write-python` | 100 | untested |
-| For humans | Adds emoji anchors, full stops and links; drops the Oxford comma | House style, links, callouts, accessibility | Docstrings: `write-python`, Docstrings | 310 | untested |
-| For LLMs | Cuts default advice from a `CLAUDE.md`, as plain Claude also did; gives the aim before any steps and puts what matters most first | `CLAUDE.md`, prompts, always-on files, word budgets, judging a file whole, aim before steps, order | Skill descriptions: `write-plugin`'s `references/make-it-load.md`. Plan length: `plan-project`, Keep it current. When a review checks a file: `review-project`, `review-plugin` | 395 | `shorten-without-losing-an-exception` |
+| Section | What it gets Claude to do | Not here, but in | Tests |
+|---|---|---|---|
+| Description | Loads on "write this up" and "draft the letter" |  | untested |
+| Write the document (opening) | Keep a project's own style, and know what this skill does not cover | the rules for a skill's text: `write-plugin` | untested |
+| The reader | Lay the document out on the reader's question, in words they have met, read it again as somebody who has not seen the work, and lose nothing in a rewrite unsaid | what a report must contain: `review-project`, Hand it over | untested |
+| Words | Keep each line true, needed, concrete and in the imperative where it instructs |  | untested |
+| Structure | Give each section something no other has, under a short heading |  | untested |
+| Formatting | Lay lines out so that a change shows as one line |  | untested |
+| Code blocks | Give commands that run as pasted |  | untested |
+| For humans | Put things where a person looks, one idea at a time, in the house style |  | untested |
+| `references/for-claude.md` | Give a model the aim and reasons, the costliest rule first, within a word budget |  | untested |
+
+**What Claude does differently:** Claude starts from what the reader wants to know and must do, coins no terms, reads the whole again as a stranger, and says what a shortening left out.
+
+Every row reads "untested" until whoever holds the tests fills in that column, since the one who wrote the text has not seen them.
