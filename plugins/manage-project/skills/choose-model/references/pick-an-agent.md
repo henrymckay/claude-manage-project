@@ -18,4 +18,4 @@ A milestone goes to one only where a reason in `SKILL.md`, Do the work in the se
 
 1. **It** commits the milestone and returns it unticked, having run only the suite, the done-when check and the dependency audit.
 2. **The session that handed it over** checks the report against the repository, records included, and runs the other checks on its branch, since a builder running them all judges its own work.
-3. **That session alone ticks it**, once every check passes, but for a page that still fails after its last round (`review-project`'s `references/start-an-evaluator.md`).
+3. **That session alone ticks it**, once every check passes.

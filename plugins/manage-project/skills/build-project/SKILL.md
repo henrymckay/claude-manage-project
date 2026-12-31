@@ -68,7 +68,7 @@ In a plugin's repository `write-plugin` says what proves a skill.
   A long build loses an early limit or correction first: each one the user gave is in the plan and holds in the diff.
 - **The linter and the type checker are clean**, and the dependency audit where a lock file changed (`secure-project`'s `references/review.md`).
 - **Any performance requirement it covers is met**, on input of the size the plan's Inputs gives.
-- **A page or screen it finishes has passed a fresh `evaluator`** (`review-project`, Have a page used); one not yet finished you have opened and used yourself.
+- **You have opened and used any page or screen it touches**; its `evaluator` comes at the build's end.
 
 **When a check fails**, see the fault happen, read the whole error, and test one possible cause at a time, the nearest assumption first; where it once worked, look for the change that broke it.
 In place of a third fix, give a new agent, on the model and effort for a hard bug, the failure and what was tried, never a theory, and build on meanwhile with what does not depend on it.
@@ -78,8 +78,8 @@ Never skipped are that outside source, or the line in its place, and a review th
 
 ## Review a milestone early
 
-The one thorough review comes at the build's end.
-A milestone gets a fresh `reviewer` on its diff and a security review of its own (`secure-project`'s `references/review.md`), both passed and their fixes looked at again before its tick, only where a fault in it would do harm before then:
+The one thorough review comes at the build's end (`review-project`, Have it read).
+A milestone gets a fresh `reviewer` on its diff and a security review of its own (`secure-project`'s `references/review.md`), both passed before its tick and the security fixes looked at again, only where a fault in it would do harm before then:
 
 - it moves money or holds a credential;
 - it serves private or personal data, sends it off the machine, or reads content another person writes (an app that keeps its one user's own entries on their machine does none of these);
