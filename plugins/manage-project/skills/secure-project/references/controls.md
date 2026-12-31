@@ -37,5 +37,6 @@ It does not stop:
 - a shell write (`echo >`, `cp`) into a file whose edit it asks about;
 - `git restore <path>`, which throws that file's changes away, since a pattern for it would also ask at each harmless `git restore --staged`; it asks where the command names `.`, `--`, a source or the working tree, and `SKILL.md`, Hold these in every session, covers the rest;
 - a rebase or an amend, which reach nobody until the force-push it does ask about;
+- an edit to a project's own `.claude/`, `CLAUDE.md` or `.pre-commit-config.yaml`, which the report names instead (`SKILL.md`, Hold these in every session);
 - a git command written another way (`git -C . push`, `git -C . credential fill`, a push of `:branch`), since its patterns catch a slip and are no boundary;
 - a connector's tool named otherwise, since they match case and spelling: list each tool a connector offers that acts, by its exact name.
