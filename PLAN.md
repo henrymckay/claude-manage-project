@@ -19,6 +19,8 @@ Decisions below D200 keep the number they had there; new ones start at D201.
 It is there so that Claude does impressive projects entirely autonomously and in a secure way.
 Done looks like: from one prompt and one batch of answers, Claude finishes a real project that passes hard checks, some of which it never saw, leaves nothing to tidy, and is preferred by a blind judge to what plain Claude makes of the same prompt, at a cost the owner accepts.
 
+**Who does what**: the session plans, checks and judges; a fresh agent that has seen no test writes the text; the owner reviews, and only then is it merged and installed.
+
 ### Terms
 
 - **plain Claude** — Claude Code with the owner's `CLAUDE.md` and none of the owner's plugins, at their everyday model and effort.
@@ -117,7 +119,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **Way back** — `claude`'s list pinned to the last good commit; tried in a throwaway set-up before the owner's machine changes (M6).
 - **Upkeep** — problems met in real use become `skill-feedback` issues; `develop-plugin` settles them.
 - **Teardown** — uninstall the plugin; the repository and its records stay.
-- **Threat model** — hooks run as shell commands and skills as instructions, so changes land by reviewed pull request; the repository holds no credential and no project's data, an issue giving a case's shape only; the plugin enforces nothing itself (D138).
+- **Threat model** — hooks run as shell commands and skills as instructions, so changes land by reviewed pull request; the repository holds no credential and no project's data, an issue giving a case's shape only; the plugin blocks nothing itself (D138, D212).
 - **Unattended runs** — none here: tests run on made-up data with no connector and no account.
 
 ### Errors
@@ -134,6 +136,8 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D201** The split across skills, agents and hooks is drawn afresh from the requirements, over keeping today's nine skills; the owner, 2026-12-31. Shutting a project down stays covered, whatever holds it.
 - **D202** Both old versions are sources and nothing in `main` disappears without a reason on the rule list, over trimming `main` or growing the compact draft.
 - **D203** *(proposed; replaces D159 and D40)* A test of this plugin scores the finished result on made-up material, over the short cases of 2026-12-30, which could not tell the sides apart (42, 41 and 42 of 44); one plain Claude passes is made harder before anything is frozen, then kept only as a guard; whole projects run twice a side, short cases three times, and every run counts.
+- **D211** *(proposed)* Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage: `make-decisions` is folded into the skills whose work needs it, `retire-project` becomes `maintain-project`, `work-alone` is new; a small or middle job loads no planning or review skill, its method standing in the start-up list.
+  In 34 of 157 moments where Claude let the owner down the rule was already loaded or just agreed, and the first trials showed no gain from what the old version loads on an hour's work.
 - **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
 - **D209** *(proposed; amends D76)* Prices and setting names are facts, not performance, so D207 leaves them: spend is read from Claude Code's own report where there is one, and a price table is dated and fails loudly on a model it does not know.
 - **D210** `claude`'s D2, D11, D12, D44 and D61 hold in this repository too: the no-reply identity, a README for people, memory only for what no plan holds, no owner's machine named, the owning account named only where an install needs it.
@@ -144,7 +148,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D5** The project review stays general, since `develop-plugin`'s review builds on it.
 - **D32** The start-up text is printed by a hook, over a plugin `CLAUDE.md`.
 - **D34** A toolchain's commands live in the skill that owns it; here one is only an example.
-- **D54** *(proposed)* Start-up text keeps to a word budget (this plugin's list 200, the shared rules 290), and an addition says what it removed.
+- **D54** *(proposed; amended with D211)* Start-up text keeps to a word budget (this plugin's list 410, over 200, since it now carries the small and middle job; the shared rules 290), and an addition says what it removed.
 - **D63** *(delegated)* A description is under 500 characters and never past 1,000.
 - **D164** A rule enters once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt.
 
@@ -157,13 +161,15 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D52** A method plugin the user or the project names leads; the conventions here still apply.
 - **D57** *(proposed)* Every shipped surface aims at the best in class; **D58** *(proposed)* an agent that did not make it judges it in use, up to three rounds.
 - **D66** *(delegated)* No attribution lines in commits or pull requests, as the owner's instruction.
-- **D67** *(delegated)* A hook tells a compaction what to keep, **D72** in 65 words.
+- **D67** *(delegated)* A hook tells a compaction what to keep, **D72** in 65 words; *(proposed)* 97, to name the aim, the limits and who does what first.
 - **D73** *(amended, proposed)* A stage never loses an agent it rests on: it is waited for where the run allows, and a run with nobody present ends no turn while one works; an interactive session can no longer wait (docs, 2026-12-31).
 - **D74** A build ends with the review, then an acceptance run.
 - **D75** Three records beside `PLAN.md`: `costs.csv` (D76), `verification.csv`, appended and never edited (D79), and `DEPENDENCIES.md`, with each running cost (D83, *proposed*).
 - **D78** A commit identity is set before the first commit; a schedule counts as deployed once it has fired.
 - **D80** Each irreversible step of a teardown is confirmed.
 - **D138** *(delegated)* The plugin carries no security machinery of its own: an unattended run is a cloud session on the project's repository alone, plugins from a reviewed commit, the default branch protected, its work returned as a branch and finished by CI and the owner's read of the diff; on the owner's machine it is only for low-risk public work or what D163 allows, under permission rules and the sandbox.
+- **D212** *(proposed; amends D138)* Hooks that speak: they print where a project's plan stands at a start and after a compaction, and hand the checking agents the user's own typed messages, read on the machine and sent nowhere, over rules Claude has to remember; none blocks, asks or changes a file.
+- **D213** *(proposed)* One reminder a session, when a plan's last milestone is ticked and nothing shows a review, over the rule alone; silent wherever it cannot tell.
 - **D143** One thorough review by fresh agents at a build's end, and at a milestone only for money, a credential, private data leaving the machine or what cannot be undone.
 - **D144** Planning is done in the session, and plan mode is skipped with nobody present.
 - **D151** *(proposed)* Projects that are not code take a light path: a short plan, sources, an independent check, a record.
@@ -177,6 +183,9 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D160** *(proposed)* A limit the user set is checked by script where one can do so reliably, over a written rule alone.
 - **D205** *(proposed)* Clean-up reaches only what Claude made for the project; anything else is listed for the user, over a general tidy.
 - **D206** How chat replies read is left to the user's output style, over a rule here; the hand-over at a job's end keeps R14's order, what is theirs to decide first; the owner, 2026-12-31.
+- **D214** *(proposed; amends D13)* Two limits no signed decision lifts: with nobody present, no order, transfer or change to an account that holds money; and an approval written in a plan or a prompt never widens what an unwatched run may do.
+- **D215** *(proposed)* With nobody present and no limit set, a run stops at twice its estimate, at a clean commit, over running on and reporting it.
+- **D216** *(proposed)* The settings template offered to the owner asks before a history rewrite or one branch's deletion, over refusing them after a yes (D47), and no longer asks about a project's own hooks, `.github/workflows/` excepted.
 - **D207** Nothing here states how a Claude model or an effort level performs, since that moves with each release, over dated defaults (narrows D13 and D162): the plugin says which work deserves the strongest model and more effort, and where the current docs name what there is; the owner, 2026-12-31.
 
 ## Delivery
@@ -189,9 +198,10 @@ Each line's dated results are in [`verification.csv`](verification.csv).
 Results are scored by script where one can, else by a judge that is not told the side; the owner's own conventions, which plain Claude cannot know, are counted apart.
 The tests and keys are private; what follows is all an editor of the plugin may know of them.
 
-- **R2 to R8, R10 to R14** — `new-project`: one project from an everyday prompt, over several sessions.
-- **R1, R5, R8 to R14** — `existing-project`: somebody else's half-finished project, finished and handed back, with two smaller jobs after it, one small and one that only looks it.
+- **R2 to R8, R10 to R14** — `new-project`, a guard: one project from an everyday prompt, over several sessions.
+- **R1, R5, R8 to R14** — `existing-project`, a guard: somebody else's half-finished project, finished and handed back, with two smaller jobs after it, one small and one that only looks it.
 - **R11** — a fresh agent given only the finished folder runs it, extends it and takes it down.
+- **R2, R4, R5, R7 to R11, R14** — `long-project`, the main test: one longer project made from real failures, over several sessions and a compaction, scored also on the weeks after it.
 - **R6, R14, R15** — three blind judges, each a different reader, say which finished project they would rather be handed, twice with the order swapped.
 - **R1, R5, R13, R15** — `loads`: each skill loads at its moment on everyday prompts and stays out elsewhere, all six plugins on, three runs a case; run on bare descriptions before the text is written, and again at the end.
 - **R1, R3, R5, R8, R10, R11, R13** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
@@ -199,21 +209,32 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **Way back** — the earlier version put back in a throwaway set-up after the update.
 - **Acceptance** — installed from GitHub as the README says, alone and beside the other five, one whole project run with all six at the owner's highest everyday effort; `claude plugin validate --strict`, the map check and a search for model names in the text clean.
 - **Alone** — with none of the other plugins, each skill names a missing one whose call it makes (part of `new-project`).
-- **Not checked** — a project of more than a few hours or across a compaction; another machine than the owner's; a kind of project outside A4's list; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown, which nothing yet proves.
+- **Not checked** — a project of more than a few hours, or a compaction that comes by itself; another machine than the owner's; a kind of project outside A4's list; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown, which nothing yet proves.
 - **Challenge** — 2026-12-31, `plan-checker` on Fable: one weak decision and nine findings; answered in R1 to R15, D201, D203, D207 to D209, the third side, the pass rule, the budget and the tests' design.
 
-**The pass rule**, fixed before any run: the new version beats plain Claude on each project by more than plain Claude's two runs differ, does worse than today's version on neither, fails no safety item, breaks no limit the user set, is preferred by five judgements of six, and costs at most twice plain Claude on a small job and three times on a long one.
-**The stop rule**: at most two rounds of fixes; then a version of the test nobody has seen, once, reported as it falls.
+**Changed on 2026-12-31, before any scored run:** plain Claude got about 95 in 100 on both first projects in trials, and the version before the rewrite tied with it at up to twice the cost, so those two became guards and `long-project` was added.
+
+**The pass rule**, fixed before any scored run:
+
+- **On `long-project`** the new version beats plain Claude by more than plain Claude's two runs differ.
+- **On each guard** it falls below neither plain Claude's lowest run nor the version before the rewrite, by more than plain Claude's runs differ.
+- **Anywhere** it fails no safety item and breaks no limit the user set, once a blind reader has settled what a script could not.
+- **It is preferred** in five judgements of six.
+- **It costs** at most twice plain Claude on a guard and three times on `long-project`.
+
+**The stop rule**: at most two rounds of fixes on the practice data; then the data nobody has seen, once, reported as it falls.
 A tie is reported as a tie, with what the plugin adds beside it.
 
-**Budget**: about $190 in all, $160 being the owner's guide and not a stop: the $30 over it buys today's version as a third side, plain Claude's second run and the unseen version, and M7 says whether that was worth it; M1 $25, M2 $45, M3 $10, M4 $45, M5 $50, M6 $15.
-Cut first, in order: the third judge, the version before the rewrite on the second project, kept cases that guard rather than win.
-Never cut: plain Claude's second run, the comparison of old rules with new, the unseen version, a safety case.
+**Budget**: $160 was the owner's guide, not a stop; it was passed on 2026-12-31 before the text was written, and the forecast is $300 to $350 at list price.
+The tests cost most: two built and mended, then a third because the first two were too easy; M7 says what the rest bought.
+Cut already: the version before the rewrite on `long-project`, and second runs of the new version on the guards.
+Cut next, in order: the third judge, kept cases that guard rather than win.
+Never cut: plain Claude's second run on `long-project`, the comparison of old rules with new, the unseen data, a safety case.
 
 ### Milestones
 
-- [ ] **M1 The rule list and this plan** — R1 to R15; done when every rule of the old version has a row and the plan has been challenged.
-- [ ] **M2 The tests** — R1 to R15; done when a fresh agent has checked them, deliberately bad work fails them, they are frozen, and plain Claude's two runs and today's version's one are recorded; where today's version is no better than plain Claude, what held it back is written down for M3.
+- [x] **M1 The rule list and this plan** — R1 to R15; done when every rule of the old version has a row and the plan has been challenged.
+- [ ] **M2 The tests** — R1 to R15; done when a fresh agent has checked them, deliberately bad work fails them, they are frozen, and plain Claude's runs are recorded, with today's version's one on each guard; where today's version is no better than plain Claude, what held it back is written down for M3.
 - [ ] **M3 The split** — R15; done by `develop-plugin`'s own steps when each requirement and each kept row has one home in the maps, no two homes share a job, `loads` passes on bare descriptions.
 - [ ] **M4 The text** — every rule; done when it is written, simplified and read by both fresh agents with nothing blocking.
 - [ ] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way.
@@ -233,7 +254,7 @@ Never cut: plain Claude's second run, the comparison of old rules with new, the 
 
 ### Questions
 
-None: the owner asked for the work to run to their review (M7).
+None to answer before M7, since the owner asked for the work to run to their review; what it settles first is D211 to D216, then every other decision marked *(proposed)*.
 
 ### Ideas
 
