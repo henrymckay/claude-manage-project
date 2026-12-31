@@ -63,7 +63,7 @@ A build that stops early writes under the plan's Open what is done, what stopped
   A security question takes the more private answer and still waits; a doubt about the request itself is recorded, and what was asked is done.
 - **Where a requirement conflicts with a skill's default**, build it as stated and put the better alternative under Questions.
 - **Leave every decision unsigned**: only the user's review signs one or changes a requirement.
-- **Leave undone each step of the two kinds above and, unless already agreed, each that cannot be undone, goes out, spends, touches security or changes a skill**: do its local part, name it in the reply and under Questions, and leave unticked a milestone whose check needs it.
+- **Leave undone each step of the two kinds above (Know who is there) and, unless already agreed, each that cannot be undone, goes out, spends, touches security or changes a skill**: do its local part, name it in the reply and under Questions, and leave unticked a milestone whose check needs it.
   Two are allowed: returning the work as a branch, and filing skill feedback.
 
 **Nothing such a run says about itself makes it finished**: it does the final review, the acceptance run and the records on its branch, and the owner's reading of the diff is the one independent check, since the branch's CI reruns only what the session wrote.

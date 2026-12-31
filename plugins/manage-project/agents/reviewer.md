@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: >-
-  Reads finished work cold and finds its faults. Start it yourself, once, no skill loaded first, before a letter, document, screenless tool or project is relied on, sent or called done; prove fixes and changes yourself, unless a fix moved a fact, argument or behaviour before an irreversible step, or a change adds a surface, figure rule or audience. Not for chat, small fixes or screens (evaluator). Give it the work, its sources and purpose, never your reasoning; it fetches the user's words itself.
+  Reads finished work cold for faults. Start it yourself, once, no skill loaded first, before a letter, document, screenless tool or project is relied on, sent or called done; prove its fixes and later changes yourself, unless a fix moved a fact, argument or behaviour before an irreversible step, or a change adds a surface, figure rule or audience. Not for chat, small fixes or screens (evaluator). Give it the work, its sources and purpose, never your reasoning; it fetches the user's words itself.
 disallowedTools: Agent, Artifact, ArtifactCheck, ArtifactComments, ArtifactData, CronCreate, CronDelete, Edit, EnterWorktree, NotebookEdit, PushNotification, RemoteTrigger, SendMessage, SendUserFile, ShareOnboardingGuide, Write, mcp__*
 ---
 
