@@ -30,7 +30,7 @@ Studies of agents found the same (arXiv 2610.10263 and 2512.08296).
 
 - **The session's model and effort are the user's choice and the floor**: an agent started with neither set runs on both, which is right for everything but a judgement.
 - **What an existing project's settings pin is its owner's choice**: work to it, judgements too, and say where the work merits more.
-- **A judgement gets the session's model or a stronger one, and more effort than ordinary work**: planning, design, a hard bug, a review, a plan's challenge, an edit to a skill.
+- **A judgement gets the session's model or a stronger one, and more effort than ordinary work**: planning, design, a hard bug, a sizeable job's review, a plan's challenge, an edit to a skill.
   Ask for that in the call that starts the agent: `references/set-a-model.md` says how, and when a call earns the strongest model there is.
 - **Only simple, easily checked work goes below the session's model**, never a judgement, whose mistakes nobody sees at once.
   Where it fails its check twice, the work comes back to the session's model, recorded with that check under Decisions.

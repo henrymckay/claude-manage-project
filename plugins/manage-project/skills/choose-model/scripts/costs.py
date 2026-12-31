@@ -111,8 +111,11 @@ def _find_transcript(
     :param session: The running session's id, empty where it is not known.
     :returns: The transcript, or None where there is none.
     """
-    folder = "*" if session else re.sub(r"[^A-Za-z0-9]", "-", str(cwd))
-    files = projects.glob(f"{folder}/{session or '*'}.jsonl")
+    here = projects / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))
+    # A sandboxed run may be shown its own folder and not the list of them all.
+    if session and (own := here / f"{session}.jsonl").is_file():
+        return own
+    files = projects.glob(f"*/{session}.jsonl") if session else here.glob("*.jsonl")
     return max(files, key=lambda file: file.stat().st_mtime, default=None)
 
 

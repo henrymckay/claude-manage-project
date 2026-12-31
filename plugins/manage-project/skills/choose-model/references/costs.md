@@ -1,7 +1,7 @@
 # Estimate, hold to a limit, record
 
 Read alone; it needs nothing else of `choose-model`.
-`<skill>` is `${CLAUDE_PLUGIN_ROOT}/skills/choose-model`, and any Python from 3.12 runs the script where `uv` is absent.
+`<skill>` is this skill's folder, the one above this file's, and any Python from 3.12 runs the script where `uv` is absent.
 
 ## Estimate before spending
 

@@ -248,6 +248,18 @@ def test_when_session_id_set_then_its_transcript_read_from_any_folder(
     assert "running.jsonl" in capsys.readouterr().err
 
 
+def test_when_only_its_own_folder_can_be_read_then_transcript_found(
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+    projects: pathlib.Path,
+) -> None:
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "newest-here")
+    projects.chmod(0o100)
+    code = _run(monkeypatch, "--limit", "50")
+    projects.chmod(0o700)
+    assert (code, "newest-here.jsonl" in capsys.readouterr().err) == (0, True)
+
+
 @pytest.mark.usefixtures("projects")
 def test_when_session_id_unset_then_newest_for_directory_read(
     capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
