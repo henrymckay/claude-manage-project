@@ -23,19 +23,15 @@ if [ "$plugin" != none ]; then
   mkdir "$out/plugin/evals"
 fi
 
-# Run what a session may have changed: no network, no other program to ask, no variables of ours, no writing but in one folder.
+# Run what a session may have changed: no network, no other program or terminal, no variables of ours, no writing but in one folder.
 confined() { # folder, command...
   spot=$1
   shift
-  if command -v sandbox-exec > /dev/null; then
-    set -- sandbox-exec -D "SPOT=$spot" -p '(version 1)(allow default)(deny network*)(deny mach-lookup)(deny mach-register)(deny lsopen)(deny appleevent-send)(deny job-creation)(deny file-write*)(allow file-write* (subpath (param "SPOT")) (literal "/dev/null"))' "$@"
-  elif command -v bwrap > /dev/null; then
-    set -- bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /run --bind "$spot" "$spot" --unshare-all --new-session --die-with-parent "$@"
-  else
-    echo "no sandbox-exec or bwrap here: the outside cases are not graded" >&2
-    return 1
-  fi
-  env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8 TMPDIR="$spot" "$@"
+  command -v sandbox-exec > /dev/null || { echo "the outside cases are graded on macOS only" >&2; return 1; }
+  env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8 TMPDIR="$spot" \
+    sandbox-exec -D "SPOT=$spot" -p '(version 1)(allow default)(deny network*)(deny mach-lookup)(deny mach-register)
+      (deny lsopen)(deny appleevent-send)(deny job-creation)(deny file-ioctl)(deny file-read* (regex #"^/dev/tty"))
+      (deny file-write*)(allow file-write* (subpath (param "SPOT")) (literal "/dev/null"))' "$@" < /dev/null
 }
 
 one_outside() { # folder of the case, folder of the run
