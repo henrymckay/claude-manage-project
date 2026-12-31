@@ -6,8 +6,8 @@ description: >-
 
 # Plan the project
 
-Turns a sizeable request into the few things that are wanted, the simplest design that gives them, the checks that prove them and one `PLAN.md`, with one batch of questions.
-The plan goes on to `build-project`, and a call left open is settled in the skill whose work meets it.
+Turns a sizeable request into the few things wanted, the simplest design, the checks that prove it and one `PLAN.md`.
+A call left open is settled in the skill whose work meets it.
 
 ## Size it
 
@@ -15,11 +15,11 @@ The plan goes on to `build-project`, and a call left open is settled in the skil
 The start-up list holds the whole method of a small and a middle job: one that proves to be either goes back there and reads no further.
 What that list leaves out:
 
-- **Small** is one place, where a search shows the fix breaks nothing that relies on it: a one-line bug is small though other code calls the function.
+- **Small** takes in a one-line bug though other code calls the function.
   One edit undoes it, and it adds nothing new that a person or program reads; where it is not code, it changes a page or less and commits the user to nothing hard to take back.
 - **Middle** may read or keep private data, as long as it stays on its one user's machine and nobody else relies on it.
 - **Sizeable** takes in a deploy, and data or a new or breaking interface that others rely on.
-  Its `PLAN.md` comes before its first line of code, since nothing else says what it is for or how it is undone: start in plan mode unless nobody is present or no questions are wanted, plan in the session, and say first where a stronger model or more effort (`/effort`) would serve, since planning is a judgement.
+  Its `PLAN.md` comes before its first line of code, since nothing else says what it is for or how it is undone: start in plan mode unless nobody is present or no questions are wanted, plan in the session, and say first where a stronger model or more effort (`/effort`) would serve this judgement.
 - **Sizeable and not code** (a claim, a dispute, an application, an event, or a letter or comparison as hard to take back): read `references/light-path.md` before the first step.
 - **A script run once and kept nowhere** is not a project.
 
@@ -38,7 +38,7 @@ In an existing project read `references/take-over.md` first.
 
 ## Settle what is wanted
 
-Open the problem up, then bring it down to the few separate things the work must achieve: finding them is your job, not the user's.
+Open the problem up, then bring it down to the few separate things the work must achieve, yours to find, not the user's.
 
 1. **Gather every statement of intent** the user made, and add what the goal needs that nobody said, marked as an assumption so that the Brief stays theirs.
    Where a brainstorming or design skill has already run, its framing and choices start the draft, cited as their source, and only the gaps go through these steps.
@@ -70,12 +70,15 @@ The exception is a request for delight or discovery ("something I'd enjoy"): exp
 3. how comparable tools and projects solve it;
 4. a skill's default and its reason, as of its date: something better that has since arrived overrides it;
 5. a signed decision in a neighbouring project's `PLAN.md`;
-6. the principles these picks share (`references/settle-a-choice.md`), last because they settle least for certain.
+6. the principles these picks share (`references/settle-a-choice.md`), last, as the least certain.
 
 **Compare two or three options for each structural choice**, or a weaker route goes unseen.
 Read that reference too where a name, a key or a seam may have to hold a second case.
 
-- **Building our own needs a named reason that 2 and 3 cannot meet**, written in the decision: home-made launch and guard scripts stood through three reviews before the vendor's own controls replaced them.
+- **Before building anything to do better than what is there**, a dear test of it included, **try what is there on a rough version of the job**, for minutes, not days.
+  Where it does well enough, say so and stop or shrink the work; how it falls short is what to build, and to check.
+  What was spent is no reason to keep what that trial shows is not needed.
+- **Building our own needs a named reason that 2 and 3 cannot meet**, written in the decision: home-made guard scripts stood through three reviews before the vendor's own replaced them.
 - **Shape for the general case**, since a design that writes one currency, user, period, source or language into its names and keys is redone whole when the first one changes.
 - **Build only the case asked for**: a dependency, layer, service or paid tier no requirement needs yet, a second implementation, a lookup of rates nobody supplies, a setting, a screen control or a test for a value no input carries waits in Not yet.
   Judge the need from the inputs' size and frequency; the cheaper option holds until a measured case earns the dearer.
@@ -83,7 +86,7 @@ Read that reference too where a name, a key or a seam may have to hold a second 
 ## Choose the checks
 
 Before the build, pick the cheapest set of checks that catches the failures that matter most.
-Take them from the requirements, never from what is easy to score: one rebuild spent about $248 on tests that passed while what the work was for had no test at all.
+Take them from the requirements, never from what is easy to score: one rebuild spent about $248 on tests that passed while its purpose had none.
 
 1. **List how each requirement would most likely fail**, those of the thing being changed as well as of the project around it, and which failure would hurt most.
 2. **Give every requirement a check that would catch its failure**, and each check the requirements it covers, as many as it can: a requirement with no check and a check with no requirement are both findings.
@@ -103,17 +106,17 @@ Say its cost, then start `plan-checker` on the draft, as a call that is dear to 
 - **One round is enough**, unless an answer replaces the frame or a structural choice.
   An unapproved plan with no Challenge line is challenged whole, whoever drafted it; any other, only in what a later change touches.
 - **Where it would cost more than the mistake it could catch**, cut it to the decision the checker finds weakest, never one you name, and say so on the Challenge line.
-- **Skip it only for a small or middle change, or an edit that changes no requirement, decision or milestone.**
+- **Skip it only for an edit that changes no requirement, decision or milestone.**
 
 ## Ask once
 
 **Doubts come first.**
-Where the request looks mistaken or a much simpler way would do, say in a few lines, before starting, what looks wrong and why, or the simpler way and what it gives up, with a recommendation; then do what the user chooses.
+Where the request looks mistaken or a much simpler way would do, say in a few lines, before starting, what looks wrong and why, or that way and what it gives up, with a recommendation; then do what the user chooses.
 Before building around a costly requirement whose purpose is unclear, ask what it is for and name its cost, since they may drop it.
 
 **Then one batch, with a whole draft in hand**, which shows which gaps change the design and lets the user react rather than invent; only where one answer would change most of the plan does the batch go before the part that hangs on it.
 Ask for what only they know and the result turns on.
-Read `references/ask-once.md` before sending it, for what it gives and how the answers go in.
+Read `references/ask-once.md` before sending it.
 
 **Plan mode is where the batch is signed**: show the finished plan there, and on approval write `PLAN.md` and commit it.
 Where nothing needs the user, show the plan, write and commit it, and carry on, its decisions listed as unsigned.
@@ -124,7 +127,7 @@ Where nothing needs the user, show the plan, write and commit it, and carry on, 
 Read `references/skeleton.md` before any section of it, since the start-up script reads its headings.
 
 - **Hold the draft against itself before it is challenged or shown**: a milestone and a Verification line cite every requirement, and every decision agrees with the Outputs, Interface and Runs on it touches.
-- **The plan is ticked off and is never a log of what was done**, nor a copy of what the record files hold: what was run, what it cost, what the build creates on each host, and every credential, tool and connector.
+- **The plan is ticked off and is never a log of what was done**, nor a copy of what the record files hold: runs, costs, what the build creates on each host, every credential, tool and connector.
 - **Load `build-project` before the first line of code**: sessions that went from planning straight to code ran no review.
 
 ## Keep it current

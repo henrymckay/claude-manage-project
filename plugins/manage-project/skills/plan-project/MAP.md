@@ -7,13 +7,13 @@ Turns a sizeable request into the few things that are wanted, the simplest desig
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
 | Description | Loads before the first file of sizeable work, and stays out of a page or tool for one person |  | untested |
-| Plan the project (opening) | Know what this skill hands on, and to whom | building it: `build-project` | untested |
+| Plan the project (opening) | Know what this skill makes | building it: `build-project` | untested |
 | Size it | Settle a borderline job by a search, go back to the start-up list where it proves small or middle, and start a sizeable one in plan mode |  | untested |
 | Learn the subject | Find the field's own terms, methods, sources, real input and wider setting, and say where Claude cannot check a rule | an outside skill or plugin: `references/find-a-plugin.md`; an existing project: `references/take-over.md` | untested |
 | Settle what is wanted | Bring everything the user said down to the fewest wants that stand apart, and check it clause by clause against their own words | the form of a requirement: `references/skeleton.md` | untested |
-| Find the simplest design | Use what exists before building, and keep only parts that something asked for would miss | where no earlier answer fits, and how general to build: `references/settle-a-choice.md` | untested |
+| Find the simplest design | Try what exists before building something better, and keep only parts that something asked for would miss | where no earlier answer fits, and how general to build: `references/settle-a-choice.md` | untested |
 | Choose the checks | Pick, before the build, the cheapest set that catches the failures that matter most, each shown to fail on bad work | running them: `review-project`, Prove it | untested |
-| Have it challenged | Start `plan-checker` on the draft, scaled to what a wrong plan would cost, and answer each finding; what it asks stands in its own file | when work that is not code earns it: `references/light-path.md` | untested |
+| Have it challenged | Start `plan-checker` on a sizeable draft, scaled to what a wrong plan would cost, and answer each finding; what it asks is in its own file | when work that is not code earns it: `references/light-path.md` | untested |
 | Ask once | Say doubts first, then put everything in one batch, each question with a recommended answer | what is the user's to decide: `work-alone`, What stays the user's | untested |
 | Write the plan | Put it in one `PLAN.md` whose headings the start-up script can read, hold the draft against itself, and hand it to the build | the headings: `references/skeleton.md`; the estimate: `choose-model`, `references/costs.md` | untested |
 | Keep it current | Put every limit, correction and change of mind in the plan as it is said, and keep the plan short and true | a call made in the middle of a build: `build-project`, Write each call down | untested |
