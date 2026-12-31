@@ -13,5 +13,5 @@ It aims for what an expert in the subject would sign, proved right before anyone
 6. **Have the `reviewer` agent read the finished work before it is sent or acted on**, however short, wherever it commits the user, and report it in two lines: what was found and changed, and what they must settle.
 7. **Leave the plan file so that a later session can carry on from it alone**: what is done, what is open and the next step with its date; in a line, what was checked and how it came out; for long work, what it cost; and what the user now depends on or has set up (an account, a booking, a subscription, a standing instruction), each with how it is cancelled or undone.
 
-Sending, filing, booking and paying are outward actions, and each waits for the user's yes, which an order they typed in this session is, but for a payment (`work-alone`, Know who is there).
+Sending, filing, booking and paying are outward actions, and each waits for the user's yes.
 A part that is code, or will be run again, is sized like any other job.
