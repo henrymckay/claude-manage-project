@@ -96,14 +96,14 @@ Where speed or memory matters, the budget is a requirement with a timed check; w
 
 ## Have it challenged
 
-**A fresh agent challenges a sizeable plan before it is shown or built on**, since a planner rereading its own draft keeps its frame.
-Say what that will cost, then start `plan-checker` on the draft, as a call that is dear to undo (`choose-model`'s `references/set-a-model.md`).
+**A fresh agent challenges a sizeable plan before it is shown or built on**, since a planner rereading its draft keeps its frame.
+Say its cost, then start `plan-checker` on the draft, as a call that is dear to undo (`choose-model`'s `references/set-a-model.md`).
 
 - **Answer every finding in the plan**, by a change or by the reason it stands, marked proposed with nobody present; one only the user can settle joins the batch.
 - **One round is enough**, unless an answer replaces the frame or a structural choice.
   An unapproved plan with no Challenge line is challenged whole, whoever drafted it; any other, only in what a later change touches.
-- **Where a full challenge would cost more than the mistake it could catch**, cut it to the decision the checker finds weakest, never one you name, and say so on the Challenge line.
-- **Skip it only for an edit that leaves every requirement, decision and milestone as it was.**
+- **Where it would cost more than the mistake it could catch**, cut it to the decision the checker finds weakest, never one you name, and say so on the Challenge line.
+- **Skip it only for a small or middle change, or an edit that changes no requirement, decision or milestone.**
 
 ## Ask once
 
