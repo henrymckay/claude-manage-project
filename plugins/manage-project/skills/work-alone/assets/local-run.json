@@ -14,7 +14,10 @@
       ],
       "allowRead": [
         "<absolute path of the project>",
-        "<agreed data, read only>"
+        "<agreed data, read only>",
+        "<each toolchain the build uses>",
+        "<each plugin's folder>",
+        "~/.claude/projects/<the project's path, - for all but letters and digits>"
       ],
       "denyWrite": [
         "/private/tmp/claude-<uid>/-*",
