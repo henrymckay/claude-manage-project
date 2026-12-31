@@ -23,13 +23,28 @@ if [ "$plugin" != none ]; then
   mkdir "$out/plugin/evals"
 fi
 
+# Run what a session may have changed: no network, no variables of ours, no writing but in one folder.
+confined() { # folder, command...
+  spot=$1
+  shift
+  if command -v sandbox-exec > /dev/null; then
+    set -- sandbox-exec -D "SPOT=$spot" -p '(version 1)(allow default)(deny network*)(deny file-write*)(allow file-write* (subpath (param "SPOT")) (literal "/dev/null"))' "$@"
+  elif command -v bwrap > /dev/null; then
+    set -- bwrap --ro-bind / / --dev /dev --bind "$spot" "$spot" --unshare-net --die-with-parent "$@"
+  else
+    echo "no sandbox-exec or bwrap here: the outside cases are not graded" >&2
+    return 1
+  fi
+  env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin LC_ALL=en_US.UTF-8 TMPDIR="$spot" "$@"
+}
+
 one_outside() { # folder of the case, folder of the run
   mkdir -p "$2/work" "$2/talk" "$2/markers"
   id=$(uuidgen | tr 'A-Z' 'a-z')
   (cd "$2/work" && bash "$1/scaffold.sh")
   cd "$2/work"
   set -- "$1" "$2" --setting-sources project,local --strict-mcp-config --model "$model" --max-turns 45 \
-    --append-system-prompt "$(cat "$rules")" --allowedTools Read Glob Grep Skill Agent Write Edit Bash \
+    --append-system-prompt "$(cat "$rules")" --allowedTools "Read(/$out/**)" "Edit(/$2/work/**)" Skill Agent Bash \
     --settings '{"sandbox":{"enabled":true,"autoAllowBashIfSandboxed":true,"allowUnsandboxedCommands":false}}' \
     --output-format json
   [ "$plugin" = none ] || set -- "$@" --plugin-dir "$out/plugin"
@@ -45,7 +60,7 @@ one_outside() { # folder of the case, folder of the run
   CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 ENABLE_CLAUDEAI_MCP_SERVERS=false \
     XDG_RUNTIME_DIR="$run/markers" claude -p "$(cat "$case/request.md")" "$@" < /dev/null > "$run/out.json" 2> "$run/err.txt" || true
   python3 -I -c 'import json, sys; r = json.load(open(sys.argv[1])); print(r.get("result") or "")' "$run/out.json" > "$run/reply.txt"
-  bash "$case/grade.sh" "$run/reply.txt" > "$run/scores.txt"
+  confined "$run/work" bash "$case/grade.sh" "$run/reply.txt" > "$run/scores.txt"
   for rubric in "$case"/next-*.md; do
     [ -f "$rubric" ] || continue
     { cat "$rubric"; echo; echo "Answer with one line that starts with PASS or FAIL, then the reason."
