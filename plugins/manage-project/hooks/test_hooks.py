@@ -256,7 +256,7 @@ def test_when_a_skill_only_named_for_review_loaded_then_reminded(
 def test_when_only_an_agent_of_another_job_ran_then_reminded(
     agent: str, session: _Session
 ) -> None:
-    _append(session.transcript, _call("Agent", subagent_type=agent))
+    _run("Agent", subagent_type=agent)(session)
     assert session.stop() != ""
 
 

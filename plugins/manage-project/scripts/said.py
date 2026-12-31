@@ -44,7 +44,12 @@ def _find_transcripts() -> list[pathlib.Path]:
     session = os.environ.get("CLAUDE_CODE_SESSION_ID")
     config = os.environ.get("CLAUDE_CONFIG_DIR") or pathlib.Path.home() / ".claude"
     projects = pathlib.Path(config) / "projects"
-    return sorted(projects.glob(f"*/{session}.jsonl")) if session else []
+    if not session:
+        return []
+    here = re.sub(r"[^A-Za-z0-9]", "-", str(pathlib.Path.cwd()))
+    # A sandboxed run may be shown its own folder and not the list of them all.
+    own = projects / here / f"{session}.jsonl"
+    return [own] if own.is_file() else sorted(projects.glob(f"*/{session}.jsonl"))
 
 
 def _list_blocks(content: object, *, kind: str) -> list[dict[str, typing.Any]]:

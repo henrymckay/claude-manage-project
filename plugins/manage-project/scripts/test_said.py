@@ -6,6 +6,7 @@
 
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -165,6 +166,25 @@ def test_when_user_pasted_text_then_marks_kept_and_explained_first(
     printed = _print(tmp_path, lines=lines)
     assert printed.index("pasted") < printed.index("## 2026")
     assert '> <pasted_content id="1f2e">' in printed
+
+
+def test_when_only_its_own_folder_can_be_read_then_words_printed(
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: pathlib.Path,
+) -> None:
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path))
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "running")
+    monkeypatch.setattr(sys, "argv", ["said.py"])
+    monkeypatch.chdir(tmp_path)
+    here = re.sub(r"[^A-Za-z0-9]", "-", str(pathlib.Path.cwd()))
+    kept = tmp_path / "projects" / here / "running.jsonl"
+    kept.parent.mkdir(parents=True)
+    kept.write_text(_user("Build me a till", uuid="u1") + "\n", encoding="utf-8")
+    kept.parents[1].chmod(0o100)
+    said.main()
+    kept.parents[1].chmod(0o700)
+    assert "Build me a till" in capsys.readouterr().out
 
 
 def test_when_no_session_named_then_error_code(monkeypatch: pytest.MonkeyPatch) -> None:

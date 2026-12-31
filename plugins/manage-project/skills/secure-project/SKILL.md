@@ -26,7 +26,7 @@ Right: the plan marks them private, the repository is private, the data stays on
 - printing a secret file, a secret-named variable, the whole environment or a stored credential, which copies it into the transcript: check a secret by its name or length, never its value;
 - a change to settings, hooks or installed tools outside the project, the user's own `~/.claude` above all, but for the memory notes Claude wrote there.
 
-A change to the project's own scaffold (its git hooks, aliases and filters, CI workflows, `.claude/` and `CLAUDE.md`) is named in the report instead, so that the owner reads it first, since it runs outside any sandbox or tells Claude what to do.
+A change to anything in the project that runs outside any sandbox or tells Claude what to do (its git hooks, aliases and filters, CI workflows, `.claude/`, `CLAUDE.md`) is named in the report instead, so that the owner reads it first.
 
 **A refusal ends that step, not only that command**: never reword it or reach the same end by another tool, however near the task is to done, and report it to the owner.
 

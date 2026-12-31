@@ -104,7 +104,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 - **I1 <a better way nobody asked for>** — <the case for it, what it would cost>; not built.
 ````
 
-**The start-up script reads this form**: the sentence under the title, the Who does what line, the headings Milestones, Questions and Assumptions, and each item's box or bold ID.
+**The start-up script reads this form**: the sentence under the title, which it gives as the aim, so any other line up there goes below it, the Who does what line, the headings Milestones, Questions and Assumptions, and each item's box or bold ID.
 
 ## Fill in the parts
 
@@ -122,7 +122,8 @@ The rest:
   **M2 of a job that runs unattended** makes it run and fail visibly with nobody watching (the schedule, the lock, the exit codes, a status command) before any screen, since a pipeline that stops silently leaves no data worth showing.
 - **What starts each upkeep round** is listed in `DEPENDENCIES.md` too.
 - **Runs on** names a host for every artefact that runs when the user is not at the shell, a `launchd` or `systemd` unit on their own machine included, from the picks of `deploy-project` and `run-unattended`.
-- **Way back** is settled before the first bad release or lost disk asks for it, and each part's is tried once, at a milestone the plan names, since a restore that works says nothing of a bad release: the last good version of each artefact, wherever it runs, and, for each store whose data cannot be fetched again (private records, hand-entered data, history the source no longer serves), its backup and how long one is kept.
+- **Way back** is settled before the first bad release or lost disk asks for it: the last good version of each artefact that is deployed or scheduled, on their own machine too, and, for each store whose data cannot be fetched again (private records, hand-entered data, history the source no longer serves), its backup and how long one is kept.
+  Each is tried once, since a restore that works says nothing of a bad release.
 - **A figure worked out by a rule** names, in its Verification line, the outside source it is held against, such as the publisher's worked example or table, and the case compared; how it came out goes in `verification.csv`.
 - **A notification** is in a milestone only where a requirement asks for one.
 - **Next**, a list under Milestones, holds what comes after them where work goes on: five to ten lines, in order, for a fresh session.

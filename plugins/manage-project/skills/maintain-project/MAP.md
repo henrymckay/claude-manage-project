@@ -10,7 +10,7 @@ Looks after what is live, from its first real run until nothing of it is left st
 | Maintain the project (opening) | Aim for a project that is always either cared for or fully gone | writing the job itself: `run-unattended`; picking its host: `deploy-project` | untested |
 | Work from the record | Start from `DEPENDENCIES.md`, and rebuild it where it is missing | the form of the record: `build-project`, Keep the records | untested |
 | Keep it running | Watch the real trigger fire and the real message arrive before saying "live", then see that something starts each upkeep round | what a round does: `references/upkeep.md` | untested |
-| Mend or undo a failure | Where people are hurt, propose putting the last good version back first and do it on the owner's yes; find the cause, and let the owner's merge deploy the fix | mending a fault's siblings: `review-project`, Fix what it found | untested |
+| Mend or undo a failure | Where people are hurt, propose putting the last good version back first and do it once agreed; find the cause, and let the owner's merge deploy the fix | mending a fault's siblings: `review-project`, Fix what it found | untested |
 | Agree what goes and what stays | Settle in one yes what comes down, and take a separate yes for each step that cannot be undone | the list of steps always confirmed: `secure-project`, Hold these in every session | untested |
 | `references/upkeep.md` | What one upkeep round checks, updates, acts on and records | whether releases are current: `review-project`, `references/check-a-project.md` | untested |
 | `references/take-down.md` | Stop, take offline, archive, delete, revoke, close, each proved by a command | clearing up after a build: `review-project`, Clear up | untested |

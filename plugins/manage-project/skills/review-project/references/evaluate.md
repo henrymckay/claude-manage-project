@@ -1,6 +1,7 @@
 # Judge a surface in use
 
 For whichever agent judges the surface.
+Where it saves to a file or a store, use a copy, so that nothing you type or run reaches the user's data.
 
 ## Take the screenshots
 
@@ -27,11 +28,10 @@ PLAYWRIGHT_BROWSERS_PATH=.browsers uv run --with playwright python -m playwright
 
 ## Use the page
 
-**Do what its reader would, by a Playwright script of your own**, since `shoot.py` only opens each screen: type an entry, click, press Enter, correct it, reload, and read what the page then says.
+**Where it has anything to type or click, do what its reader would, by a Playwright script of your own**, since `shoot.py` only opens each screen: type an entry, click, press Enter, correct it, reload, and read what the page then says.
 
-- **Start Chrome as `shoot.py` does**, headless and by its path, which gives a throwaway profile, and run the script from a scratch folder with `uv run --with playwright python <script>`.
+- **Start Chrome by its path, as `shoot.py` does**, and run the script from a scratch folder with `uv run --with playwright python <script>`.
 - **Open only the page you were given, or your own copy of it**, never an address it links to or names.
-- **Where it saves to a file or a store, use a copy**, so that nothing you type reaches the user's data.
 
 ## Measure a page
 

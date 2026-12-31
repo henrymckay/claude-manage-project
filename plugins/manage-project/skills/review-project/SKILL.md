@@ -45,7 +45,7 @@ A project of the user's own older than the three record files gets them now (`re
 ## Have it read
 
 **One fresh agent reads the finished work, once, before the reply that hands it over**, whoever asked for it: the `evaluator` where its user mainly meets a page or screen, whose figures and facts it holds against their data too, else the `reviewer`.
-It sees what a maker passes over, but costs all its report sets off, and in the one comparison made, a finished tool a side, more readers left no fewer serious faults (2026-12-31).
+It sees what a maker passes over, but costs all its report sets off, and in the one comparison made, with one finished tool on each side, more readers left no fewer serious faults (2026-12-31).
 
 - **The main session starts it even when told to do the work itself**, which forbids passing the work on whole, not a reader.
 - **For a sizeable job ask for the effort in the call that starts it**: at least what the current docs give for hard judgement, and never less than the session's (`choose-model`'s `references/set-a-model.md`).
@@ -71,7 +71,7 @@ Where the user asked only for a review or audit, report and change nothing.
   What is the user's (`work-alone`, What stays the user's) waits for their reply to the report.
 - **Prove each fix yourself**: run the finding's own evidence again, and look at a page's new picture; at the end run every check again, which in a build is the acceptance run.
 - **Commit each fix on its own**, and bring `PLAN.md` and the README up to date.
-- **Start a new reader only where a fix moved a fact, an amount, an argument or what the thing does, and the next step cannot be taken back**: money moved, something sent, filed, deleted or put live; or where it is a milestone's security fix (`secure-project`'s `references/review.md`).
+- **Start a new reader only where a fix moved a fact, an amount, an argument or what the thing does, and the next step cannot be taken back**: money moved, something sent, filed, deleted or put live; or where it is a milestone's security fix.
   It gets the fixes and the findings they answer, never your account.
 - **That second look is the last**, unless it finds a fault that changes the result: fix that, have a third read it, and report what still fails.
   Anything smaller it finds is fixed and named in the report.

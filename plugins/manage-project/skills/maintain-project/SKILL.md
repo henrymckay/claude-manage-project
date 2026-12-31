@@ -22,7 +22,7 @@ Without one, build the list first from the repository, its workflows, each host'
 
 ## Mend or undo a failure
 
-- **Where people are being hurt by it, propose first to put the last good version back**, by the host's own way back, taken from its docs, and do it on the owner's yes, since it is a deploy; with nobody there, prepare it and open the report with it.
+- **Where people are being hurt by it, propose first to put the last good version back**, by the host's own way back, taken from its docs, and, since it is a deploy, do it on the owner's yes, unless already agreed (`work-alone`, Know who is there); with nobody there to agree, prepare it and open the report with it.
   Then look for the cause.
 - **Read the failure from the job's own output**, which the owner or a session they start does.
 - **Change nothing else by hand on the host**: propose the fix as a pull request with the failing case as a test, and the owner's merge deploys it.

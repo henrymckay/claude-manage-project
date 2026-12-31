@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: >-
-  Reads finished work cold and finds its faults. Start it yourself, once, no skill loaded first, before a letter, document, screenless tool or project is relied on, sent or called done; prove its fixes and small later changes yourself, unless one moves a fact before a step nobody can undo. Not for chat, a small fix or a screen (evaluator). Give it the work, its sources and purpose, never your reasoning; it fetches the user's words itself. Read-only.
+  Reads finished work cold and finds its faults. Start it yourself, once, no skill loaded first, before a letter, document, screenless tool or project is relied on, sent or called done; prove its fixes, and later changes that add nothing new, yourself, unless one changes a fact and the next step cannot be undone. Not for chat, a small fix or a screen (evaluator). Give it the work, its sources and purpose, never your reasoning; it fetches the user's words itself. Read-only.
 disallowedTools: Agent, Artifact, ArtifactCheck, ArtifactComments, ArtifactData, CronCreate, CronDelete, Edit, EnterWorktree, NotebookEdit, PushNotification, RemoteTrigger, SendMessage, SendUserFile, ShareOnboardingGuide, Write, mcp__*
 ---
 

@@ -8,7 +8,7 @@ Keeps data, credentials and money safe, in what is built and while Claude works.
 |---|---|---|---|
 | Description | Loads on "link my bank" and "connect it to my broker", before the first step toward the account |  | untested |
 | Secure the project (opening) | Decide what data may reach in the plan, not after the build | picking a host from the class: `deploy-project`; a store: `store-data` | untested |
-| Hold these in every session | Take a yes, each time, for the steps that cannot be taken back | what else is the user's to decide: `work-alone`, What stays the user's | untested |
+| Hold these in every session | Take a yes, each time, for the steps that cannot be taken back, and name in the report a change to what the project runs or tells Claude | what else is the user's to decide: `work-alone`, What stays the user's | untested |
 | Classify the data | Give each input and output one of four classes, private unless said otherwise | where the plan holds the class: `plan-project` | untested |
 | Decide where each class may go | Look up a place against a class in one table |  | untested |
 | Keep secrets out | Keep each secret in one store and each consumer to its own narrow one, scan every commit, and replace one that leaks before removing it |  | untested |

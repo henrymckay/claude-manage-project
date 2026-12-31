@@ -11,6 +11,6 @@ Which setting wins over which, and how the sliders save a level, move with each 
 The traps:
 
 - **The Agent tool sets an effort only when the user, a `CLAUDE.md` or a skill asks**, so the step that starts a judge asks for it, in the call.
-  It asks for at least what the docs give for hard judgement, never for less than the session's own, which `$CLAUDE_EFFORT` shows in Bash.
+  `$CLAUDE_EFFORT`, in Bash, shows the session's own: never ask for less.
 - **Pass an effort whenever you pass another model**: the session's level carries over only to its own model, and on another an agent starts at that model's default.
 - **A skill that names an effort moves the agent that loads it, whatever the call asked**: a review started high ran mostly at a lower level that way (2.1.325), so look at what a judge really ran on (`costs.md`, the `effort` column).

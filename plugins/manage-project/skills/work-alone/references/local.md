@@ -4,7 +4,7 @@ Only for what `leave.md` allows there, with Claude Code's own controls and no co
 
 1. **Make one settings file** from `assets/local-run.json`, with `secure-project`'s permission rules (its `assets/settings.json`) merged in.
    The project's own settings cannot loosen sandbox keys given this way.
-2. **Fill in or delete each placeholder**, and add nothing else: under `allowRead` the project, the agreed data, the toolchain the build uses, each plugin's folder and this project's own transcripts, which the check on spend reads (`choose-model`'s `references/costs.md`); under `allowedDomains` the agreed hosts.
+2. **Fill in or delete each placeholder, and add nothing else**; the last under `allowRead`, this project's own transcripts, is what the check on spend reads (`choose-model`'s `references/costs.md`).
    A cache the toolchain writes to goes inside the project (`UV_CACHE_DIR` for `uv`), since nothing outside it can be written.
 3. **Start it from the project's folder**, with a tool list the build needs and a budget and turn limit that leave headroom:
 

@@ -56,9 +56,9 @@ A build that stops early writes under the plan's Open what is done, what stopped
 
 **With nobody present or no questions wanted, write the first two down and carry on instead of stopping**; every planning step is still done, except those that wait for the user:
 
-- **In a build nobody watches, stop before the first step if you can see a connector's tools, a credential for an account with money in it or a second repository**, since that means it was not safely set up.
-  Leave something they can use: what you saw, any simpler way to what they want, your questions, each with a recommended answer, and how to start it safely (`references/leave.md`, with the command in `references/local.md` for their own machine).
-- **Where a sizeable job in code has no plan, write and commit `PLAN.md` directly**, without plan mode, with a line under its opening sentence, which the start-up script reads as the aim, that it is unsigned, the date and who asked for the run, and go straight on to the build.
+- **In a build nobody watches, stop before the first step if you can see a connector's tools, a credential for an account with money in it or a second repository**, since that means the run was not safely set up.
+  Leave the owner something to use: what you saw, any simpler way to what they want, your questions with a recommended answer to each, and how to start it safely (`references/leave.md`, with the command in `references/local.md` for their own machine).
+- **Where a sizeable job in code has no plan, write and commit `PLAN.md` directly**, without plan mode, with a line under its opening sentence that it is unsigned, the date and who asked for the run, and go straight on to the build.
 - **Build on each question's recommended answer**, written down for them to correct, under Assumptions where there is a plan, with the question it replaced.
   A security question takes the more private answer and still waits; a doubt about the request itself is recorded, and what was asked is done.
 - **Where a requirement conflicts with a skill's default**, build it as stated and put the better alternative under Questions.

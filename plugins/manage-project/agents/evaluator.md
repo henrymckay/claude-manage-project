@@ -1,7 +1,7 @@
 ---
 name: evaluator
 description: >-
-  Uses a finished page or screen as the person it is for, checks its figures against their data, and scores it. Start it yourself, once, no skill loaded first, before a finished screen, or a project used through one, is called done; prove its fixes and small later changes yourself, unless one moves a fact before a step nobody can undo. Give it how to open it, who it is for and what for, its data, rules and screenshot folder, never your account. Read-only.
+  Uses a finished page or screen as the person it is for, checks its figures against their data, and scores it. Start it yourself, once, no skill loaded first, before a finished screen, or a project used through one, is called done; prove its fixes, and later changes that add nothing new, yourself, unless one changes a fact and the next step cannot be undone. Give it how to open it, who it is for and what for, its data, rules and screenshot folder, never your account. Read-only.
 disallowedTools: Agent, Artifact, ArtifactCheck, ArtifactComments, ArtifactData, CronCreate, CronDelete, Edit, EnterWorktree, NotebookEdit, PushNotification, RemoteTrigger, SendMessage, SendUserFile, ShareOnboardingGuide, Write, mcp__*
 skills:
   - design-project:design-interface

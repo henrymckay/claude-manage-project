@@ -8,7 +8,8 @@ description: >-
 
 Builds a planned project from its `PLAN.md`, one milestone at a time.
 Whether to stop or go on is `work-alone`'s, and the finished build `review-project`'s.
-Size a job that no milestone covers by the start-up list: a sizeable one comes back here once `plan-project` has planned it, and a small or middle one, in a planned project too, takes none of these steps, its choices written in the plan as that list says.
+Where no milestone covers a job, size it by the start-up list.
+A sizeable one comes back here once `plan-project` has planned it; a small or middle one, in a planned project too, takes none of these steps, and its choices go in the plan as that list says.
 
 ## Know where it runs
 
