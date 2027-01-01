@@ -248,7 +248,13 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 - [ ] **M10 The proof** — R1 to R15; done when every line of Verification but the last two has its result.
 - [ ] **M11 The finish** — R10, R12, R14; done when it is reviewed and cleared up, the acceptance run has passed, the owner has seen the full view and decided, it is merged and installed, and the nine issues are closed or kept open with a reason.
 
-`Next`: real use, starting with a coding plugin; then the count above.
+`Next`, in order:
+
+1. `hooks/context.md`, Middle: what may vary gets a line of its own ("Keep what may vary next out of names and keys, a column or a parameter holding its one value today"), since a kept case lost that rule; take it in if the case passes three of three with it, then tick M9.
+2. The outside review on the final text, `develop-plugin`'s eight questions and the riskiest change, which is how `hooks/changed_plans.py` picks a plan; about $64 of the $80 is spent, so it gets at most $10.
+3. `costs.csv`, the pull request, then the owner's full view with every *(proposed)* decision, then their word on the merge.
+4. After the merge: the one line in `claude`'s list, the install, the issues, the branches `feat/0.4` and `test/0.4` with the worktree `claude-manage-project-tests`, and the memory note.
+5. Real use, starting with a coding plugin; then the count above.
 
 ## Open
 
