@@ -1,7 +1,8 @@
 """Print each PLAN.md a Claude Code session changed, the last changed first, one a line.
 
 After a tab each line says what ties that plan to the session, in words that claim no more than
-was seen: a change made by a script of the session's own, say, leaves no trace here.
+was seen: a change by a script of the session's own, or by the shell on a path with a space, is
+missed.
 
 Its arguments are the session's transcript and the plan of its folder, or "". That plan comes
 last, or first where the plan changed last went with its folder, as a worktree does once merged:

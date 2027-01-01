@@ -558,6 +558,15 @@ def test_when_session_sits_in_a_project_inside_another_then_its_own_quoted(
     assert f"- Another plan of this session: {session.plan} (changed earlier" in printed
 
 
+def test_when_a_command_is_huge_then_the_folders_plan_still_quoted_in_time(
+    session: _Session,
+) -> None:
+    _append(session.transcript, _call("Bash", command="sed x " * 60_000 + "PLAN.md"))
+    printed = session.run("where-it-stands.sh", source="compact")
+    assert printed.startswith("A compaction has just run.")
+    assert f"- File: {session.plan} (of this folder)\n" in printed
+
+
 @pytest.mark.parametrize("name", argvalues=["Bash", "Write"])
 def test_when_an_old_copy_of_a_plan_is_saved_then_it_is_no_plan(
     name: str, session: _Session

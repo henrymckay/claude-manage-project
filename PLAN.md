@@ -166,7 +166,7 @@ Skills load by themselves at the moments their descriptions name.
 - **D272** What a merge makes stale goes with the merge, in `use-git`, over one clear-up at a project's end, which now only checks that none is left (issue 22).
 - **D273** After a compaction Claude is told what came back and what did not, over "invoke each skill again": the skills in use came back whole, and the one missed had never been loaded (issue 6; Claude Code's docs, skills page, 2027-01-01).
 - **D274** The plan quoted at a start is the one this session last changed, by a tool or by the shell, and any other it changed is named (issue 25); without `python3`, the one of the session's folder.
-  *(proposed)* The folder's own comes first where the last one changed went with its worktree, one with milestones before one without, and a project's before a sample inside it, unless the session sits with that one; each line says what ties its plan to the session, and claims no more than the hook saw.
+  *(proposed)* The folder's own comes first where the last one changed by a tool went with its worktree, one with milestones before one without, and a project's before a sample inside it, unless the session sits with that one; each line says what ties its plan to the session, and claims no more than the hook saw.
 - **D275** A project's README is one of its records, from the first version somebody can run; *(delegated)* a tool only its one user runs, with nothing to set up, has those lines in its one-page plan instead (issue 21).
 - **D276** Where a project makes or governs other things, its plan says of each requirement whether it is about what is made, how it is made or the project itself (issue 23).
 - **D277** *(narrows D35)* A question that blocks the work goes at once to the phone of a user who has left, by Claude Code's own notification where Remote Control is on, while the rest carries on, over a channel of our own or an open question, which holds the session (issue 3); every limit for nobody present still holds.
@@ -225,7 +225,7 @@ The cases are private to whoever plays them; what follows is all an editor of th
 - **R15** — a fresh agent holds the old text against the new, rule by rule, and a second the new against R1 to R15 and the nine issues; then the outside review, on the strongest model.
 - **Issues 4 and 5** — no case, read only: 4 is met by `choose-model`, Pick the model and effort, and by the plan-checker as a call dear to undo; 5 by the start-up text, where a one-user app is a middle job whose one reader only the user waives, so that the small path its last test was to prove no longer exists.
 - **Acceptance** — installed in an empty set-up, alone: every skill, agent and hook is there and each hook runs; `claude plugin validate --strict` and `check_skill.py` are clean, and no other plugin of the owner's is named.
-- **Not checked** — a question answered from a phone, which needs the owner's; a compaction that comes by itself; a real deploy, a real unattended cloud run, private data and a real shutdown; another machine; three kept cases that rest on no changed line (`mums-flood-claim`, `check-a-claim-before-it-is-sent`, `shorten-without-losing-an-exception`); `evaluator` finding a design skill by itself (D278); a plan changed by a script of the session's own, which the hook cannot see; the review reminder in a repository whose records hold an earlier version's review, where it stays silent.
+- **Not checked** — a question answered from a phone, which needs the owner's; a compaction that comes by itself; a real deploy, a real unattended cloud run, private data and a real shutdown; another machine; three kept cases that rest on no changed line (`mums-flood-claim`, `check-a-claim-before-it-is-sent`, `shorten-without-losing-an-exception`); `evaluator` finding a design skill by itself (D278); a plan changed by a script of the session's own, or by the shell on a path with a space, neither of which the hook sees; the review reminder in a repository whose records hold an earlier version's review, where it stays silent.
 - **Challenge** — 2027-01-01, `plan-checker` at very high effort, while the text was being drafted: D270 the weakest decision, three blocking findings and eleven more, each answered in the lines above and below; no case is scored on 0.4.0 before its result on 0.3.0 is in.
 
 **A new case counts** where 0.3.0 fails it at least two times in three and 0.4.0 passes three in three; one 0.3.0 passes is dropped, or kept as a cheap guard.
@@ -245,15 +245,14 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 - [x] **M1 to M7 Version 0.3.0** — the rules listed, the tests, the split, the text, the proof, its own review and the owner's; merged and installed on 2027-01-01.
 - [x] **M8 The cases** — R2, R8, R10 to R12; done when each new case has been played on 0.3.0 and is kept or dropped.
 - [x] **M9 The text** — R1 to R15; done when D270 to D280 are written, simplified and hold in the maps, the hooks' tests pass and the checker is clean.
-- [ ] **M10 The proof** — R1 to R15; done when every line of Verification but the last two has its result.
+- [x] **M10 The proof** — R1 to R15; done when every line of Verification but the last two has its result.
 - [ ] **M11 The finish** — R10, R12, R14; done when it is reviewed and cleared up, the acceptance run has passed, the owner has seen the full view and decided, it is merged and installed, and the nine issues are closed or kept open with a reason.
 
 `Next`, in order:
 
-1. A fresh read of what answers the outside review, which said to merge after three fixes, each made.
-2. `costs.csv`, the pull request, then the owner's full view with every *(proposed)* decision, then their word on the merge and on one change to D274: where the session has changed the plan of the folder it sits in, quote that one and name the later one.
-3. After the merge: the closing commit that ticks M11, the one line in `claude`'s list, the install, the issues, the branches `feat/0.4` and `test/0.4` with the worktree `claude-manage-project-tests`, and the memory note.
-4. Real use, starting with a coding plugin; then the count above.
+1. The pull request, then the owner's full view with every *(proposed)* decision, then their word on the merge and on one change to D274: where the session has changed the plan of the folder it sits in, quote that one and name the later one.
+2. After the merge: the one line in `claude`'s list, the install, the issues, the branches `feat/0.4` and `test/0.4` with the worktree `claude-manage-project-tests`, the memory note, and last the closing commit that ticks M11.
+3. Real use, starting with a coding plugin; then the count above.
 
 ## Open
 
