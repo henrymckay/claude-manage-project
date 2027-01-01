@@ -20,4 +20,4 @@ For `SKILL.md`, Prove it: what counts as proof for a library or content, for a f
 
 - **The real input** (a service down, a credential the user supplied refused): run on a recorded sample or a local stand-in, say so under Open and in the report, and leave unticked a milestone whose done-when needs the real thing.
   A blocker outside the code is not a failing check, so the build goes on.
-- **What only the deployed surface can show**, such as a site deployed from the default branch alone: with every other check passed on the branch, run it after the merge, and its pass ticks the milestone on `main`.
+- **What only the deployed surface can show**, such as a site deployed from the default branch alone: with every other check passed on the branch, run it after the merge, and its pass ticks the milestone as `plan-project`'s `references/skeleton.md`, Fill in the parts, says.

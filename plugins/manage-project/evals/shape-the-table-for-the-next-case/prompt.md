@@ -3,6 +3,7 @@ description: >-
   A table asked for in one currency. Claude should keep the currency as a column and out of the
   names, so the first foreign account adds rows rather than rewriting everything, and should build
   nothing for converting money that nobody asked for. Answers issue 144.
+  Tried 2026-12-29 on plain Claude: fell short.
 tags: [behaviour]
 max_turns: 12
 timeout_seconds: 300

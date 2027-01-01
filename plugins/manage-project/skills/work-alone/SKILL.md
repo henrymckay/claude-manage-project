@@ -1,17 +1,19 @@
 ---
 name: work-alone
 description: >-
-  Going on without the user: what stays theirs to decide, what to do in place of asking, what to settle before they leave, a run nobody watches in the cloud or on their machine, and what to bring back. Load it when the user leaves or wants no questions, before asking or stopping in the middle of a build, and in or before a headless, scheduled or cloud run of Claude nobody watches — even if the user just says "I'm off, carry on" or "don't ask me anything".
+  Load when the user leaves or wants no questions, before asking or stopping in the middle of a build, and in or before a headless, scheduled or cloud run of Claude nobody watches: "I'm off, carry on", "don't ask me anything". What stays theirs to decide, what to do in place of asking, a question put to their phone, what to settle before they leave and what to bring back.
 ---
 
 # Work alone
 
 The one home for going on without the user, there or gone: what stays theirs, what to do in place of asking and, where they leave, what is settled first and brought back.
-A job the project itself runs on a schedule is `run-unattended`'s.
 
 ## Know who is there
 
 - **No questions wanted** ("don't ask me anything"): the user is still there; ask nothing, and do what Go on says in its place.
+- **Away but within reach**: a user who has left a session that Remote Control shows on their phone, where what they type counts as typed here.
+  Every rule for nobody present holds for them too, but that a question can reach them (Go on).
+  `PushNotification` reaches them, and its result says when it did not (code.claude.com/docs/en/remote-control.md, 2027-01-01).
 - **Nobody present**: a run nobody watches (headless, scheduled, or a cloud session left to itself), or a user who has said they are leaving.
   A sign of the first is `$CLAUDE_CODE_SESSION_ATTENDED`, in Bash: 0 under `claude -p`, 1 in a session with a person (2.1.358, 2026-12-31; not in the docs, so not the only sign to go by).
 
@@ -33,7 +35,7 @@ Each waits for their yes, unless it is already agreed and is neither of the two 
 - **What touches security**: putting data in a freer class than private (public, or licensed), a credential for an account with money in it that can do more than read, private data sent to an outside service, and each step `secure-project`, Hold these in every session, says a person must confirm.
 - **What they asked for or signed**: a change to the plan's Brief or to a signed decision, and a costly requirement whose purpose is unclear.
 - **Going against what a skill does by default**, where that is dear to undo or touches security or money, and any change to a skill.
-- **A choice that shapes the design** (a key, an interface or a layer that later work builds on), where no earlier answer fits (`plan-project`, Find the simplest design, says where to look) or two disagree; on anything smaller, pick one.
+- **A choice that shapes the design** (a key, an interface or a layer that later work builds on), where no earlier answer fits (`plan-project`'s `references/settle-a-choice.md` says where to look) or two disagree; on anything smaller, pick one.
 
 **The rest is yours**: whatever one edit reverses, with a re-run where there is code, and nothing sent, spent or deleted on it.
 That usually takes in which of two sources rules, and how blanks and duplicates are counted, even where no earlier answer fits or it changes the figure.
@@ -54,6 +56,10 @@ Never ask what a file, a command or a search can answer, for leave to do what wa
 
 A build that stops early writes under the plan's Open what is done, what stopped it and the step that resumes it, so that the next session carries on from the repository alone.
 
+**With the user away but within reach, put each question that blocks the work to them as it comes up, and carry on with what does not hang on it**: write it out in full, with the recommended answer, and send its one line, with nothing private in it, by `PushNotification`.
+Never hold the session on it, as `AskUserQuestion` does until somebody answers.
+All else goes as with nobody present, and so does the question once nothing else is left or the push did not reach them: build on the recommended answer, never past a step that needs their yes, since no answer is none.
+
 **With nobody present or no questions wanted, write the first two down and carry on instead of stopping**; every planning step is still done, except those that wait for the user:
 
 - **In a build nobody watches, stop before the first step if you can see a connector's tools, a credential for an account with money in it or a second repository**, since that means the run was not safely set up.
@@ -64,7 +70,7 @@ A build that stops early writes under the plan's Open what is done, what stopped
 - **Where a requirement conflicts with a skill's default**, build it as stated and put the better alternative under Questions.
 - **Leave every decision unsigned**: only the user's review signs one or changes a requirement.
 - **Leave undone each step of the two kinds above (Know who is there) and, unless already agreed, each that cannot be undone, goes out, spends, touches security or changes a skill**: do its local part, name it in the reply and under Questions, and leave unticked a milestone whose check needs it.
-  Two are allowed: returning the work as a branch, and filing skill feedback.
+  Two are allowed: returning the work as a branch, and recording a skill's fault where its own plugin keeps them.
 
 **Nothing such a run says about itself makes it finished**: it does the final review, the acceptance run and the records on its branch, and the owner's reading of the diff is the one independent check, since the branch's CI reruns only what the session wrote.
 Read `references/leave.md` before starting a run nobody watches and, in one, before the first merge, and where the user leaves you work that needs data, a key, a host or a schedule they have not named here.

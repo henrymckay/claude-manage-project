@@ -1,7 +1,7 @@
 ---
 name: plan-project
 description: >-
-  Planning work too big for a one-page plan: what exists learned first, fewest wants, simplest design, hard checks, one batch of questions. Load it before the first file of a project that will be deployed, scheduled or served, hold a credential or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or changing its PLAN.md beyond ticks, noted choices and a middle job's lines — even for "build me an app" or "help me dispute this". Not for one user's page.
+  Load before the first file of a project that will be deployed, scheduled or served, hold a credential or outgrow one page or tool; before a claim, dispute, application, event or letter hard to take back; and before changing its PLAN.md beyond ticks, noted choices and a middle job's lines: "build me an app", "help me dispute this". Not for one user's page or tool. What exists learned first, fewest wants, simplest design, hard checks, one batch of questions.
 ---
 
 # Plan the project
@@ -13,7 +13,7 @@ A method plugin the user or the project names replaces this skill, `build-projec
 ## Size it
 
 **Size every job before any work on it**, new project or old, code or not, by searching for what else relies on it, never by the prompt's word: one that calls it small or urgent shortens the plan, never the care it gets.
-The start-up list holds the whole method of a small and a middle job, the one-page `PLAN.md` included: one that proves to be either goes back there and reads no further.
+The start-up text holds the whole method of a small and a middle job, the one-page `PLAN.md` included: one that proves to be either goes back there and reads no further.
 What that list leaves out:
 
 - **Small** takes in a one-line bug though other code calls the function.
@@ -48,6 +48,7 @@ Open the problem up, then bring it down to the few separate things the work must
    Two overlap where neither can be met or broken alone, so that whatever proves one proves the other; a part that two share goes to one of them.
 3. **Keep the fewest that stand apart and together leave nothing out**, each one want, numbered, in the user's words where those carry it, a detail under the one it refines.
    A requirement says what, and a vague word in it (fast, secure, robust) gets a measure or a question, or the build picks one of two readings; a how the user insisted on stays a requirement, and one they only floated becomes a decision.
+   Where the project makes or governs other things, say of each whether it is about those or about the project itself (`references/skeleton.md`, Fill in the parts).
 4. **Check the set both ways, clause by clause, against the user's own words and never a summary of them**, which once lost a clause from 13 of 19 signed requirements: every statement has landed in one requirement, and every requirement comes from a statement or a marked assumption.
    Say in the batch what was merged, moved or left out, so that the user can put it back.
 
@@ -65,23 +66,15 @@ The exception is a request for delight or discovery ("something I'd enjoy"): exp
 - **Elegant is the simplest design that does the whole job**: for each layer, type and option the Design says what that was asked for would be lost without it, and one with no answer goes.
 - **Impressive is what the user opens first being as good as the best of its kind**: the Interface names that best for each surface, from the strongest tools found, and the milestones reach it unless the user lowers the bar.
 
-**Before settling how to do something, look for an answer already given (a precedent), in this order, and cite the one that settled it**, never taste:
-
-1. a signed decision in this plan;
-2. what the platform, language or tool in use does out of the box;
-3. how comparable tools and projects solve it;
-4. a skill's default and its reason, as of its date: something better that has since arrived overrides it;
-5. a signed decision in a neighbouring project's `PLAN.md`;
-6. the principles these picks share (`references/settle-a-choice.md`), last, being least certain.
+**Read `references/settle-a-choice.md` before settling how to do something**: it gives the order in which to look for an answer already given (a precedent); cite the one that settled it, never taste.
+Read there too how a name, a key or a seam is held open for a second case, since a design that writes one currency, user, period, source or language into its names and keys is redone whole when the first one changes.
 
 **Compare two or three options for each structural choice**, or a weaker route goes unseen.
-Read that reference too where a name, a key or a seam may have to hold a second case.
 
 - **Before building anything meant to beat the incumbent** (the project, tool or way of working in use today), **try the incumbent on a rough version of the job**, for minutes, not days.
   Where it does well enough, say so and stop or shrink the work, asking first where the user ordered it; how it falls short is what to build and check.
   What was spent is no reason to keep what the trial shows unneeded.
-- **Building our own needs a named reason that 2 and 3 cannot meet**, written in the decision: home-made guard scripts stood through three reviews before the vendor's own replaced them.
-- **Shape for the general case**, since a design that writes one currency, user, period, source or language into its names and keys is redone whole when the first one changes.
+- **Building our own needs a named reason that neither the platform as it comes nor a comparable tool can meet**, written in the decision: home-made guard scripts stood through three reviews before the vendor's own replaced them.
 - **Build only the case asked for**: a dependency, layer, service or paid tier no requirement needs yet, a second implementation, a lookup of rates nobody supplies, a setting, a screen control or a test for a value no input carries waits in Not yet.
   Judge the need from the inputs' size and frequency; the cheaper option holds until a measured case earns the dearer.
 
@@ -93,7 +86,7 @@ Take them from the requirements, never from what is easy to score: one rebuild s
 1. **List how each requirement would most likely fail**, those of the thing being changed as well as of the project around it, and which failure would hurt most.
 2. **Give every requirement a check that would catch its failure**, and each check the requirements it covers, as many as it can: a requirement with no check and a check with no requirement are both findings.
    No two checks overlap, as no two requirements do: where one catches everything a second would, at no higher cost, merge the two or drop the second, and leave a part that both would catch to the cheaper.
-3. **Take the cheapest kind that would show it**: a command and its expected output before a test (one `write-tests` would accept), a test before a real run, a real run before a judge.
+3. **Take the cheapest kind that would show it**: a command and its expected output before a test, a test before a real run, a real run before a judge.
    Run the cheap ones first, stop once the answer is clear, and spend a dear one only on what they passed.
    Before building a dear one, try its rough idea by hand on the incumbent (see Find the simplest design) or, where there is none or it only guards against harm, on bad work: once, or a few times where results vary from run to run, as with a person, a model or an agent.
    Three large tests were built and reviewed before any was tried on the incumbent, which then passed 90 to 100% of each.

@@ -1,4 +1,15 @@
-# Settle a choice no earlier answer fits
+# Settle a choice
+
+## Look for an answer already given
+
+Take the first of these that answers it, and cite it:
+
+1. a signed decision in this plan;
+2. what the platform, language or tool in use does out of the box;
+3. how comparable tools and projects solve it;
+4. a skill's default and its reason, as of its date: something better that has since arrived overrides it;
+5. a signed decision in a neighbouring project's `PLAN.md`;
+6. the principles these picks share (Decide by the reasons), last, being least certain.
 
 ## Decide by the reasons
 

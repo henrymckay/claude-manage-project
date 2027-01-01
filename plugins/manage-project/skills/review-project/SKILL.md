@@ -1,7 +1,7 @@
 ---
 name: review-project
 description: >-
-  Finishing a whole project, or reviewing one: proof it does all that was asked, one fresh review and its fixes, leftovers cleared, a report led by what the user must decide. Load it before a planned project is called finished, handed over or released, and for any review or audit, fixes included — even if they just say "are we done?" or "is this any good?". One page, letter or tool needs only its agent: evaluator for a screen, reviewer for the rest. In a plugin repo, load review-plugin first.
+  Load before the merge, install, release or report that ends a planned project, before calling one done, and for any review or audit, fixes included: "merge it", "are we done?", "is this any good?". Not for one page, letter or tool, which needs only its agent: evaluator for a screen, reviewer for the rest. Proof that it does all that was asked, one fresh review and its fixes, leftovers cleared, a report led by what the user must decide.
 ---
 
 # Review the project
@@ -9,6 +9,7 @@ description: >-
 Decides whether a project is done, by proof, one fresh read and a report that starts with what the user must decide.
 A method plugin the user or the project names takes this skill's place.
 A project this session did not build is learned first, by `plan-project`'s `references/take-over.md`.
+A plugin is reviewed first by an installed skill for that, where there is one.
 
 ## Prove it
 
@@ -28,13 +29,17 @@ Read `references/prove.md` for such a figure, for a library or content, and for 
 ## Finish a whole project
 
 **A build is finished only once a fresh agent has read it and it has then passed its acceptance run**, however strong the session's model, and with nobody present too.
-The end goes in this order:
+This is the plan's last milestone, The finish, added to a plan that lacks it, and goes in this order:
 
-1. **The review**, after the last milestone, and its fixes (the next two sections).
+1. **The review**, once every other milestone is ticked, and its fixes (the next two sections).
 2. **Clear up**, so that the next step proves what is left.
 3. **The acceptance run**: every line of the plan's Verification on the final commit, the Acceptance line last.
    A full-size line that already passed on that same commit is recorded from that run, not run again.
-4. **The report** (Hand it over).
+   Its pass ticks the milestone (`plan-project`'s `references/skeleton.md`, Fill in the parts).
+4. **The merge, install or release that ends the project**, where it has one and the user has said yes, then `use-git`, Merge.
+5. **The report** (Hand it over).
+
+**An earlier yes to the merge skips none of it**: two projects were merged, installed and called done in one day with the branches, the memory note and an open milestone left as they were.
 
 **Four things are never skipped where they apply**: the fresh reader, the security review, the acceptance run and, for a figure worked out by a rule, the outside source or the line saying none was reached.
 Only the user's words or a signed decision drop one, never a proposed decision: a build that sizes itself down skips the review that would find its defects.
@@ -53,7 +58,7 @@ It sees what a maker passes over, but costs all its report sets off, and in the 
 - **For a sizeable job ask for the effort in the call that starts it**: at least what the current docs give for hard judgement, and never less than the session's (`choose-model`'s `references/set-a-model.md`).
 - **Give a `reviewer` what its description asks for, with the plan and the sources, an `evaluator` what `references/start-an-evaluator.md` lists**, never your conclusions, which it would tend to confirm.
   Where it may not read the skills' folders put the rules in the brief, and report a read that never saw them as partial.
-- **It judges every lesser surface too**, by `design-interface` and `references/evaluate.md`, named in a `reviewer`'s brief.
+- **It judges every lesser surface too**, by `references/evaluate.md` and any installed skill for how a surface looks and reads, named in a `reviewer`'s brief.
 - **A build that is deployed, scheduled, holds a credential or is more than one reader can take in gets more**, since a missed fault costs more there:
   - `/simplify` first, on a build large enough to hide a repeat, so that the readers see the code that ships;
   - one `reviewer`, `${CLAUDE_SKILL_DIR}/references/check-a-project.md` in its brief, beside any screen's `evaluator`;
@@ -88,7 +93,7 @@ What the acceptance run itself leaves goes before the report, with nothing that 
 **What the user must read or decide comes first, in plain words, within one screen**; the detail follows, or stays in the records.
 A project's report goes in this order:
 
-1. **Its state, in the first line**: finished, stopped early, or unreviewed where no review was made.
+1. **Its state, in the first line**: finished, which takes every milestone ticked; stopped early, with each milestone still open; or unreviewed, where no review was made.
 2. **What is theirs to decide.**
    First, as a question, each place where the result departs from something they said, never among the routine decisions; then the other questions and the proposed decisions, in the form `build-project`, Write each call down, gives.
 3. **How to open it**: the command that starts it and its address, the folder of its screenshots, and the deployed address once the deploy is allowed.

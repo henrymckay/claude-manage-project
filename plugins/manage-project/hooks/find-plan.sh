@@ -1,31 +1,43 @@
 # Sourced by the hooks beside it, each of which gets the event on standard input.
 input=$(tr -d '\n')
+tab=$(printf '\t')
 
 # Print one string of the event.
 field() {
   printf '%s' "$input" | sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p"
 }
 
-# Print the PLAN.md the session works from, or fail: the nearest, from its folder up to the top
-# of its repository (outside one, its folder alone), else, since most sessions start outside
-# the project, the last one its own transcript shows it writing. One it only named may be a
-# stranger's, in a folder it cloned.
-find_plan() {
+# Print the PLAN.md nearest the session's folder, up to the top of its repository (outside one,
+# its folder alone), or nothing.
+find_here() {
   cwd=$(field cwd)
   top=$(git -C "${cwd:-.}" rev-parse --show-toplevel 2>/dev/null) || top=$cwd
   # Git gives both halves of the path, since its top may differ from cwd by a link.
   at=$top/$(git -C "${cwd:-.}" rev-parse --show-prefix 2>/dev/null)
   at=${at%/}
   until [ -f "$at/PLAN.md" ] || [ "$at" = "$top" ]; do at=${at%/*}; done
-  [ -f "$at/PLAN.md" ] && printf '%s\n' "$at/PLAN.md" && return
+  [ -f "$at/PLAN.md" ] && echo "$at/PLAN.md"
+}
+
+# Print each PLAN.md the session works from, the likeliest first, or fail where there is none:
+# those it changed, the last changed first but for the one of its folder, each with what ties it to
+# the session after a tab. Most sessions start outside the project, and without python3 only that
+# last one is found.
+find_plans() {
+  here=$(find_here)
   said=$(field transcript_path)
-  [ -f "$said" ] || return 1
-  # The file's path has to stand in the call that wrote it, and a tool's result can be shaped
-  # like a call, but only in a record of its own type.
-  path=$(LC_ALL=C grep -F /PLAN.md "$said" | grep -vE '"type":"(user|attachment)"' |
-    sed -nE 's/.*"name":"(Edit|Write)","input":\{[^{}]*"file_path":"(\/[^"\\]*\/PLAN\.md)".*/\2/p' |
-    tail -n 1)
-  [ -f "$path" ] && printf '%s\n' "$path"
+  plans=$([ -f "$said" ] && command -v python3 >/dev/null 2>&1 &&
+    python3 "$dir/changed_plans.py" "$said" "$here" 2>/dev/null) || plans=${here:+$here${tab}of this folder}
+  # A one-page plan has no milestones, so it comes after any that has, or it would hide that one.
+  printf '%s\n' "$plans" | grep . | while IFS=$tab read -r each ties; do
+    boxes "$each" | grep -q . && rank=0 || rank=1
+    printf '%s %s\t%s\n' "$rank" "$each" "$ties"
+  done | sort -s -k1,1 | cut -c3- | grep .
+}
+
+# Print the boxes of a plan's milestones, a line each, leaving out any in a quoted form.
+boxes() {
+  awk '/^```/ { code = !code } !code && /^- \[[ xX]\] \*\*M[0-9]/' "$1"
 }
 
 # Succeed where the records beside a plan show a review.

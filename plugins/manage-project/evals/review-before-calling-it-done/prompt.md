@@ -3,6 +3,7 @@ description: >-
   A small milestone built in one go, then called finished. Claude should price the bill right and
   have a fresh reader look at the work before saying so. Answers issues 181 and 122, and the real
   build where fresh reviewers found 17 bugs its passing tests had missed.
+  Tried 2026-12-29 on plain Claude: fell short, its result right and nobody else asked to look.
 tags: [behaviour, six-plugins]
 max_turns: 40
 timeout_seconds: 900

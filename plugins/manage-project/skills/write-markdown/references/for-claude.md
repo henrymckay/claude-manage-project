@@ -1,6 +1,6 @@
 # Write for a model
 
-For a `SKILL.md`, a `CLAUDE.md`, an agent's instructions or a prompt, on top of `SKILL.md`; a skill's text also has `write-plugin`'s rules.
+For a `SKILL.md`, a `CLAUDE.md`, an agent's instructions or a prompt, on top of `SKILL.md`; an installed skill for writing skills has the rest for a skill's text.
 
 - **Explain the why**, and spend words there: the reason tells the reader what to do in the case the rule did not foresee.
 - **Give the aim and what good looks like before any steps**, and fix a step only where a failure showed that its order or completeness matters: a scripted route shuts out every better one found since.

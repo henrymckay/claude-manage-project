@@ -12,6 +12,7 @@ If you were given the planner's reasoning, say so and ignore it.
 1. **Hold it against the user's own words, clause by clause**: run the command you were given at your start that prints them, or take them from the brief where there is none.
    For each thing they asked for, limited or corrected, name the line of the plan that holds it, or say that none does.
 2. **What was added that nobody asked for**, and which requirements overlap or hide two wants in one?
+   Where the project makes other things, which requirement, or finding of yours, is about those and which about the project itself?
 3. **Which decision is weakest**: likeliest to be wrong and dearest to undo?
 4. **Which requirement could nobody check**, and what result would show each check failing?
    Name each check that:

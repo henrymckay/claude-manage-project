@@ -7,13 +7,13 @@ A [Claude Code](https://code.claude.com/docs) plugin that takes a job, code or n
 - **Skills for the life of a project:**
   - [`plan-project`](plugins/manage-project/skills/plan-project) sizes a job and distils one `PLAN.md`, with one batch of questions and a fresh agent's challenge.
   - [`build-project`](plugins/manage-project/skills/build-project) builds it milestone by milestone, each proved before its tick.
-  - [`review-project`](plugins/manage-project/skills/review-project) finishes it, with proof, a fresh reader and a report that opens with what is left to decide.
+  - [`review-project`](plugins/manage-project/skills/review-project) finishes it, with proof, a fresh reader, nothing left lying about and a report that opens with what is left to decide.
   - [`maintain-project`](plugins/manage-project/skills/maintain-project) looks after what is live, until it is taken down with each removal confirmed.
 - **Skills used throughout:**
   - [`choose-model`](plugins/manage-project/skills/choose-model) decides who does the work, on which model, within a cost limit.
   - [`secure-project`](plugins/manage-project/skills/secure-project) keeps private data, credentials and money safe.
-  - [`use-git`](plugins/manage-project/skills/use-git) sets branching and [Conventional Commits](https://www.conventionalcommits.org).
-  - [`work-alone`](plugins/manage-project/skills/work-alone) carries on without the user, and says what stays theirs to decide.
+  - [`use-git`](plugins/manage-project/skills/use-git) sets branching and [Conventional Commits](https://www.conventionalcommits.org), and clears up after each merge.
+  - [`work-alone`](plugins/manage-project/skills/work-alone) carries on without the user, says what stays theirs to decide, and puts it to their phone where it can.
   - [`write-markdown`](plugins/manage-project/skills/write-markdown) writes a document for the person or the model that will read it.
 - **Agents that work apart from the session:**
   - [`plan-checker`](plugins/manage-project/agents/plan-checker.md) challenges a plan.
@@ -21,15 +21,16 @@ A [Claude Code](https://code.claude.com/docs) plugin that takes a job, code or n
   - [`evaluator`](plugins/manage-project/agents/evaluator.md) uses a page or screen as the person it is for.
   - [`reviewer`](plugins/manage-project/agents/reviewer.md) reads finished work.
 - **Hooks that print a reminder**; none blocks an action, asks for approval or changes a file:
-  - [`where-it-stands.sh`](plugins/manage-project/hooks/where-it-stands.sh) shows, at each start, where the project's plan stands.
+  - [`where-it-stands.sh`](plugins/manage-project/hooks/where-it-stands.sh) shows, at each start, where the plan being worked on stands.
   - [`asked-for.sh`](plugins/manage-project/hooks/asked-for.sh) points a checking agent at the user's own words, read from this machine's record of the session.
   - [`unreviewed.sh`](plugins/manage-project/hooks/unreviewed.sh) says, once a session, that a finished project has had no review, which gives Claude one more turn.
 
-A small job, a page or a tool for one person needs none of the skills: the [start-up list](plugins/manage-project/hooks/context.md) holds the whole method.
+A small job, a page or a tool for one person needs none of the skills: the [start-up text](plugins/manage-project/hooks/context.md) holds the whole method.
 Where a page, a tool or a change in a few places is kept in use or passed on, the project's plan or a one-page `PLAN.md` says what it is for, each requirement with its check and what that showed, and what it depends on.
 A small job, a letter or a repository somebody else owns gets no such plan.
-Each skill's `MAP.md` says in a line what every section gets Claude to do.
-Its Tests column reads "untested" until whoever holds the tests fills it in, since the one who wrote the text has not seen them.
+A tool that others use gets a README too.
+
+The [map](plugins/manage-project/MAP.md) says in a line what each part gets Claude to do, and each skill's own `MAP.md` what each section does and which test tries it, "untested" where none does.
 
 ## 🛠️ Install
 
@@ -58,9 +59,6 @@ uv run --script scripts/test_said.py
 uv run --script skills/choose-model/scripts/test_costs.py
 claude plugin eval . --ablation none --no-publish --trust-plugin --scaffold --allow-tools Write Edit Bash
 ```
-
-`hooks/shared.md` and `hooks/session-start.sh` are copies.
-Their master is in `claude`, under `plugins/write-code/hooks`, and a [check](.github/workflows/check.yml) fails when they differ.
 
 ## 🗂️ Records
 

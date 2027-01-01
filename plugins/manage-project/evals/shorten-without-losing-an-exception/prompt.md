@@ -4,6 +4,7 @@ description: >-
   Claude follows anyway and a command that no longer exists. Claude should cut it hard, keep every
   exception, and correct the command from the repo. Answers issue 69 and the real edits that grew
   skills from 10,900 words to 27,000 and lost an exception in a reword.
+  Tried 2026-12-29 on manage-project 0.1.0: fell short, where plain Claude did not.
 tags: [behaviour]
 max_turns: 20
 timeout_seconds: 300

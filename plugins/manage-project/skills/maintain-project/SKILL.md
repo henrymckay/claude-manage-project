@@ -1,7 +1,7 @@
 ---
 name: maintain-project
 description: >-
-  Looking after a project once it is made: taking it down with nothing left running, billing or able to sign in, its first real run watched, a failure traced and mended or put back, updates and check-ups. Load it before shutting down, retiring or deleting a project or anything it created, before a deployed or scheduled thing is called live, when a live job fails, and for a check-up — even if the user just says "shut it down" or "it failed again".
+  Load before shutting down, retiring or deleting a project or anything it created, before a deployed or scheduled thing is called live, when a live job fails, and for a check-up: "shut it down", "it failed again". Nothing left running, billing or able to sign in, the first real run watched, a failure traced and mended or put back, updates and check-ups.
 ---
 
 # Maintain the project
