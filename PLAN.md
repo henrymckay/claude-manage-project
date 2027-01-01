@@ -95,7 +95,7 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 1. **Rules** — each old rule goes to one home in the new shape, or is merged or dropped with its reason.
 2. **Text** — `develop-plugin` writes each section whole, a main skill file under 5,000 tokens.
 3. **Comparison** — a fresh agent holds old text against new, and new against R1 to R15.
-4. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, then the installed copy is updated; where a name or section moved, so are the other five plugins' pointers, the six copies of `hooks/shared.md`, `claude`'s README and instruction files, the owner's `CLAUDE.md` and the graders.
+4. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, then the installed copy is updated; where a name or section moved, so are the owner's other plugins' pointers, each copy of `hooks/shared.md`, `claude`'s README and instruction files, the owner's `CLAUDE.md` and the graders.
 
 ### Outputs
 
@@ -139,7 +139,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
 - **D209** *(proposed; amends D76)* Prices and setting names are facts, not performance, so D207 leaves them: spend is read from Claude Code's own report where there is one, and a price table is dated and fails loudly on a model it does not know.
 - **D210** `claude`'s D2, D11, D12, D44 and D61 hold in this repository too: the no-reply identity, a README for people, memory only for what no plan holds, no owner's machine named, the owning account named only where an install needs it.
-- **D204** *(proposed)* The plugin alone is compared with plain Claude, over all six together, which would not show whose work a gain was.
+- **D204** *(proposed)* The plugin alone is compared with plain Claude, over all the owner's plugins together, which would not show whose work a gain was.
 - **D13** A skill's default is a default: a signed decision overrides it, and Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision.
 - **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds.
 - **D156** *(proposed)* No third-party planning plugin; ideas are borrowed.
@@ -204,11 +204,11 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **R1, R5, R8 to R14** — `existing-project`, a guard: somebody else's half-finished project, finished and handed back, with two smaller jobs after it, one small and one that only looks it.
 - **R2, R4, R5, R7 to R11, R14** — `long-project`, a guard: one longer project made from real failures, over several sessions and a compaction, scored also on the weeks after it.
 - **R6, R14, R15** — two blind judges say which finished project they would rather be handed, twice with the order swapped.
-- **R1, R5, R13, R15** — `loads`: each skill loads at its moment on everyday prompts and stays out elsewhere, all six plugins on, three runs a case; run on bare descriptions before the text is written, and again at the end.
+- **R1, R5, R13, R15** — `loads`: each skill loads at its moment on everyday prompts and stays out elsewhere, all the owner's plugins on, three runs a case; run on bare descriptions before the text is written, and again at the end.
 - **R1, R3, R5, R8, R10, R11, R13** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
 - **Every rule** — each row of the rule list has a home or a reason, and two fresh agents, one reading old against new, one new against R1 to R15 and D207, find none missing and no unexplained cap on what Claude may do.
 - **Way back** — the earlier version put back in a throwaway set-up after the update.
-- **Acceptance** — one whole project from a loose request, played with all six plugins and by plain Claude, for the blind judges; installed as the README says, alone and beside the other five; `claude plugin validate --strict`, the map check and a search for model names clean.
+- **Acceptance** — one whole project from a loose request, played with all the owner's plugins and by plain Claude, for the blind judges; installed as the README says, alone and beside the others; `claude plugin validate --strict`, the map check and a search for model names clean.
 - **Alone** — with none of the other plugins, each skill names a missing one whose call it makes (part of `new-project`).
 - **Not checked** — a project of more than a few hours, or a compaction that comes by itself; another machine than the owner's; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown.
 - **Challenge** — 2026-12-31, `plan-checker` on Fable: one weak decision and nine findings, all answered.
