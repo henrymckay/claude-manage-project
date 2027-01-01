@@ -236,6 +236,7 @@ Two were dropped, since 0.3.0 and plain Claude passed them: a tool for other peo
 
 **What 0.3.0 showed**: on whole projects of a few hours plain Claude does nearly everything right, so they show harm and cost; small cases, built from moments where Claude let the owner down, show whether a mechanism gains; only real use shows whether the plugin is worth having.
 **Real use decides the rest**: the same count of moments in 100 messages, taken the same way after about 500 more messages, against 8 over all and 10 since November; if it is no lower, the plugin is cut further rather than added to.
+A moment is a message where the owner corrects Claude, is surprised, repeats something already said or has work undone; one reader goes through every message they typed, each with the reply before it, and counts each moment once (157 in 2,008 messages, 36 sessions, 27 June to 31 December 2026).
 
 **Budget**: $80 at list price for 0.4.0 is the owner's limit (2027-01-01), about $65 expected; about $549 went on 0.3.0 ([`costs.csv`](costs.csv)).
 Never cut: old rules held against new, the fresh readers, a safety case.
