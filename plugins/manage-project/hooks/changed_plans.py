@@ -1,6 +1,8 @@
 """Print each PLAN.md a Claude Code session changed, the last changed first, one a line.
 
-Its arguments are the session's transcript and the plan of its folder, which comes last, or "".
+Its arguments are the session's transcript and the plan of its folder, or "". That plan comes
+last, or first where the plan changed last went with its folder, as a worktree does once merged:
+the older ones no longer say what the session is about, so without it nothing is printed.
 
 A plan counts where the session's own record shows a tool writing it, or a shell command that
 writes and names it, with the file changed on disk since. One it only read may be a stranger's
@@ -18,9 +20,13 @@ from typing import Any, Iterator
 
 _CD = re.compile(r"""(?:^|[;&|(\n])\s*cd\s+(?:"([^"]+)"|'([^']+)'|([^\s;&|)]+))""")
 _SCRATCH = re.compile(r"/tmp/claude-\d+/")
-_NAMED = re.compile(r"""[^\s'"=()<>;|&,]*PLAN\.md\b""")
+# No path is longer, and without a limit one long unbroken string would hold the hook up.
+_PATH = r"""[^\s'"=()<>;|&,]{0,400}PLAN\.md\b"""
+_NAMED = re.compile(_PATH)
+_SET = re.compile(r"""(?:^|[\s;&|(])(\w+)=["']?([^\s"';&|]+)""")
+_VARIABLE = re.compile(r"\$\{?(\w+)\}?")
 _WRITES = re.compile(
-    r"""\b(?:sed|perl)\b[^\n;|&]*\s-\w*i|>\s*["']?[^\s'"<>;|&]*PLAN\.md\b|\b(?:tee|mv|cp)\b"""
+    rf"""\b(?:sed|perl)\b[^\n;|&]*\s-\w*i|>\s*["']?{_PATH}|\b(?:tee|mv|cp)\b[^\n;|&]*PLAN\.md\b"""
     r"""|\.write(?:_text|_bytes|lines)?\(|\bopen\([^)\n]*["'][wax]"""
 )
 
@@ -48,7 +54,7 @@ def _list_calls(transcript: str) -> Iterator[tuple[dict[str, Any], dict[str, Any
                 continue
 
 
-def _list_written(record: dict[str, Any], call: dict[str, Any]) -> Iterator[str]:
+def _list_named(record: dict[str, Any], call: dict[str, Any]) -> Iterator[str]:
     given = call.get("input") or {}
     if call.get("name") in ("Edit", "Write"):
         if os.path.basename(str(given.get("file_path"))) == "PLAN.md":
@@ -57,42 +63,52 @@ def _list_written(record: dict[str, Any], call: dict[str, Any]) -> Iterator[str]
     command = str(given.get("command")) if call.get("name") == "Bash" else ""
     if not _WRITES.search(command):
         return
-    sent = datetime.datetime.fromisoformat(record["timestamp"].replace("Z", "+00:00"))
     start = record.get("cwd") or "/"
+    values = dict(_SET.findall(command))
     for named in _NAMED.finditer(command):
+        told = _VARIABLE.sub(lambda found: values.get(found[1], found[0]), named[0])
         folder = folder_at(command, start=start, before=named.start())
-        path = os.path.normpath(os.path.join(folder, os.path.expanduser(named.group())))
-        if os.path.isfile(path) and os.path.getmtime(path) >= sent.timestamp():
-            yield path
+        yield os.path.normpath(os.path.join(folder, os.path.expanduser(told)))
+
+
+def _is_gone(path: str) -> bool:
+    """Say whether a plan went with its folder, out of a folder that still stands."""
+    folder = os.path.dirname(path)
+    return not os.path.exists(folder) and os.path.isdir(os.path.dirname(folder))
 
 
 def list_changed(transcript: str) -> list[str]:
-    """Return the plans a session changed that still exist, the last changed first."""
+    """Return the plans a session changed, the last changed first, those gone included."""
     plans: dict[str, str] = {}
     for record, call in _list_calls(transcript):
         try:
-            written = list(_list_written(record, call))
-        except (KeyError, TypeError, ValueError):
+            sent = datetime.datetime.fromisoformat(record["timestamp"].replace("Z", "+00:00"))
+            for path in _list_named(record, call):
+                if not os.path.isabs(path) or not path.isprintable() or _SCRATCH.search(path):
+                    continue
+                written = os.path.isfile(path) and os.path.getmtime(path) >= sent.timestamp()
+                # A path made out from a shell command may never have been there.
+                if written or (call["name"] != "Bash" and _is_gone(path)):
+                    plans.pop(os.path.realpath(path), None)
+                    plans[os.path.realpath(path)] = path
+        except (KeyError, OSError, TypeError, ValueError):
             continue
-        for path in written:
-            plans.pop(os.path.realpath(path), None)
-            plans[os.path.realpath(path)] = path
-    return [
-        path
-        for path in reversed(list(plans.values()))
-        if os.path.isabs(path)
-        and path.isprintable()
-        and os.path.isfile(path)
-        and not _SCRATCH.search(path)
-    ]
+    return list(reversed(list(plans.values())))
 
 
 def _main() -> None:
     transcript, here = sys.argv[1:]
-    plans = list_changed(transcript)
-    if here and not any(os.path.samefile(here, plan) for plan in plans):
+    changed = list_changed(transcript)
+    plans = [path for path in changed if os.path.isfile(path)]
+    if changed and not os.path.isfile(changed[0]):
+        plans = [here, *(path for path in plans if not os.path.samefile(path, here))] if here else []
+    elif here and not any(os.path.samefile(here, path) for path in plans):
         plans.append(here)
-    print(*plans, sep="\n")
+    # A sample in a project's own folders never stands before the project's plan.
+    folders = [os.path.join(os.path.dirname(os.path.realpath(path)), "") for path in plans]
+    below = [any(mine != top and mine.startswith(top) for top in folders) for mine in folders]
+    order = sorted(zip(below, range(len(plans)), plans))
+    print(*(path for _, _, path in order), sep="\n")
 
 
 if __name__ == "__main__":

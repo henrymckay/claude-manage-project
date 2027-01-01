@@ -47,8 +47,11 @@ def _find_merged(command: str, *, failed: bool, start: str) -> str | None:
     last = merges[-1]
     if failed and not re.search(r"[;&|\n]\s*\S", bare[last.end() :]):
         return None
-    folder = changed_plans.folder_at(command, start=start, before=last.start())
-    folder = os.path.join(folder, os.path.expanduser(last["folder"] or ""))
+    # The event's folder is the one the command ended in, so a relative ``cd`` may have run already.
+    named = os.path.expanduser(last["folder"] or "")
+    stood = changed_plans.folder_at(command, start=start, before=last.start())
+    tried = [os.path.join(stood, named), os.path.join(start, named), start]
+    folder = next((each for each in tried if _ask_git(each, "rev-parse", "--git-dir")), start)
     if last["host"]:
         return folder
     branch = _ask_git(folder, "branch", "--show-current")

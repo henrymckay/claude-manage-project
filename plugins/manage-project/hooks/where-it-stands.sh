@@ -10,6 +10,7 @@ dir=$(cd "$(dirname "$0")" && pwd -P)
 
 plans=$(find_plans) || exit 0
 plan=$(printf '%s\n' "$plans" | head -n 1)
+[ "$plan" = "$(find_here)" ] && why="of this folder" || why="last changed by this session"
 # Name the session's other plans, so that the one quoted is not taken for the only one.
 others=$(printf '%s\n' "$plans" | sed 1d | while IFS= read -r other; do
   all=$(boxes "$other" | grep -c .) || continue
@@ -21,7 +22,7 @@ review="; verification.csv holds no review"
 mark=$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')
 [ ${#mark} -eq 16 ] || exit 0
 
-LC_ALL=C tr -d '\000-\010\013-\037' < "$plan" | mark=$mark others=$others plan=$plan awk -v review="$review" '
+LC_ALL=C tr -d '\000-\010\013-\037' < "$plan" | mark=$mark others=$others plan="$plan ($why)" awk -v review="$review" '
   function cut(s) { gsub(/\*\*/, "", s); return length(s) > 200 ? substr(s, 1, 197) "..." : s }
   function add(part, s) { sub(/^- (\[ \] )?/, "", s); if (++count[part] <= 5) item[part] = item[part] "\n  - " cut(s) }
   function list(part, name) {

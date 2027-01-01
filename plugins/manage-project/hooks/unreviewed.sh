@@ -22,7 +22,7 @@ recent '"subagent_type":"[^"]*(review|reader|evaluat)[^"]*"|"skill":"(code-revie
 plan=$(find_plans | head -n 1)
 [ -n "$plan" ] && ! reviewed "$plan" || exit 0
 boxes "$plan" | grep -q '^- \[[xX]' || exit 0
-boxes "$plan" | grep '^- \[ ' | grep -qvE 'M[0-9]+ (The )?[Ff]inish' && exit 0
+boxes "$plan" | grep '^- \[ ' | grep -qvE 'M[0-9]+ (The )?[Ff]inish\*\*' && exit 0
 
 # Making a link is atomic and fails on an existing name: one hook wins, once.
 [ -L "$base" ] && exit 0

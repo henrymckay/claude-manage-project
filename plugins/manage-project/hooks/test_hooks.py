@@ -172,6 +172,25 @@ def test_when_ticked_by_the_shell_in_its_own_folder_then_reminded(
     assert session.stop() != ""
 
 
+def test_when_a_plan_without_milestones_changed_last_then_the_other_still_speaks(
+    session: _Session,
+) -> None:
+    small = session.home / "small" / "PLAN.md"
+    small.parent.mkdir()
+    small.write_text("# A small tool\n\nWants: R1.\n", encoding="utf-8")
+    _append(session.transcript, _call("Edit", file_path=str(small)))
+    assert session.stop() != ""
+
+
+def test_when_a_milestone_only_sounds_like_the_finish_then_silent(
+    session: _Session,
+) -> None:
+    text = session.plan.read_text(encoding="utf-8")
+    work = "- [ ] **M3 Finish the importer** — R1\n\n## Open"
+    session.plan.write_text(text.replace("\n## Open", work), encoding="utf-8")
+    assert session.stop() == ""
+
+
 def test_when_only_the_finish_is_open_then_reminded(session: _Session) -> None:
     text = session.plan.read_text(encoding="utf-8")
     finish = "- [ ] **M3 The finish** — done when it is reviewed\n\n## Open"
@@ -284,7 +303,7 @@ def test_when_reply_mentions_no_review_comments_then_reminded(
 def test_when_session_starts_then_plan_state_printed(session: _Session) -> None:
     printed = session.run("where-it-stands.sh", source="startup").splitlines()
     assert printed[1:-1] == [
-        f"- File: {session.plan}",
+        f"- File: {session.plan} (of this folder)",
         "- For: Adds up a shop's day for its owner.",
         "- Who does what — the owner opens it, this session builds it.",
         "- Milestones: all 2 ticked; verification.csv holds no review",
@@ -354,7 +373,7 @@ def test_when_started_in_a_subfolder_then_plan_at_the_repository_root_read(
     below.mkdir()
     subprocess.run(["git", "init", "-q", session.plan.parent], check=True)
     printed = session.run("where-it-stands.sh", cwd=str(below), source="startup")
-    assert "/till/PLAN.md\n" in printed
+    assert "/till/PLAN.md (" in printed
 
 
 def test_when_project_sits_in_a_bigger_repository_then_its_plan_read(
@@ -363,7 +382,7 @@ def test_when_project_sits_in_a_bigger_repository_then_its_plan_read(
     session.transcript.unlink()
     subprocess.run(["git", "init", "-q", session.home], check=True)
     printed = session.run("where-it-stands.sh", source="startup")
-    assert "/till/PLAN.md\n" in printed
+    assert "/till/PLAN.md (" in printed
 
 
 def test_when_project_ticked_in_a_bigger_repository_then_reminded(
@@ -383,7 +402,7 @@ def test_when_two_plans_stand_above_the_folder_then_nearer_read(
     (session.home / "PLAN.md").write_text(_PLAN, encoding="utf-8")
     subprocess.run(["git", "init", "-q", session.home], check=True)
     printed = session.run("where-it-stands.sh", cwd=str(below), source="startup")
-    assert "/till/PLAN.md\n" in printed
+    assert "/till/PLAN.md (" in printed
 
 
 def test_when_only_plan_stands_above_the_repository_then_nothing_printed(
@@ -409,7 +428,7 @@ def test_when_session_wrote_one_plan_and_read_another_then_its_own_shown(
     )
     _append(session.transcript, _call("Read", file_path=str(stranger)))
     printed = session.run("where-it-stands.sh", cwd="/", source="resume")
-    assert "/till/PLAN.md\n" in printed
+    assert "/till/PLAN.md (" in printed
 
 
 def _start_second(session: _Session) -> pathlib.Path:
@@ -432,6 +451,7 @@ _CHANGES: typing.Final = [
         "python3 - <<'P'\np = Path('{plan}')\np.write_text('\"x\"')\nP", id="python"
     ),
     pytest.param("cd /tmp && mv new.md {plan}", id="moved in"),
+    pytest.param("P={folder}; sed -i 's/a/b/' $P/PLAN.md", id="by a variable"),
 ]
 
 
@@ -443,7 +463,7 @@ def test_when_second_plan_changed_by_the_shell_then_it_is_quoted(
     shell = command.format(folder=second.parent, plan=second)
     _append(session.transcript, _call("Bash", command=shell))
     printed = session.run("where-it-stands.sh", cwd="/", source="compact")
-    assert f"- File: {second}\n" in printed
+    assert f"- File: {second} (last changed by this session)\n" in printed
 
 
 def test_when_changed_by_the_shell_in_the_folder_it_ran_in_then_found(
@@ -453,7 +473,7 @@ def test_when_changed_by_the_shell_in_the_folder_it_ran_in_then_found(
     shell = _call("Bash", command="sed -i 's/a/b/' PLAN.md", cwd=str(second.parent))
     _append(session.transcript, shell)
     printed = session.run("where-it-stands.sh", cwd="/", source="compact")
-    assert f"- File: {second}\n" in printed
+    assert f"- File: {second} (last changed by this session)\n" in printed
 
 
 def test_when_two_plans_changed_then_the_other_is_named(session: _Session) -> None:
@@ -463,13 +483,49 @@ def test_when_two_plans_changed_then_the_other_is_named(session: _Session) -> No
     assert f"- Another plan of this session: {session.plan} (2 of 2 ticked)" in printed
 
 
+def _edit_then_remove_worktree(session: _Session) -> pathlib.Path:
+    """Change a second project's plan in a worktree that is then removed; return the project's."""
+    second = _start_second(session)
+    worktree = session.home / "shelf-tests"
+    _append(session.transcript, _call("Edit", file_path=str(worktree / "PLAN.md")))
+    return second
+
+
+def test_when_plan_changed_last_went_with_its_worktree_then_the_folders_own_quoted(
+    session: _Session,
+) -> None:
+    second = _edit_then_remove_worktree(session)
+    printed = session.run("where-it-stands.sh", cwd=str(second.parent), source="compact")
+    assert f"- File: {second} (of this folder)\n" in printed
+    assert f"- Another plan of this session: {session.plan}" in printed
+
+
+def test_when_plan_changed_last_went_and_the_folder_has_none_then_none_quoted(
+    session: _Session,
+) -> None:
+    _edit_then_remove_worktree(session)
+    printed = session.run("where-it-stands.sh", cwd="/", source="compact")
+    assert "Where the project stands" not in printed
+
+
+def test_when_a_sample_plan_changed_last_then_the_projects_own_quoted(
+    session: _Session,
+) -> None:
+    sample = session.plan.parent / "tests" / "fixtures" / "PLAN.md"
+    sample.parent.mkdir(parents=True)
+    sample.write_text(_PLAN, encoding="utf-8")
+    _append(session.transcript, _call("Write", file_path=str(sample)))
+    printed = session.run("where-it-stands.sh", source="compact")
+    assert f"- File: {session.plan} (of this folder)\n" in printed
+
+
 def test_when_last_change_lies_outside_the_folder_then_it_wins(
     session: _Session,
 ) -> None:
     second = _start_second(session)
     _append(session.transcript, _call("Edit", file_path=str(second)))
     printed = session.run("where-it-stands.sh", source="compact")
-    assert f"- File: {second}\n" in printed
+    assert f"- File: {second} (last changed by this session)\n" in printed
 
 
 @pytest.mark.parametrize(
@@ -479,6 +535,7 @@ def test_when_last_change_lies_outside_the_folder_then_it_wins(
         pytest.param("grep -n M2 {plan} 2>/dev/null", id="searched"),
         pytest.param("cd {folder} && git log -- PLAN.md", id="history"),
         pytest.param("sed -n 1,9p {plan}", id="printed"),
+        pytest.param("cp a b; cat {plan}", id="beside a copy"),
     ],
 )
 def test_when_second_plan_only_read_by_the_shell_then_first_stays(
@@ -591,6 +648,20 @@ def test_when_command_moves_on_after_the_merge_then_told_of_the_plan_merged(
     _start_repository(session)
     top = session.plan.parent
     assert "milestones ticked" in _merge(session, f"cd {top} && gh pr merge 5 && cd /")
+
+
+@pytest.mark.parametrize(
+    "command",
+    argvalues=[
+        pytest.param("cd till && git merge feat/x", id="a relative folder"),
+        pytest.param('(cd "$there" && ls); git merge feat/x', id="a variable"),
+    ],
+)
+def test_when_the_event_gives_the_folder_the_command_ended_in_then_still_told(
+    command: str, session: _Session
+) -> None:
+    _start_repository(session)
+    assert "milestones ticked" in _merge(session, command)
 
 
 def test_when_main_merged_into_a_branch_then_silent(session: _Session) -> None:
