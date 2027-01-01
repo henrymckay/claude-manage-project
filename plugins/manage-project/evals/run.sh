@@ -14,7 +14,8 @@
 # The outside cases need the session's own record, which the test tool keeps from every agent.
 #
 # Two changes of an outside round, to see what a result hangs on:
-# WITHOUT=<event>  takes that event's hooks (PostToolUse, say) out of the copy of the plugin
+# WITHOUT=<event>  takes that event's hooks out of the copy of the plugin, with those of any event
+#                  whose name begins the same way: PostToolUse takes PostToolUseFailure too
 # COMPACT=real     plays a talk that ends in a compaction from before it, with /compact sent as a
 #                  turn of its own; COMPACT=none leaves the compaction out
 # together.py, beside this, plays the loading cases with other plugins on too.
@@ -32,7 +33,8 @@ if [ "$plugin" != none ]; then
   [ -z "${WITHOUT:-}" ] || python3 -I -c 'import json, pathlib, sys
 path = pathlib.Path(sys.argv[1])
 hooks = json.loads(path.read_text())
-del hooks["hooks"][sys.argv[2]]
+for event in [e for e in hooks["hooks"] if e.startswith(sys.argv[2])] or sys.exit("no such hook: " + sys.argv[2]):
+    del hooks["hooks"][event]
 path.write_text(json.dumps(hooks, indent=2) + "\n")' "$out/plugin/hooks/hooks.json" "$WITHOUT"
 fi
 
