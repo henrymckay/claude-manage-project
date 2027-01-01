@@ -1,7 +1,7 @@
 ---
 name: write-markdown
 description: >-
-  Writing a document somebody will read: what that reader wants to know first, in their words and not the work's, then the house style for Markdown, and instructions written for Claude. Load it before a README, guide, report, letter, long pull request, CLAUDE.md or prompt, before reading the project it describes — even if the user just says "write this up", "draft the letter" or "tidy up this README".
+  Load before writing or changing a README, guide, report, letter, long pull request, CLAUDE.md or prompt, and before reading the project it describes: "write this up", "draft the letter", "tidy up this README". What its reader wants to know first, in their words and not the work's, then the house style for Markdown, and instructions written for Claude.
 ---
 
 # Write the document
@@ -59,4 +59,4 @@ Makes a document answer the question its reader comes with, in words they know, 
 - **Make a runnable block run as pasted**: commands as the reader will type them, single spaces, no columns lined up, no comments, the explanation in prose.
   A teaching example may keep its teaching comments.
 - **Put a space between a flag and its value** (`--import-mode importlib`), and `=` only where a space would be misread.
-- **Hold an example to its language's conventions**, in Python `write-python`, down to what `ruff` accepts, since the reader copies it and learns the habit the project's linter rejects.
+- **Hold an example to its language's conventions**, down to what the project's linter accepts (`ruff` in Python), since the reader copies it and learns the habit the project's linter rejects.

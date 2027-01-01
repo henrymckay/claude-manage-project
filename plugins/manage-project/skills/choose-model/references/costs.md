@@ -46,7 +46,7 @@ uv run --script <skill>/scripts/costs.py --agent <id> --stage M2 --no-header >> 
 - **`<id>` comes from the Agent tool's result**; `--agent session` totals the main session's own messages, which is also a small job's one-line figure; no `--agent` gives every stage at once; without `--no-header` it prints a new ledger's header.
 - **An agent the main session started has a row of its own**, a judge included; one a subagent started counts in that subagent's, and a restarted one wherever its file lies.
   A build done in the session has one `session` row for all its milestones, since the script cannot split it.
-- **The columns**, alphabetical as `store-data` keeps a stored table: `agents`, `cache_read`, `cache_write`, `dollars` (list price), `effort`, `input`, `model`, `output`, `session`, `stage`, `started`, `wall_minutes`.
+- **The columns**, in alphabetical order: `agents`, `cache_read`, `cache_write`, `dollars` (list price), `effort`, `input`, `model`, `output`, `session`, `stage`, `started`, `wall_minutes`.
   A ledger with rows no transcript backs, such as an eval's own total, adds `source` after `session`, saying where each figure came from; fill it into the script's rows by hand.
 - **The transcript shows what served a stage**, not what a session was told.
   A row that ran at more than one effort shows each with its count: report it, and find the skill load that moved it.

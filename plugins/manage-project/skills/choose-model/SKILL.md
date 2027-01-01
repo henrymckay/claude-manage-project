@@ -1,7 +1,7 @@
 ---
 name: choose-model
 description: >-
-  Handing work to other agents, and what work costs: when a hand-over pays, how to brief and check it, which work deserves the strongest model and more effort, an estimate before the spend, a limit held, a ledger. Load it before giving work to any agent but this plugin's reviewer, evaluator and plan-checker, before a project's estimate, and when the user names a limit — even if they just say "this is getting expensive" or "use a cheaper model".
+  Load before giving work to any agent but this plugin's reviewer, evaluator and plan-checker, before a project's estimate, and when the user names a limit or a cost: "this is getting expensive", "use a cheaper model". When a hand-over pays, how to brief and check it, which work deserves the strongest model and more effort, an estimate before the spend, a limit held, a ledger.
 ---
 
 # Choose the model

@@ -7,4 +7,3 @@
   Binding to `127.0.0.1` keeps out other machines, but not a page open in the owner's browser, which can point its own name there, or open a WebSocket to the port, and read what is served.
   Accept only the names it is reached by (its loopback names and port, and the machine's private-network name when served over Tailscale), and refuse anything else, a repeated header included.
 - **Test both**, a foreign `Host` and a foreign `Origin`: a framework's own host check may stop only the first.
-  `write-entry-points`' Python reference has a guard that stops both.

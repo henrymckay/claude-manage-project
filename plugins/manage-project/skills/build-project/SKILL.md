@@ -1,7 +1,7 @@
 ---
 name: build-project
 description: >-
-  Building a planned project to the end: a thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the records kept. Load it before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session or after a compaction — even if the user just says "build it", "go" or "carry on". Not for a small or middle job.
+  Load before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session or after a compaction: "build it", "go", "carry on". Not for a small or middle job. A thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the README and records kept, and the finish.
 ---
 
 # Build the project
@@ -23,8 +23,8 @@ Settle this first, since it decides what the build can reach and how the user se
 
 1. **Read** the plan's Brief and Open, the milestone's requirements and the sections they point at, and the last rows of `verification.csv`.
 2. **Invoke each skill its files fall under**, with any its brief names.
-   In a new session or after a compaction do both steps again, this skill included.
-3. **Write its checks first, as failing tests**, one for each Verification line it covers, as `write-tests` says: one written after the code tends to assert what the code does, not what was asked.
+   In a new session do both steps again, this skill included, and after a compaction whatever it did not bring back.
+3. **Write its checks first, as failing tests**, one for each Verification line it covers: one written after the code tends to assert what the code does, not what was asked.
    One that hands a person, a model or an agent a task never tells them what it looks for (`plan-project`, Choose the checks).
 4. **At the first milestone, give each house rule a tool can check to the project's own hooks or CI**, over a line somebody has to remember.
 
@@ -59,14 +59,14 @@ Calls that an earlier answer settled share one line, their count and IDs, each w
 ## Prove it before the tick
 
 **Tick a milestone only on evidence, run or read this session**, since a fault caught later is fixed through everything built on top.
-In a plugin's repository `write-plugin` says what proves a skill.
+In a plugin's repository, what proves a skill is for an installed skill on making plugins to say.
 
 - **Its done-when passes on real input**: run it and read the counts, not only the exit.
   Wrong: the suite is green, so M2 is ticked.
   Right: the suite is green, and the import command, run on a real file, gives the row count the plan expects.
 - **What passed before still passes**, earlier milestones' tests included.
 - **A figure worked out by a rule and acted on agrees with an outside source**, or a line says that none was reached: `review-project`'s `references/prove.md` says how, and what proves a library, content or what cannot be reached.
-- **Branch coverage meets both of `write-tests`' levels**: every core branch, and a floor that only rises.
+- **Branch coverage holds at both levels**: every core branch, and a floor for the whole that only rises.
 - **You have read the diff, fixes included, against the plan**: names from its Terms, nothing beyond the milestone's requirements, no second copy of an existing helper, every decision honoured, one style throughout, the project's own where it had one.
   A long build loses an early limit or correction first: each one the user gave is in the plan and holds in the diff.
 - **The linter and the type checker are clean**, and the dependency audit where a lock file changed (`secure-project`'s `references/review.md`).
@@ -92,8 +92,11 @@ Decide which milestones these are from the plan, never the prompt; where the pla
 
 ## Keep the records
 
-Three files at the project's root, named under the plan's title, hold what the plan does not (in a project that is not the user's own, only if asked):
+Four files at the project's root hold what the plan does not, the last three named under its title (in a project that is not the user's own, only if asked):
 
+- **`README.md`** — what this is, who it is for, how to set it up and use it, and where the plan and the records are; why it is built this way and what comes next stay in the plan.
+  Start it with the first version somebody can run, and change it in the commit that changes what its user does.
+  One the project already has keeps its form.
 - **`DEPENDENCIES.md`** — everything outside the code the project depends on, what each account costs to run, and how each thing is removed.
   Start it at the first milestone from the plan's Inputs and Runs on, and add each entry in the commit that first uses or creates the thing.
 - **`costs.csv`** — what each stage of the build cost, a row per stage and model, committed by the session that started the stage's agents once they return (`choose-model`'s `references/costs.md`).
@@ -101,14 +104,20 @@ Three files at the project's root, named under the plan's title, hold what the p
 
 Read `references/records.md` before starting one or adding an entry.
 
-- **Write each as the work happens, never at the end**: the plan, the records and, where the milestone changed what a user runs, the README change on its branch, in the commit that made them true, since a later session resumes from them, not from the conversation.
+- **Write each as the work happens, never at the end**: the plan and these files, on the milestone's branch, in the commit that made them true, since a later session resumes from them, not from the conversation.
 - **At each milestone's end they say how things stand and what comes next**, so that nobody has to ask for either, or for a save before a compaction.
 
 **Report each milestone**: what now works, a line for each idea and assumption it added to the plan, and its decisions as Write each call down says.
 Once the first slice of several runs, say what to open and carry on without waiting: a wrong turn seen at the first milestone costs one milestone.
 
-**File skill feedback before the tick, never in the plan**, by the session's skill-feedback rule (without `develop-plugin`, in the report):
+**Record each fault of a skill before the tick, never in the plan**, by the installed skill for that or, without one, in the report:
 
-- a skill gap the milestone hit;
+- a gap the milestone hit;
 - two skills that settle a small point differently, once you have picked one and proposed it;
-- another project's decision that settled a call here, by its shape, never its data, with the skill to hold it, since `review-plugin` turns one that recurs into a default.
+- another project's decision that settled a call here, by its shape, never its data, with the skill to hold it, since one that recurs becomes a default.
+
+## Go to the finish
+
+**With every milestone but the last ticked, load `review-project` before anything else**: before the merge, install or release that ends the project, and before a reply calls it merged, installed or done.
+The last milestone is the finish, and has its own steps there; add it to a plan that lacks it.
+What is skipped here stays undone, since nothing after it looks: the fresh review, the clear-up, the acceptance run, the open boxes.

@@ -2,7 +2,7 @@
 
 Makes a written document answer the question its reader comes with, in words they know, then lays it out.
 **It loads** before a README, a guide, a report, a letter, a long pull request, a `CLAUDE.md` or a prompt.
-**Beside it:** a `PLAN.md` takes its form from `plan-project`; a page's or message's own words are `design-interface`'s; what a report must contain is `review-project`'s; a skill's text is also `write-plugin`'s; chat replies are the user's output style.
+**Beside it:** a `PLAN.md` takes its form from `plan-project`; what a report must contain is `review-project`'s; a page's own words and the rules for a skill's text are for an installed skill on those; chat replies are the user's output style.
 
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
@@ -14,6 +14,6 @@ Makes a written document answer the question its reader comes with, in words the
 | Formatting | Lay lines out so that a change shows as one line |  | untested |
 | Code blocks | Give commands that run as pasted |  | untested |
 | `references/for-humans.md` | Lay Markdown out for a person who skims: bullets, one idea at a time, links, the house style; never for a letter |  | untested |
-| `references/for-claude.md` | Give a model the aim and reasons, the costliest rule first, within a word budget | the rules for a skill's text: `write-plugin` | `shorten-without-losing-an-exception` |
+| `references/for-claude.md` | Give a model the aim and reasons, the costliest rule first, within a word budget |  | `shorten-without-losing-an-exception` |
 
 **What Claude does differently:** Claude starts from what the reader wants to know and must do, coins no terms, reads the whole again as a stranger, and says what a shortening left out.

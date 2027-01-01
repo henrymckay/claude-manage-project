@@ -37,17 +37,17 @@ Leave bugs and the security review to the session, any screen to its `evaluator`
 ## Check the tests and tools
 
 - **The whole suite passes**: run all of it once, with coverage and with deprecations as errors (for `pytest`, `-W error::DeprecationWarning` beside the coverage options), and read every failure and warning.
-- **Branch coverage meets both of `write-tests`' levels**, from that run: every core branch, and a floor for the whole that only rises.
+- **Branch coverage holds at both levels**, from that run: every core branch, and a floor for the whole that only rises.
   See that the report shows the package's import lines as run before trusting its number, and read which branches are uncovered: a high percentage over tests that assert nothing is a finding.
 - **Each fixture can show the failure its test looks for**, and each library default the project overrides is pinned by a test of its effect.
 - **It uses the latest stable version of its language**, in what it requires and in the syntax that allows.
 - **Its dependencies are at their current releases**: `uv tree --outdated --depth 1` under `uv`, `npm outdated` in each TypeScript package; read the changelog before recommending a major upgrade.
 - **Nothing its makers have retired is in use**, which that run shows for its libraries.
-  A tool that only differs from the ones `setup-python` picks, or from their pre-commit revisions, is a finding where those are the project's standard.
+  A tool, or a pre-commit revision, that only differs from an installed skill's pick is a finding where that skill is the project's standard.
 
 ## Check what is written down
 
-- **The README matches the code and the plan**: run its commands as written, and check each claim about an outside tool against that tool's current docs.
+- **There is a README, and it matches the code and the plan**, or, for a tool only its one user runs with nothing to set up, its use stands at the top of its plan: run its commands as written, and check each claim about an outside tool against that tool's current docs.
   A section on something a decision removes, proposed or signed, is a finding even while the thing still exists.
 - **The project's `CLAUDE.md` is current**: no stale path or command, no default Claude follows anyway, nothing a skill contradicts.
 - **Judge both whole by `write-markdown`**, for length and order too.

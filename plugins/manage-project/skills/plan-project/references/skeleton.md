@@ -89,6 +89,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 ### Milestones
 
 - [ ] **M1 <name>** — R1, R2; done when <a check>.
+- [ ] **M<last> The finish** — done when it is reviewed, cleared up and accepted (`review-project`).
 
 ## Open
 
@@ -109,24 +110,31 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 ## Fill in the parts
 
-**Write what is decided as fact**, since a "could" in the Design gets built as either, and draft each part from the skill that owns it, pointing there rather than restating it:
+**Write what is decided as fact**, since a "could" in the Design gets built as either.
+Draft each part with the installed skill that covers it, where there is one, and point there rather than restate it:
 
 - **Inputs and Outputs**: the class of each, and where it may go, from `secure-project`, loaded before the first of them where any data is not public.
-- **Data flow**: its layers and boundary from `structure-python`, its style from `be-functional` and, for frames, `use-polars`; each table's grain, layer, load, freshness and contract from `design-pipeline`, settled before `store-data` picks the store; a query other projects read a table by from `write-sql`.
-- **Interface**: its entry point from `write-entry-points`, its look, wording and bar from `design-interface`, any message to the user from `send-messages`.
+- **Data flow**: its layers, the boundary where it does IO and its style; each table's grain, layer, load, freshness and contract, settled before a store is picked; and a query other projects read a table by.
+- **Interface**: its entry point, its look, wording and bar, and any message to the user.
 
 The rest:
 
+- **Requirements of a project that makes or governs other things** (a generator, a template, a style guide, a library of instructions) stand in two groups, what each thing it makes is like and how the project itself works, since "each should be short" reads as a want about the project in hand.
+  A project that is itself one of those things keeps the first group too, as separate work with its own check, never in one list of gaps with the rest.
+  A rule the user gives while one thing is being made is asked about, or marked as an assumption, where it may hold for all.
 - **The tables** are each for one kind: columns for a tabular output, in the order they are stored; routes for an HTTP API; screens for a dashboard or GUI.
 - **Verification** checks an endpoint by a request and its expected body, a screen by the output it renders and that it renders it, and a performance requirement by a timed run on full-size input, within its budget.
 - **M1 of a Python project** is the scaffold, logging and the first real path from input to output, however thin.
   **M2 of a job that runs unattended** makes it run and fail visibly with nobody watching (the schedule, the lock, the exit codes, a status command) before any screen, since a pipeline that stops silently leaves no data worth showing.
 - **What starts each upkeep round** is listed in `DEPENDENCIES.md` too.
-- **Runs on** names a host for every artefact that runs when the user is not at the shell, a `launchd` or `systemd` unit on their own machine included, from the picks of `deploy-project` and `run-unattended`.
+- **Runs on** names a host for every artefact that runs when the user is not at the shell, a `launchd` or `systemd` unit on their own machine included.
 - **Way back** is settled before the first bad release or lost disk asks for it: the last good version of each artefact that is deployed or scheduled, on their own machine too, and, for each store whose data cannot be fetched again (private records, hand-entered data, history the source no longer serves), its backup and how long one is kept.
   Each is tried once, since a restore that works says nothing of a bad release.
 - **A figure worked out by a rule** names, in its Verification line, the outside source it is held against, such as the publisher's worked example or table, and the case compared; how it came out goes in `verification.csv`.
 - **A notification** is in a milestone only where a requirement asks for one.
+- **The finish is always the last milestone**, named so, since the hooks look for it: what is left then shows at each start and after a compaction.
+  Its box is ticked in the last commit before the merge or release that ends the project, so that the plan is true once merged.
+  Where its done-when needs what only the merge allows, such as a deploy or an install, one closing commit ticks it on the default branch, or a closing pull request where that branch is protected.
 - **Next**, a list under Milestones, holds what comes after them where work goes on: five to ten lines, in order, for a fresh session.
   Where work arrives continuously, as issues or feedback, the milestones cover only the planned work and Verification names where the rest is tracked.
 
