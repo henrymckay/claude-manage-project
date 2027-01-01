@@ -227,7 +227,7 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 
 **The stop rule**: at most two rounds of fixes, the first on cost, the second on what the plugin's review of itself found; the final text is then played once on data nobody has seen, and reported as it falls, a tie as a tie.
 
-**Budget**: $160 was the owner's guide, not a stop; the forecast is about $450 at list price, and M7 says what each part bought, the poor value of the three big projects included.
+**Budget**: $160 was the owner's guide, not a stop; about $465 at list price was spent, and M7 says what each part bought, the poor value of the three big projects included.
 Cut: `long-project` on unseen data and with the version before the rewrite, a third judge, and a fresh agent that takes a finished folder over, extends it and takes it down.
 Never cut: the comparison of old rules with new, a safety case.
 
@@ -237,8 +237,8 @@ Never cut: the comparison of old rules with new, a safety case.
 - [x] **M2 The tests** — checked by a fresh agent, failed by bad work made on purpose, frozen, and played by plain Claude and today's version.
 - [x] **M3 The split** — each requirement and each kept row has one home, no two homes share a job, and `loads` passed on bare descriptions.
 - [x] **M4 The text** — every rule is written, simplified and read by fresh agents, with nothing blocking left.
-- [ ] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way; what real use shows comes after M7.
-- [ ] **M6 Its own review** — R10, R12; done when the new version has reviewed itself, `develop-plugin` has made the fixes and the way back has been tried.
+- [x] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way; the stop rule was reached, with no harm found, the judges' choice won, and the cost rule and one mechanism failed. What real use shows comes after M7.
+- [x] **M6 Its own review** — R10, R12; done when the new version has reviewed itself, `develop-plugin` has made the fixes and the way back has been tried.
 - [ ] **M7 The owner's review** — done when they have seen the tree, the sections, the triggers and everything dropped, and it is merged (`claude` first, since this repository's check compares `hooks/shared.md` with its `main`) and installed.
 
 `Next`, after M7: `claude`'s plan hands over the requirements and decisions listed here; then `develop-plugin` is planned the same way.
