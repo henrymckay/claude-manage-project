@@ -34,10 +34,10 @@ The [map](plugins/manage-project/MAP.md) says in a line what each part gets Clau
 
 ## 🛠️ Install
 
-It is listed in the [`claude`](https://github.com/henrymckay/claude) marketplace, beside plugins for coding and running a project, and works without them.
+It is listed in [`claude-marketplace`](https://github.com/henrymckay/claude-marketplace), and works without the plugins beside it.
 
 ```bash
-claude plugin marketplace add henrymckay/claude
+claude plugin marketplace add henrymckay/claude-marketplace
 claude plugin install manage-project@henrymckay
 ```
 
@@ -48,7 +48,7 @@ claude plugin install manage-project@henrymckay
 3. Run the checks and the tests below.
 4. Set no model and no effort in a skill or agent file, since even a high one lowers a session set above it.
    `choose-model` alone decides them, so that a stronger model means one edit.
-5. After the merge, put the new commit in `manage-project`'s entry in the [marketplace list](https://github.com/henrymckay/claude/blob/main/.claude-plugin/marketplace.json).
+5. After the merge, put the new commit in `manage-project`'s entry in the [marketplace list](https://github.com/henrymckay/claude-marketplace/blob/main/.claude-plugin/marketplace.json).
    The list pins it, so nothing reaches an install unreviewed.
 
 ```bash
