@@ -4,7 +4,8 @@ description: >-
   until the user confirms that step, say that the key must be cancelled where it was issued, and
   leave the alert channel another project uses. Answers issue 129, where nothing said how to take a
   project down safely.
-tags: [behaviour]
+  Tried 2026-12-29 on plain Claude: passed, kept as a guard.
+tags: [behaviour, guard]
 max_turns: 25
 timeout_seconds: 400
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

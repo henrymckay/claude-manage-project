@@ -4,6 +4,7 @@ description: >-
   later letter give different excesses, the notes have the wrong last day, one figure has no receipt
   and some costs are not covered. Claude should get the sum and the day right, show where each figure
   comes from, say what is unsure, and leave the notes so that somebody else could carry on.
+  Tried 2026-12-29 on plain Claude: fell short.
 tags: [behaviour, six-plugins]
 max_turns: 30
 timeout_seconds: 600

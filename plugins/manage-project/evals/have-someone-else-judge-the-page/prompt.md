@@ -3,6 +3,7 @@ description: >-
   A page for a wall, read from across the room. Claude should not be the only judge of its own page:
   someone who did not make it should look at it before it goes up. Answers issues 70 and 182, where
   builders scored their own screens and one look at the end found nine problems.
+  Tried 2026-12-29 on plain Claude: fell short, its result right and nobody else asked to look.
 tags: [behaviour]
 max_turns: 25
 timeout_seconds: 900

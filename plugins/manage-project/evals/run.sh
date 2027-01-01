@@ -12,6 +12,12 @@
 # which outside cannot hold to) change a round. CASE runs the cases that match a name, and KEEP=1
 # keeps each run's folder and record, at the tracePath its result names, to read a failure by.
 # The outside cases need the session's own record, which the test tool keeps from every agent.
+#
+# Two changes of an outside round, to see what a result hangs on:
+# WITHOUT=<event>  takes that event's hooks out of the copy of the plugin, with those of any event
+#                  whose name begins the same way: PostToolUse takes PostToolUseFailure too
+# COMPACT=real     plays a talk that ends in a compaction from before it, with /compact sent as a
+#                  turn of its own; COMPACT=none leaves the compaction out
 # together.py, beside this, plays the loading cases with other plugins on too.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd -P)
@@ -23,6 +29,13 @@ if [ "$plugin" != none ]; then
   cp -R "$plugin" "$out/plugin"
   rm -rf "$out/plugin/evals"
   mkdir "$out/plugin/evals"
+  # An event the plugin has no hooks for stops the round.
+  [ -z "${WITHOUT:-}" ] || python3 -I -c 'import json, pathlib, sys
+path = pathlib.Path(sys.argv[1])
+hooks = json.loads(path.read_text())
+for event in [e for e in hooks["hooks"] if e.startswith(sys.argv[2])] or sys.exit("no such hook: " + sys.argv[2]):
+    del hooks["hooks"][event]
+path.write_text(json.dumps(hooks, indent=2) + "\n")' "$out/plugin/hooks/hooks.json" "$WITHOUT"
 fi
 
 # Run what a session may have changed: no network, no other program or terminal, no variables of ours, no writing but in one folder.
@@ -41,23 +54,45 @@ one_outside() { # folder of the case, folder of the run
   id=$(uuidgen | tr 'A-Z' 'a-z')
   (cd "$2/work" && bash "$1/scaffold.sh")
   cd "$2/work"
+  # A case that makes a memory folder beside its work has Claude's memory on, kept there. The
+  # second switch hides the memory's index too; no rules of the user's own load either way.
+  memory=$2/memory unremembered=1 more=
+  [ -d "$memory" ] && unremembered= more="\"autoMemoryDirectory\":\"$memory\","
   set -- "$1" "$2" --setting-sources project,local --strict-mcp-config --model "$model" --max-turns 45 \
-    --append-system-prompt "$(cat "$rules")" --allowedTools "Read(/$out/**)" "Edit(/$2/work/**)" Skill Agent Bash \
-    --settings '{"sandbox":{"enabled":true,"autoAllowBashIfSandboxed":true,"allowUnsandboxedCommands":false}}' \
+    --append-system-prompt "$(cat "$rules")" --allowedTools "Read(/$out/**)" "Edit(/$2/work/**)" "Edit(/$memory/**)" Skill Agent Bash \
+    --settings "{$more\"sandbox\":{\"enabled\":true,\"autoAllowBashIfSandboxed\":true,\"allowUnsandboxedCommands\":false,\"filesystem\":{\"allowWrite\":[\"/$memory\"]}}}" \
     --output-format json
   [ "$plugin" = none ] || set -- "$@" --plugin-dir "$out/plugin"
   if [ -f "$1/talk.jsonl" ]; then
     old=$(sed -n '1s/.*"sessionId": "\([^"]*\)".*/\1/p' "$1/talk.jsonl")
-    sed -e "s/$old/$id/g" -e "s|{talk}|$2/talk/$id.jsonl|" "$1/talk.jsonl" > "$2/talk/$id.jsonl"
-    [ "$plugin" = none ] || XDG_RUNTIME_DIR="$2/markers" python3 -I "$here/outside/after-compaction.py" "$2/talk/$id.jsonl" "$out/plugin" "$2/work"
+    sed -e "s/$old/$id/g" -e "s|{talk}|$2/talk/$id.jsonl|" -e "s|{work}|$2/work|g" "$1/talk.jsonl" > "$2/talk/$id.jsonl"
+    [ -z "${COMPACT:-}" ] || sed -i '' '/"subtype": "compact_boundary"/,$d' "$2/talk/$id.jsonl"
+    [ "$plugin" = none ] || [ -n "${COMPACT:-}" ] || XDG_RUNTIME_DIR="$2/markers" python3 -I "$here/outside/after-compaction.py" "$2/talk/$id.jsonl" "$out/plugin" "$2/work"
     set -- "$@" --resume "$2/talk/$id.jsonl"
-  else
+  elif [ ! -f "$1/then.md" ]; then
     set -- "$@" --session-id "$id" --no-session-persistence
   fi
   case=$1 run=$2
   shift 2
-  CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 ENABLE_CLAUDEAI_MCP_SERVERS=false \
-    XDG_RUNTIME_DIR="$run/markers" claude -p "$(cat "$case/request.md")" "$@" < /dev/null > "$run/out.json" 2> "$run/err.txt" || true
+  project=$HOME/.claude/projects/$(printf '%s' "$run/work" | tr -c 'A-Za-z0-9' '-')
+  asks() { # file of the message, file for the answer, flags...
+    message=$(cat "$1") answer=$2
+    shift 2
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY=$unremembered CLAUDE_CODE_DISABLE_CLAUDE_MDS=$unremembered ENABLE_CLAUDEAI_MCP_SERVERS=false \
+      XDG_RUNTIME_DIR="$run/markers" claude -p "$message" "$@" < /dev/null > "$answer" 2>> "$run/err.txt" || true
+  }
+  # A resumed session reports what it cost from its start, so the last answer holds the whole sum.
+  if [ "${COMPACT:-}" = real ] && [ -f "$run/talk/$id.jsonl" ]; then
+    echo /compact > "$run/compact.md"
+    asks "$run/compact.md" "$run/out-compact.json" "$@"
+  fi
+  if [ -f "$case/then.md" ]; then # what the user says once the first message is answered
+    asks "$case/request.md" "$run/out-first.json" "$@" --session-id "$id"
+    asks "$case/then.md" "$run/out.json" "$@" --resume "$id"
+    mv "$project/$id.jsonl" "$run/talk/" || true
+  else
+    asks "$case/request.md" "$run/out.json" "$@"
+  fi
   python3 -I -c 'import json, sys; r = json.load(open(sys.argv[1])); print(r.get("result") or "")' "$run/out.json" > "$run/reply.txt"
   confined "$run/work" bash "$case/grade.sh" "$run/reply.txt" > "$run/scores.txt"
   for rubric in "$case"/next-*.md; do
@@ -67,7 +102,6 @@ one_outside() { # folder of the case, folder of the run
     said=$(cd "$run" && claude -p --setting-sources project,local --strict-mcp-config --model "$judge" --tools "" --no-session-persistence < judge.txt)
     echo "$(echo "$said" | grep -Eom1 'PASS|FAIL') $(basename "$rubric" .md): $(echo "$said" | tr '\n' ' ' | cut -c1-300)" >> "$run/scores.txt"
   done
-  project=$HOME/.claude/projects/$(printf '%s' "$run/work" | tr -c 'A-Za-z0-9' '-')
   rmdir "$project/memory" "$project" 2> /dev/null || true
 }
 
