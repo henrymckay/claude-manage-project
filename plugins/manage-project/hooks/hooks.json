@@ -1,5 +1,31 @@
 {
   "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(*merge*)",
+            "command": "! command -v python3 >/dev/null || python3 -B \"${CLAUDE_PLUGIN_ROOT}/hooks/after_merge.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(*merge*)",
+            "command": "! command -v python3 >/dev/null || python3 -B \"${CLAUDE_PLUGIN_ROOT}/hooks/after_merge.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "PreCompact": [
       {
         "hooks": [

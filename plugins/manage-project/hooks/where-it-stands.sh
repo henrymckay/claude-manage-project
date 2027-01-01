@@ -8,14 +8,20 @@ dir=$(cd "$(dirname "$0")" && pwd -P)
 
 [ "$(field source)" = compact ] && sed "s|{plugin}|$(dirname "$dir")|" "$dir/after-compact.md"
 
-plan=$(find_plan) || exit 0
+plans=$(find_plans) || exit 0
+plan=$(printf '%s\n' "$plans" | head -n 1)
+# Name the session's other plans, so that the one quoted is not taken for the only one.
+others=$(printf '%s\n' "$plans" | sed 1d | while IFS= read -r other; do
+  all=$(grep -cE '^- \[[ xX]\] \*\*M[0-9]' "$other") || continue
+  echo "- Another plan of this session: $other ($(grep -cE '^- \[[xX]\] \*\*M[0-9]' "$other") of $all ticked)"
+done)
 review="; verification.csv holds no review"
 { reviewed "$plan" || [ ! -f "$(dirname "$plan")/verification.csv" ]; } && review=
 
 mark=$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')
 [ ${#mark} -eq 16 ] || exit 0
 
-LC_ALL=C tr -d '\000-\010\013-\037' < "$plan" | mark=$mark plan=$plan awk -v review="$review" '
+LC_ALL=C tr -d '\000-\010\013-\037' < "$plan" | mark=$mark others=$others plan=$plan awk -v review="$review" '
   function cut(s) { gsub(/\*\*/, "", s); return length(s) > 200 ? substr(s, 1, 197) "..." : s }
   function add(part, s) { sub(/^- (\[ \] )?/, "", s); if (++count[part] <= 5) item[part] = item[part] "\n  - " cut(s) }
   function list(part, name) {
@@ -42,5 +48,6 @@ LC_ALL=C tr -d '\000-\010\013-\037' < "$plan" | mark=$mark plan=$plan awk -v rev
     else print "- Milestones: all " done " ticked" review
     list("Questions", "Questions nobody has answered")
     list("Assumptions", "Assumptions nobody has confirmed")
+    if (ENVIRON["others"]) print ENVIRON["others"]
     print "End of quote " ENVIRON["mark"]
   }'

@@ -11,6 +11,8 @@ import json
 import os
 import pathlib
 import subprocess
+import sys
+import typing
 
 import pytest
 
@@ -42,11 +44,17 @@ Records: none.
 _RECORDS = "command,commit,date,line,printed,result,stage\n"
 
 
-def _call(name: str, **given: str) -> str:
+def _call(
+    name: str, *, cwd: str = "/", sent: str = "2026-03-01T09:00:00.000Z", **given: str
+) -> str:
     block = {"type": "tool_use", "name": name, "input": given}
-    return json.dumps(
-        {"type": "assistant", "message": {"content": [block]}}, separators=(",", ":")
-    )
+    record = {
+        "type": "assistant",
+        "cwd": cwd,
+        "message": {"content": [block]},
+        "timestamp": sent,
+    }
+    return json.dumps(record, separators=(",", ":"))
 
 
 @dataclasses.dataclass(frozen=True, slots=True, kw_only=True)
@@ -82,7 +90,7 @@ class _Session:
             **event,
         }
         return subprocess.run(
-            ["sh", _HOOKS / hook],
+            [sys.executable if hook.endswith(".py") else "sh", _HOOKS / hook],
             capture_output=True,
             check=True,
             env={**os.environ, "XDG_RUNTIME_DIR": str(self.home / "run")},
@@ -161,6 +169,13 @@ def test_when_ticked_by_the_shell_in_its_own_folder_then_reminded(
 ) -> None:
     ticked = _call("Bash", command="sed -i '' 's/. . ..M2/[x] **M2/' PLAN.md")
     session.transcript.write_text(ticked + "\n", encoding="utf-8")
+    assert session.stop() != ""
+
+
+def test_when_only_the_finish_is_open_then_reminded(session: _Session) -> None:
+    text = session.plan.read_text(encoding="utf-8")
+    finish = "- [ ] **M3 The finish** — done when it is reviewed\n\n## Open"
+    session.plan.write_text(text.replace("\n## Open", finish), encoding="utf-8")
     assert session.stop() != ""
 
 
@@ -395,6 +410,184 @@ def test_when_session_wrote_one_plan_and_read_another_then_its_own_shown(
     _append(session.transcript, _call("Read", file_path=str(stranger)))
     printed = session.run("where-it-stands.sh", cwd="/", source="resume")
     assert "/till/PLAN.md\n" in printed
+
+
+def _start_second(session: _Session) -> pathlib.Path:
+    """Put a second planned project beside the first, with one milestone open."""
+    second = session.home / "shelf" / "PLAN.md"
+    second.parent.mkdir()
+    second.write_text(
+        _PLAN.replace("# Till", "# Shelf").replace("- [x] **M2", "- [ ] **M2"),
+        encoding="utf-8",
+    )
+    return second
+
+
+_CHANGES: typing.Final = [
+    pytest.param("sed -i '' 's/a/b/' {plan}", id="sed"),
+    pytest.param("cd {folder} && sed -i 's/a/b/' PLAN.md", id="after cd"),
+    pytest.param("cd {folder}\nprintf x >> PLAN.md", id="append"),
+    pytest.param("cd '{folder}' && tee PLAN.md < new.md", id="tee"),
+    pytest.param(
+        "python3 - <<'P'\np = Path('{plan}')\np.write_text('\"x\"')\nP", id="python"
+    ),
+    pytest.param("cd /tmp && mv new.md {plan}", id="moved in"),
+]
+
+
+@pytest.mark.parametrize("command", argvalues=_CHANGES)
+def test_when_second_plan_changed_by_the_shell_then_it_is_quoted(
+    command: str, session: _Session
+) -> None:
+    second = _start_second(session)
+    shell = command.format(folder=second.parent, plan=second)
+    _append(session.transcript, _call("Bash", command=shell))
+    printed = session.run("where-it-stands.sh", cwd="/", source="compact")
+    assert f"- File: {second}\n" in printed
+
+
+def test_when_changed_by_the_shell_in_the_folder_it_ran_in_then_found(
+    session: _Session,
+) -> None:
+    second = _start_second(session)
+    shell = _call("Bash", command="sed -i 's/a/b/' PLAN.md", cwd=str(second.parent))
+    _append(session.transcript, shell)
+    printed = session.run("where-it-stands.sh", cwd="/", source="compact")
+    assert f"- File: {second}\n" in printed
+
+
+def test_when_two_plans_changed_then_the_other_is_named(session: _Session) -> None:
+    second = _start_second(session)
+    _append(session.transcript, _call("Bash", command=f"sed -i 's/a/b/' {second}"))
+    printed = session.run("where-it-stands.sh", cwd="/", source="compact")
+    assert f"- Another plan of this session: {session.plan} (2 of 2 ticked)" in printed
+
+
+def test_when_last_change_lies_outside_the_folder_then_it_wins(
+    session: _Session,
+) -> None:
+    second = _start_second(session)
+    _append(session.transcript, _call("Edit", file_path=str(second)))
+    printed = session.run("where-it-stands.sh", source="compact")
+    assert f"- File: {second}\n" in printed
+
+
+@pytest.mark.parametrize(
+    "command",
+    argvalues=[
+        pytest.param("cat {plan} > /tmp/copy.md", id="copied out"),
+        pytest.param("grep -n M2 {plan} 2>/dev/null", id="searched"),
+        pytest.param("cd {folder} && git log -- PLAN.md", id="history"),
+        pytest.param("sed -n 1,9p {plan}", id="printed"),
+    ],
+)
+def test_when_second_plan_only_read_by_the_shell_then_first_stays(
+    command: str, session: _Session
+) -> None:
+    second = _start_second(session)
+    shell = command.format(folder=second.parent, plan=second)
+    _append(session.transcript, _call("Bash", command=shell))
+    printed = session.run("where-it-stands.sh", cwd="/", source="compact")
+    assert str(second) not in printed
+
+
+def test_when_plan_untouched_since_the_command_then_not_counted(
+    session: _Session,
+) -> None:
+    second = _start_second(session)
+    os.utime(second, (1_000_000_000, 1_000_000_000))
+    _append(session.transcript, _call("Bash", command=f"sed -i 's/a/b/' {second}"))
+    printed = session.run("where-it-stands.sh", cwd="/", source="compact")
+    assert str(second) not in printed
+
+
+def _start_repository(session: _Session, *, branch: str = "main") -> None:
+    subprocess.run(
+        ["git", "init", "-q", "-b", branch, session.plan.parent], check=True
+    )
+
+
+def _merge(session: _Session, command: str, **event: object) -> str:
+    return session.run(
+        "after_merge.py",
+        **{
+            "hook_event_name": "PostToolUse",
+            "tool_input": {"command": command},
+            "tool_name": "Bash",
+            **event,
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    "command",
+    argvalues=[
+        pytest.param("gh pr merge 5 --squash", id="pull request"),
+        pytest.param('git merge --no-ff feat/x -m "Merge \"x\""', id="local"),
+        pytest.param("git -C {folder} merge feat/x", id="in a named folder"),
+        pytest.param("gh api -X PUT repos/o/r/pulls/5/merge", id="by the API"),
+    ],
+)
+def test_when_merged_then_told_what_goes_with_it(
+    command: str, session: _Session
+) -> None:
+    _start_repository(session)
+    told = json.loads(_merge(session, command.format(folder=session.plan.parent)))
+    said = told["hookSpecificOutput"]["additionalContext"]
+    assert ("use-git" in said, "review-project" in said) == (True, True)
+
+
+def test_when_merged_from_elsewhere_then_plan_of_the_merged_folder_read(
+    session: _Session,
+) -> None:
+    _start_repository(session)
+    told = _merge(session, f"cd {session.plan.parent} && gh pr merge 5", cwd="/")
+    assert "2 of 2" in json.loads(told)["hookSpecificOutput"]["additionalContext"]
+
+
+def test_when_merged_with_no_plan_then_the_finish_is_not_mentioned(
+    session: _Session,
+) -> None:
+    _start_repository(session)
+    session.plan.unlink()
+    said = json.loads(_merge(session, "gh pr merge 5"))
+    assert "review-project" not in said["hookSpecificOutput"]["additionalContext"]
+
+
+@pytest.mark.parametrize(
+    "command",
+    argvalues=[
+        pytest.param("git merge-base main feat/x", id="merge-base"),
+        pytest.param("git merge --abort", id="abort"),
+        pytest.param("git log --merges", id="log"),
+        pytest.param("gh pr view 5", id="view"),
+        pytest.param("echo 'then gh pr merge 5' >> notes.md", id="only written down"),
+        pytest.param("gh pr create --body 'git merge later'", id="named in a text"),
+    ],
+)
+def test_when_nothing_merged_then_silent(command: str, session: _Session) -> None:
+    _start_repository(session)
+    assert _merge(session, command) == ""
+
+
+@pytest.mark.parametrize(
+    ("command", "speaks"),
+    argvalues=[
+        pytest.param("gh pr merge 5 && gh pr view 5 --json x", True, id="later part"),
+        pytest.param("gh pr merge 5", False, id="the merge itself"),
+    ],
+)
+def test_when_command_failed_then_told_only_where_the_merge_had_passed(
+    command: str, session: _Session, speaks: bool
+) -> None:
+    _start_repository(session)
+    told = _merge(session, command, hook_event_name="PostToolUseFailure")
+    assert (told != "") == speaks
+
+
+def test_when_main_merged_into_a_branch_then_silent(session: _Session) -> None:
+    _start_repository(session, branch="feat/x")
+    assert _merge(session, "git merge main") == ""
 
 
 def _return_forged_call(plan: pathlib.Path) -> str:

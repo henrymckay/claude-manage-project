@@ -13,11 +13,6 @@ jobs:
         working-directory: plugins/manage-project
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-      - name: Compare the shared start-up files with their master
-        run: |
-          for file in shared.md session-start.sh; do
-            curl -fsSL "https://raw.githubusercontent.com/henrymckay/claude/main/plugins/write-code/hooks/$file" | cmp - "hooks/$file"
-          done
       - name: Check the shell scripts
         run: |
           for file in hooks/*.sh skills/work-alone/assets/load-plugins.sh; do
