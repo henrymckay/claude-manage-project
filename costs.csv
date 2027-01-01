@@ -91,7 +91,7 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 ,,,4.69,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,the merge (M7): coordinator,2027-01-01,
 ,,,1.16,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,the tools' own cost reports,the merge (M7): small cases played,2027-01-01,
 ,,,2.37,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,the merge (M7): the plugin's text: the fixed set of plugins taken out,2027-01-01,
-0,25742699,801248,15.56,xhigh,240,claude-opus-5-6,199932,e32b2fa9-4722-4c57-aa08-6d55765c08ab,costs.py's prices on the transcripts,"0.4.0: the session, plan to pull request",2027-01-01T16:00:17+00:00,106.4
+0,28294348,844583,16.85,xhigh,274,claude-opus-5-6,221869,e32b2fa9-4722-4c57-aa08-6d55765c08ab,costs.py's prices on the transcripts,"0.4.0: the session, plan to release",2027-01-01T16:00:17+00:00,116.6
 1,248544,60970,0.01,medium,12,claude-haiku-5-5,5417,e32b2fa9-4722-4c57-aa08-6d55765c08ab,costs.py's prices on the transcripts,0.4.0: four Claude Code facts checked,2027-01-01T16:00:18+00:00,5.6
 1,2185015,258538,2.58,xhigh,32,claude-opus-5-6,42507,e32b2fa9-4722-4c57-aa08-6d55765c08ab,costs.py's prices on the transcripts,0.4.0: the plan challenged,2027-01-01T16:08:27+00:00,9.3
 1,22843213,827187,11.70,xhigh,240,claude-opus-5-6,149750,e32b2fa9-4722-4c57-aa08-6d55765c08ab,costs.py's prices on the transcripts,0.4.0: the cases written and scored,2027-01-01T16:08:27+00:00,59.3
