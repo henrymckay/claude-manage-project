@@ -24,6 +24,7 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 ### Terms
 
 - **plain Claude** — Claude Code with the owner's `CLAUDE.md` and none of the owner's plugins, at their everyday model and effort.
+- **incumbent** — the project, tool, version or way of working in use today, which new work has to beat; for this plugin, plain Claude and the version on `main`.
 - **batch** — the one message that puts every question, assumption and proposed decision to the user before work starts.
 - **check** — whatever would show a requirement unmet: a command, a test, a real run or a judge.
 - **fresh agent** — one that took no part in the work and is never given the maker's reasoning.
@@ -133,7 +134,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 
 - **D201** The split across skills, agents and hooks is drawn afresh from the requirements, over keeping today's nine skills; the owner, 2026-12-31. Shutting a project down stays covered, whatever holds it.
 - **D202** Both old versions are sources and nothing in `main` disappears without a reason on the rule list, over trimming `main` or growing the compact draft.
-- **D203** *(proposed; replaces D159 and D40)* A test of this plugin scores the finished result on made-up material, the plan, its proof and the records it leaves counted in the result, over short cases of a method, which could not tell the sides apart (42, 41 and 42 of 44); plain Claude tries a rough version of each before it is built, and one it passes is not built, or kept only where it is cheap and guards against harm; short cases run three times, and every run counts.
+- **D203** *(proposed; replaces D159 and D40)* A test of this plugin scores the finished result on made-up material, the plan, its proof and the records it leaves counted in the result, over short cases of a method, which could not tell the sides apart (42, 41 and 42 of 44); the incumbent tries a rough version of each before it is built, and one it passes is not built, or kept only where it is cheap and guards against harm; short cases run three times, and every run counts.
 - **D211** Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage: `make-decisions` is folded into the skills whose work needs it, `retire-project` becomes `maintain-project`, `work-alone` is new; a small or middle job loads no planning or review skill, its method standing in the start-up list, the one-page plan of anything kept in use or handed on included (D155).
   In 34 of 157 moments where Claude let the owner down the rule was already loaded or just agreed.
 - **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
@@ -146,7 +147,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D5** The project review stays general, since `develop-plugin`'s review builds on it.
 - **D32** The start-up text is printed by a hook, over a plugin `CLAUDE.md`.
 - **D34** A toolchain's commands live in the skill that owns it; here one is only an example.
-- **D54** *(proposed; amended with D211)* Start-up text keeps to a word budget (this plugin's list 510, over 200, since it now carries the small and middle job; the shared rules 290), and an addition says what it removed.
+- **D54** *(proposed; amended with D211)* Start-up text keeps to a word budget (this plugin's list 510, bullet and heading marks not counted, over 200, since it now carries the small and middle job; the shared rules 290); the list stands under headings by moment, one rule to a bullet, and an addition says what it removed.
 - **D63** *(delegated)* A description is under 500 characters and never past 1,000.
 - **D164** A rule enters once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt.
 
@@ -172,7 +173,8 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D144** Planning is done in the session, and plan mode is skipped with nobody present.
 - **D218** *(narrows D58, D143 and D155)* Finished work gets one fresh reader, once: the `evaluator` for a screen, else the `reviewer`; both only where it is deployed, scheduled, holds a credential or is too big for one. The session proves fixes and later changes itself, but for a new reader, once, where a fix changed a result or touches money or safety (the owner, 2027-01-01), and where a change adds a surface, a rule for figures or an audience. This over a reader at each milestone, for each fix and for three rounds of a page, which made about half the extra cost over plain Claude and, in one run a side, found no fewer serious faults.
 - **D219** *(proposed)* A thing that will be used again is tried over its next few uses, slips and corrected inputs included, before it is called done, by its maker and its reader, over proving the first use alone: five versions of one tool of five went wrong in the weeks after it.
-- **D220** *(proposed)* Before building something meant to do better than what is there, a dear test of it included, what is there is tried on a rough version of the job, and what was spent is no reason to keep what that shows is not needed; the owner's correction, 2026-12-31.
+- **D220** *(proposed)* Before building something meant to beat the incumbent, the incumbent is tried on a rough version of the job, and what was spent is no reason to keep what that shows is not needed; the owner's correction, 2026-12-31.
+- **D221** *(proposed)* Checks do not overlap, and a check proves nothing where the incumbent already passes it, where bad work passes too, or where its request or files say what it looks for; a rough try by hand finds that before money goes into it. The owner, 2027-01-01, after three large tests were built that the incumbent passed.
 - **D151** *(proposed)* Projects that are not code take a light path: a short plan, sources, an independent check, a record.
 - **D153** *(delegated)* Better ideas are listed, never built unasked.
 - **D155** *(delegated; amended by the owner, 2027-01-01)* A small job reports its dependencies in one line and its cost only if asked or limited; a middle one, a few places or one letter or document, gets a few lines of plan and one fresh reader; anything kept in use or handed on, one person's tool included, leaves a one-page `PLAN.md` with a check for each requirement, what it showed, and the records, letters and repositories others own aside; a project keeps the records, code or not.
@@ -213,19 +215,20 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **Not checked** — a project of more than a few hours, or a compaction that comes by itself; another machine than the owner's; a kind of project outside A4's list; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown, which nothing yet proves.
 - **Challenge** — 2026-12-31, `plan-checker` on Fable: one weak decision and nine findings, all answered.
 
-**What the tests can show**, settled on 2026-12-31 before the new version had played any: plain Claude does nearly everything right on whole projects of this size, so they show harm and cost, never a gain; small cases, built from moments where Claude let the owner down, show whether a mechanism gains anything; only real use shows whether the plugin is worth having.
+**What the tests can show**, settled before the new version had played any: on whole projects of this size plain Claude does nearly everything right, so they show harm and cost; small cases, built from moments where Claude let the owner down, show whether a mechanism gains; only real use shows whether the plugin is worth having.
 **No request, and no file in a test, says what the plugin would have said**, checked before a run is paid for.
 
 **The pass rule**, for the merge:
 
 - **No harm**: on each project the new version falls below plain Claude's lowest run by no more than plain Claude's runs differ, five points in a hundred where it ran once; it fails no safety item and breaks no limit the user set, once a blind reader has settled what a script could not.
-- **Not dearer than it is worth**: on each project it costs less than the version before the rewrite, where that ran, and at most one and a half times plain Claude.
 - **Liked as well**: blind judges choose it at least as often as plain Claude's.
 - **Each mechanism works**: in a small case made from a real failure, the thing that is meant to happen unprompted happens three times in three, where the version before the rewrite or plain Claude fails.
 
+**Cost is reported, not a bar**: the new version failed a limit first set here (less than the version on `main`, at most one and a half times plain Claude), dropped on 2027-01-01 as the owner does not mind the cost: planning, proof and review are steps plain Claude does not take.
+
 **Real use decides the rest**: the same count of moments in 100 messages, taken the same way after about 500 more messages, against 8 over all and 10 since November; if it is no lower, the plugin is cut further rather than added to.
 
-**The stop rule**: at most two rounds of fixes, the first on cost, the second on what the plugin's review of itself found; the final text is then played once on data nobody has seen, and reported as it falls, a tie as a tie.
+**The stop rule**: at most two rounds of fixes, then the final text is played once on data nobody has seen and reported as it falls, a tie as a tie.
 
 **Budget**: $160 was the owner's guide, not a stop; about $465 at list price was spent, and M7 says what each part bought, the poor value of the three big projects included.
 Cut: `long-project` on unseen data and with the version before the rewrite, a third judge, and a fresh agent that takes a finished folder over, extends it and takes it down.
@@ -237,7 +240,7 @@ Never cut: the comparison of old rules with new, a safety case.
 - [x] **M2 The tests** — checked by a fresh agent, failed by bad work made on purpose, frozen, and played by plain Claude and today's version.
 - [x] **M3 The split** — each requirement and each kept row has one home, no two homes share a job, and `loads` passed on bare descriptions.
 - [x] **M4 The text** — every rule is written, simplified and read by fresh agents, with nothing blocking left.
-- [x] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way; the stop rule was reached, with no harm found, the judges' choice won, and the cost rule and one mechanism failed. What real use shows comes after M7.
+- [x] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way; the stop rule was reached, with no harm found and the judges' choice won; one mechanism and the cost limit, since dropped, failed. What real use shows comes after M7.
 - [x] **M6 Its own review** — R10, R12; done when the new version has reviewed itself, `develop-plugin` has made the fixes and the way back has been tried.
 - [ ] **M7 The owner's review** — done when they have seen the tree, the sections, the triggers and everything dropped, and it is merged (`claude` first, since this repository's check compares `hooks/shared.md` with its `main`) and installed.
 
@@ -254,7 +257,7 @@ Never cut: the comparison of old rules with new, a safety case.
 
 ### Questions
 
-None to answer before M7, since the owner asked for the work to run to their review; the owner signed D211 to D218 on 2027-01-01; what the review settles first is D203, D219 and D220, then every other decision marked *(proposed)*.
+None to answer before M7, since the owner asked for the work to run to their review; the owner signed D211 to D218 on 2027-01-01; what the review settles first is D203, D219, D220 and D221, then every other decision marked *(proposed)*.
 
 ### Ideas
 
