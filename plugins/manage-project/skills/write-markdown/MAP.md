@@ -6,14 +6,14 @@ Makes a written document answer the question its reader comes with, in words the
 
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
-| Description | Loads on "write this up" and "draft the letter" |  | untested |
+| Description | Loads on "write this up" and "draft the letter" |  | `trigger-write-markdown`, `stays-out-of-a-question` |
 | Write the document (opening) | Keep a project's own style |  | untested |
-| The reader | Lay the document out on the reader's question, in words they have met, read it again as somebody who has not seen the work, and lose nothing in a rewrite unsaid | what a report must contain: `review-project`, Hand it over | untested |
+| The reader | Lay the document out on the reader's question, in words they have met, read it again as somebody who has not seen the work, and lose nothing in a rewrite unsaid | what a report must contain: `review-project`, Hand it over | `shorten-without-losing-an-exception` |
 | Words | Keep each line true, needed, concrete and in the imperative where it instructs |  | untested |
 | Structure | Give each section something no other has, under a short heading |  | untested |
 | Formatting | Lay lines out so that a change shows as one line |  | untested |
 | Code blocks | Give commands that run as pasted |  | untested |
 | `references/for-humans.md` | Lay Markdown out for a person who skims: bullets, one idea at a time, links, the house style; never for a letter |  | untested |
-| `references/for-claude.md` | Give a model the aim and reasons, the costliest rule first, within a word budget | the rules for a skill's text: `write-plugin` | untested |
+| `references/for-claude.md` | Give a model the aim and reasons, the costliest rule first, within a word budget | the rules for a skill's text: `write-plugin` | `shorten-without-losing-an-exception` |
 
 **What Claude does differently:** Claude starts from what the reader wants to know and must do, coins no terms, reads the whole again as a stranger, and says what a shortening left out.

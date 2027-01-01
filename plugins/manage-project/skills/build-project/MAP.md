@@ -6,13 +6,13 @@ Takes a planned project through its milestones, each proved before its tick, wit
 
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
-| Description | Loads on "go" and "carry on", which name no topic, and stays out of a small or middle job in a planned project |  | untested |
+| Description | Loads on "go" and "carry on", which name no topic, and stays out of a small or middle job in a planned project |  | `trigger-build-project-after-plan`, `trigger-build-project-midtask` |
 | Build the project (opening) | Know whose the stops and the finished build are, and take no step of this for a small or middle job | planning a sizeable one: `plan-project` | untested |
 | Know where it runs | Fit the build and what the user is shown to where the session runs | away from their machine: `references/off-the-machine.md`; a run nobody watches: `work-alone`, `references/leave.md` | untested |
 | Start a milestone | Reread the plan, load the skills its files need, write its checks first, and give a tool any house rule a tool can hold | how a test is written: `write-tests` | untested |
 | Build it | Wire the real path first on a small sample, run full size once, make it simple and finished, and note what will need clearing up | what elegant means in a design: `plan-project`, Find the simplest design | untested |
-| Write each call down | Put each call, a disputable new use of an old decision included, in the plan before building on it or replying | whose call it is: `work-alone`, What stays the user's; how to settle it: `plan-project`, `references/settle-a-choice.md` | untested |
-| Prove it before the tick | Hold the milestone to what only a milestone has: its done-when, coverage, a page you used yourself, the diff against the plan; and find a failure's cause before mending it | a worked-out figure, a library, content: `review-project`, `references/prove.md`; the dependency audit: `secure-project`, `references/review.md` | untested |
+| Write each call down | Put each call, a disputable new use of an old decision included, in the plan before building on it or replying | whose call it is: `work-alone`, What stays the user's; how to settle it: `plan-project`, `references/settle-a-choice.md` | `which-phone-number-wins` |
+| Prove it before the tick | Hold the milestone to what only a milestone has: its done-when, coverage, a page you used yourself, the diff against the plan; and find a failure's cause before mending it | a worked-out figure, a library, content: `review-project`, `references/prove.md`; the dependency audit: `secure-project`, `references/review.md` | `figure-checked-against-something-else` |
 | Review a milestone early | Give a milestone its own review only where a fault would do harm before the end | how it is run: `review-project`, Have it read | untested |
 | Keep the records | Keep the plan, the README and three files true with each change, so that how things stand and what comes next can be read without asking, then report the milestone and file skill feedback | what a stage cost: `choose-model`, `references/costs.md`; commit form: `use-git`, Commit | untested |
 | `references/off-the-machine.md` | What a cloud or chat session cannot reach, and how the user sees the result there |  | untested |
