@@ -88,3 +88,6 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 ,,,27.87,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,the tools' own cost reports,"the rewrite, after M6: small cases played",2027-01-01,
 ,,,24.99,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,"the rewrite, after M6: the plugin's text: shape, writing, simplifying and reading it, three rounds and one script",2027-01-01,
 ,,,9.06,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,the tools' own cost reports,"the rewrite, after M6: whole projects played",2027-01-01,
+,,,4.69,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,the merge (M7): coordinator,2027-01-01,
+,,,1.16,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,the tools' own cost reports,the merge (M7): small cases played,2027-01-01,
+,,,2.37,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,the merge (M7): the plugin's text: the fixed set of plugins taken out,2027-01-01,

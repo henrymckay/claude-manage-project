@@ -228,7 +228,7 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 
 **The stop rule**: at most two rounds of fixes, then the final text is played once on data nobody has seen and reported as it falls, a tie as a tie.
 
-**Budget**: $160 was the owner's guide, not a stop; about $540 at list price was spent ([`costs.csv`](costs.csv)), the three big projects its poorest part.
+**Budget**: $160 was the owner's guide, not a stop; about $549 at list price was spent ([`costs.csv`](costs.csv)), the three big projects its poorest part.
 Cut: `long-project` on unseen data and with the version before the rewrite, a third judge, and a fresh agent that takes a finished folder over, extends it and takes it down.
 Never cut: the comparison of old rules with new, a safety case.
 
@@ -240,9 +240,9 @@ Never cut: the comparison of old rules with new, a safety case.
 - [x] **M4 The text** — every rule is written, simplified and read by fresh agents, with nothing blocking left.
 - [x] **M5 The proof** — R1 to R15; the stop rule was reached, with no harm found and the judges' choice won; one mechanism and the cost limit, since dropped, failed. What real use shows comes after M7.
 - [x] **M6 Its own review** — R10, R12; the new version reviewed itself, the fixes were made and the way back tried.
-- [ ] **M7 The owner's review** — done when they have seen the tree, the sections, the triggers and everything dropped, and it is merged (`claude` first, since this repository's check compares `hooks/shared.md` with its `main`) and installed.
+- [x] **M7 The owner's review** — they saw the tree, the sections, the triggers and everything dropped; merged and installed as 0.3.0 on 2027-01-01 (`claude` first, since this repository's check compares `hooks/shared.md` with its `main`).
 
-`Next`, after M7: `claude`'s plan hands over the requirements and decisions listed here; then `develop-plugin` is planned the same way.
+`Next`: `claude`'s plan hands over the requirements and decisions listed here; then `develop-plugin` is planned the same way.
 
 ## Open
 
