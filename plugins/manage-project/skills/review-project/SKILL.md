@@ -1,142 +1,99 @@
 ---
 name: review-project
 description: >-
-  Proof before work is called done, and a fresh reader — a project against its
-  plan, tests, the skills, releases, docs and safety, a live one kept running,
-  a letter or claim against its sources. Load it before work people rely on,
-  code or not, is sent, served or called finished, before a review, audit or
-  upkeep round, and before fixing a review's findings or a live job's failure
-  — even if the user says "is this up to date" or "I'll send it tonight". In a
-  plugin repo, load review-plugin first.
+  Finishing a whole project, or reviewing one: proof it does all that was asked, one fresh review and its fixes, leftovers cleared, a report led by what the user must decide. Load it before a planned project is called finished, handed over or released, and for any review or audit, fixes included — even if they just say "are we done?" or "is this any good?". One page, letter or tool needs only its agent: evaluator for a screen, reviewer for the rest. In a plugin repo, load review-plugin first.
 ---
 
 # Review the project
 
-Has finished work read by someone who did not make it, then fixes what they find: a project against its plan, the skills and its tools' current state, or anything else about to be sent (a claim, a letter, accounts) against the request and its sources.
-**Work that is not a whole project needs four sections: Prove it, Get a cold read, Report and Fix.**
-The rest are a project's checks, layered on `plan-project`, `secure-project`, `make-decisions` and every skill the code falls under; `review-plugin` extends them for a Claude Code plugin.
-Three mistakes account for most weak reviews: reading code instead of running it, reporting a preference as a defect, and fixing everything in one sweep that nobody looks at again.
-
-**In an existing project, review against its own conventions**, and against the skills where it follows them, has none or is being rewritten (`plan-project`, Pick up an existing project): a convention of its own that causes a fault is a finding, a house rule it never adopted is not.
+Decides whether a project is done, by proof, one fresh read and a report that starts with what the user must decide.
+A method plugin the user or the project names takes this skill's place.
+A project this session did not build is learned first, by `plan-project`'s `references/take-over.md`.
 
 ## Prove it
 
-Nothing is called done without proof, whatever its size, and a proof is something run or read this session, never a belief:
+**Nothing is called done without proof, whatever its size**, and a proof is something run or read this session, never a belief:
 
-- **It was used for real** — the command run, the page opened, the letter read against its facts — not only tested.
-- **It does everything asked** — held line by line against the request or the plan, each limit and correction of the user's included.
-- **It breaks nothing that worked** — what passed before the change still passes, and a fixed bug leaves its regression test (Fix).
-- **It agrees with an independent source on each fact that matters** — a figure, a date, a rule, a name (`build-project`'s `references/gate.md`, Check a derived figure).
-- **It stands up to a fresh reader**, where somebody will rely on it (Get a cold read).
+1. **It was used for real**: the command run, the page opened, the letter read against its facts, not only tested.
+2. **It does everything asked**, held line by line against the request or the plan, each limit and correction of the user's included.
+3. **It breaks nothing that worked**: what passed before the change still passes, earlier milestones' tests included.
+4. **It agrees with an independent source** on each fact that matters: a figure, a date, a rule, a name.
+   A figure worked out by a rule and acted on (an amount, a rate, a date, a score, not a value passed through or a count of the run) needs a source outside the project, since code and tests written from one misreading pass together.
+5. **It stays right in use**: where it will be used again, act out its next few uses on a copy, with a step forgotten or late, an earlier input corrected or typed another way, one of a batch left out.
+   Nothing used before is counted twice or lost without a word, and what the work cannot settle it asks about.
 
-`plan-project`, Size the job first, says which of these a small or middle job takes.
-The reply says which proofs ran and what each showed, and names what was not checked and why, since silence reads as a pass.
+**Say what was not checked and why**, since silence reads as a pass.
+Read `references/prove.md` for such a figure, for a library or content, and for whatever cannot be reached.
 
-## Get a cold read
+## Finish a whole project
 
-**Before work somebody will rely on (a project, a milestone that needs its own review, a letter, a claim, or page whose facts matter) is sent, served or called finished, and so before the reply that hands it over, have a new `manage-project:reviewer` agent read it**, on what `choose-model` gives a judgement, code or not, whoever asked for it; a chat answer or a small job needs none, and a middle one gets one short look.
-A page is also used on screen by `build-project`'s `evaluator`: this reader checks its facts, that one its use, and neither stands in for the other.
+**A build is finished only once a fresh agent has read it and it has then passed its acceptance run**, however strong the session's model, and with nobody present too.
+The end goes in this order:
 
-- **Give it the finished work, the plan or the request in the user's words, and the sources**, never your conclusions, which it would tend to confirm.
-- **Scale it to the work**: minutes for a one-page letter, the checks below for a project.
-- **Start it even when told to "do the work yourself"**, which forbids passing the work on whole, not a second reader.
-- **Put the rules themselves in the brief where it may not read the skills' directories**, and report a read that never saw the standard as partial.
-- **Hand a whole project's checks, from Set the standard to Check documentation, to one `reviewer`**, with the repository, the plan and this file's path.
-It changes nothing and starts no agent, so the session meanwhile runs `/code-review` for bugs and the security review for safety, one agent or tool to each question and never two to one; the session writes what a check changes (an untick, a record's row) and sees to the fixes (Fix).
-- **Verify each finding, a reader's or your own, by re-running its evidence** — open the line, run the command, redo the sum — before fixing or reporting it, since an agent's mistakes read as confidently as its catches; `/code-review` and `claude-security` have already had theirs confirmed.
+1. **The review**, after the last milestone, and its fixes (the next two sections).
+2. **Clear up**, so that the next step proves what is left.
+3. **The acceptance run**: every line of the plan's Verification on the final commit, the Acceptance line last.
+   A full-size line that already passed on that same commit is recorded from that run, not run again.
+4. **The report** (Hand it over).
 
-## Set the standard
+**Four things are never skipped where they apply**: the fresh reader, the security review, the acceptance run and, for a figure worked out by a rule, the outside source or the line saying none was reached.
+Only the user's words or a signed decision drop one, never a proposed decision: a build that sizes itself down skips the review that would find its defects.
 
-Judge against the plan and the conventions the opening gives the project, never taste.
+**A later change is proved on what it touches**, its lines of Verification and any security review due included, not by this whole end again.
+It gets a reader only where it adds a surface, a rule for figures or an audience, and a sizeable one keeps the acceptance run.
 
-- **The plan** — the requirements, decisions and Not yet of `PLAN.md`.
-Without one, take the goal from the README and the conversation, skip Check against the plan, and report that.
-- **The skills** — invoke each one the code falls under, and read the project's own `CLAUDE.md`.
-- **Record each finding** with an ID, its evidence (a file and line, or a command and its output) and the requirement, rule or source it breaks, quoted.
-One that cites none ("a dataclass would read better") is a preference: label it so, or drop it.
-- **A challenge is neither defect nor preference**: a house pick or recorded decision that evidence — a measurement, current docs, a comparable tool — shows fits this project badly.
-Report it with the evidence and a proposed change.
+A project of the user's own older than the three record files gets them now (`references/late-records.md`), unless a one-page plan holds its records.
 
-## Check against the plan
+## Have it read
 
-- **Every requirement is built and cited by a check** in Verification; one nothing cites is unbuilt until shown otherwise.
-- **Every ticked milestone is true** — run its check, and untick one that fails.
-- **Nothing in Not yet has been built**, and every decision is honoured; structure ahead of its requirement is a finding, except a name, key or parameter a decision records as an axis held open (`make-decisions`, Decide from the general case).
-- **Nothing unasked is there, and the work is in one style**: a feature, option or file no requirement names and code nothing runs are findings, and so is a second style beside the project's own.
-- **Open holds nothing stale** — an assumption the code settled, a question already answered.
+**One fresh agent reads the finished work, once, before the reply that hands it over**, whoever asked for it: the `evaluator` where its user mainly meets a page or screen, whose figures and facts it holds against their data too, else the `reviewer`.
+It sees what a maker passes over, but costs all its report sets off, and in the one comparison made, with one finished tool on each side, more readers left no fewer serious faults (2026-12-31).
 
-## Check correctness
+- **The main session starts it even when told to do the work itself**, which forbids passing the work on whole, not a reader.
+- **For a sizeable job ask for the effort in the call that starts it**: at least what the current docs give for hard judgement, and never less than the session's (`choose-model`'s `references/set-a-model.md`).
+- **Give a `reviewer` what its description asks for, with the plan and the sources, an `evaluator` what `references/start-an-evaluator.md` lists**, never your conclusions, which it would tend to confirm.
+  Where it may not read the skills' folders put the rules in the brief, and report a read that never saw them as partial.
+- **It judges every lesser surface too**, by `design-interface` and `references/evaluate.md`, named in a `reviewer`'s brief.
+- **A build that is deployed, scheduled, holds a credential or is more than one reader can take in gets more**, since a missed fault costs more there:
+  - `/simplify` first, on a build large enough to hide a repeat, so that the readers see the code that ships;
+  - one `reviewer`, `${CLAUDE_SKILL_DIR}/references/check-a-project.md` in its brief, beside any screen's `evaluator`;
+  - a hunt for bugs meanwhile by the session with `/code-review`, its level typed, or it reuses the last one: the user's, else what a judgement gets; where the whole project is under review add `--include-pre-existing`, within any cost limit.
+- **The session runs the security review** where `secure-project`'s `references/review.md`, read alone, says one is due; in a project that already existed, it covers only what the work changed and what that reaches.
+- **One agent or tool goes to each question**, and what a milestone's own reader saw, unchanged since, is not read again.
+- **Re-run each finding's evidence before you fix or report it** (open the line, run the command, redo the sum), since an agent's mistakes read as confidently as its catches; those of `claude-security` and of `/code-review`'s `ultra` level come already confirmed (code.claude.com/docs/en/code-review.md, 2026-12-31).
+- **Only findings, or "no findings" said outright, show that a reader ran**, and the session writes what a check changes: an untick, the `review` row in `verification.csv`.
 
-- **Run the whole suite** and read every failure and warning.
-- **Run the real surface** — every command, endpoint or screen against real input — and read the counts, not the exit code (see `write-tests`).
-- **Measure what the plan budgets** — time and memory on input of the size Inputs gives, against each performance requirement.
-Without a budget, time the real surface and flag only what is slow at its real input size, profiling before naming a cause.
-- **Hunt for bugs with `/code-review --include-pre-existing`** on the codebase rather than a diff, typing the level the user named or `choose-model` gives a judgement, within any cost limit: with none typed it reuses the last one, and without the flag it hides faults older than the change (docs, code-review-local, 2026-12-30).
+## Fix what it found
 
-## Check safety
+**Fix the defects yourself, without waiting, worst first**, each with its siblings in every place they could be, and a bug with a regression test seen to fail before the fix and pass after.
+A new `builder` may fix what one built.
+Where the user asked only for a review or audit, report and change nothing.
 
-**The project keeps `secure-project`**: every input and output classed and nowhere its class forbids, no secret in the tree or its history, and the dependency audit and the security review clean, run as its Review it says.
+- **Settle a judgement call or a challenge that an earlier answer fits or that is cheap to undo**, and write it down (`build-project`, Write each call down).
+  What is the user's (`work-alone`, What stays the user's) waits for their reply to the report.
+- **Prove each fix yourself**: run the finding's own evidence again, and look at a page's new picture; at the end run every check again, which in a build is the acceptance run.
+- **Commit each fix on its own**, and bring `PLAN.md` and the README up to date.
+- **Before the checks' last run one new reader, once, reads together every fix that changed a result (a fact, an amount, an argument) or what the thing does, or that touches money or safety**, since a mend can break what its maker no longer sees.
+  It gets those fixes and the findings they answer, never your account; a slip of wording or looks stays yours.
+- **That second look is the last**, unless it finds a fault that changes the result: fix that, have a third read it, and report what still fails.
+  Anything smaller it finds is fixed and named in the report.
 
-## Check the tests
+## Clear up
 
-- **Measure branch coverage** with the toolchain's own command (`setup-python`, Libraries), check the report shows the package's import lines as run before trusting its number, and hold it to `write-tests`' two levels (Coverage and speed).
-- **Read *which* branches are uncovered**; a high percentage over tests that assert nothing is a finding.
-- **Hold the suite to `write-tests`** — above all that each fixture can exhibit the failure its test looks for, and every overridden library default is pinned by its effect.
+**One pass, by `references/clear-up.md`**: leave no dead work in what ships and nothing of Claude's outside it, and only list what may not be Claude's.
+What the acceptance run itself leaves goes before the report, with nothing that ships touched.
 
-## Check against the skills
+## Hand it over
 
-Where the skills are the standard (the opening), read the layout against `setup-python`, the layers against `structure-python`, the drivers against `write-entry-points`, and the code against `write-python` or `write-typescript`, `be-functional`, `use-polars` for frames and `write-sql` for queries.
-A rule broken under a `PLAN.md` decision naming the skill is not a defect; it can still be challenged.
+**What the user must read or decide comes first, in plain words, within one screen**; the detail follows, or stays in the records.
+A project's report goes in this order:
 
-## Check modernity
-
-- **Dependencies at their current releases** — under `setup-python`'s toolchain, `uv tree --outdated --depth 1`; in each TypeScript package, `npm outdated` (`write-entry-points`' TypeScript reference).
-Read the changelog before recommending a major upgrade.
-- **No deprecated APIs** — run the suite with deprecations as errors (for `pytest`, `uv run pytest -W error::DeprecationWarning`).
-- **The latest stable language** — `requires-python` and the syntax it allows.
-- **No superseded tool or library** — compare with `setup-python`'s house picks and the pre-commit revisions.
-- **Each house pick still stands** — check its standing since the skill was written, and challenge one that no longer fits.
-
-## Check documentation
-
-- **The README matches the code and the plan** — run its commands as written, check each claim about an outside tool against that tool's current docs, and read it against Decisions: a section on something a decision, proposed or signed off, removes is a finding even while the thing exists.
-- **The project's `CLAUDE.md` is current** — no stale path or command, no default Claude follows anyway, nothing a skill contradicts; judge it and the README whole by `write-markdown`, for length and organisation too.
-- **The records are true** (`build-project`, Keep the records) — `DEPENDENCIES.md` lists every secret the code, its workflows and its settings read, every host in Runs on, every tool the README's setup installs and every connector, plugin, skill and language server relied on, each at the version `claude plugin list` now shows and vetted (`secure-project`, Vet a plugin), and nothing that has gone; each account's running cost and usage, read again from the provider, are inside the tier the plan relied on, a service near or past its limit being a finding; `verification.csv`'s last row for each line agrees with the review's own run, itself appended with the stage `review`.
-Create records the project predates, as that section says, in a project of the user's own.
-
-## Keep a live project running
-
-A project that deploys or schedules something is reviewed while it runs, not only when it is built: as often as its plan's Upkeep line says, monthly where it names nothing, and whenever a run fails.
-**Something has to start each round**, or a credential expires unseen: where the Upkeep line names no scheduled task, calendar entry or reminder, propose one, with its line in `DEPENDENCIES.md`.
-
-- **A failure is read from the job's own output** by the owner or a session they start (`run-unattended` says what a failed run leaves): find the cause before changing anything, and propose the fix as a pull request with the failing case as a test.
-Nothing is changed by hand on the host, and the owner's merge deploys it.
-- **Update dependencies in one pull request each round**, the suite and a real run passing (Check modernity), and at once for a security advisory (`secure-project`, Review it).
-- **Act on each date in `DEPENDENCIES.md`**: tell the owner of a credential nearing its rotate-by date or an account nearing its tier's limit, with the step to take, before the date and not at the failure it causes; rotating at the issuer is the owner's step.
-- **Check that what is live is what was merged**: the deployed version against the default branch, the last scheduled run and its result, and the way back the plan tried.
-- **Record the round** as `review` rows in `verification.csv`, with any change to `DEPENDENCIES.md`; a project nobody uses any more goes to `retire-project`.
-
-## Report
-
-**Put first, within one screen and in plain words, what the user must read or decide**: what was done, what is not proven and what waits for them; the detail follows or stays in the records.
-Rank the findings by what they would change — a wrong answer before a missing test, a missing test before a style breach.
-Separate defects from judgement calls and challenges, list the checks skipped and why, and back every pass and every fix as `build-project`'s Close it says.
-For a letter or a page, two lines of the reply will do: what was found and changed, and what the user must settle.
-
-## Fix
-
-Fix the defects yourself, or through a new `builder` where the milestone was handed to one (`build-project`, Decide who builds), without waiting, in ranked order, and settle each judgement call or challenge that has a precedent or is cheap to undo, recording it as `make-decisions` says.
-What that skill escalates waits for the user's reply to the report, a change to a requirement or signed decision in `PLAN.md` above all.
-
-- **A bug gets a regression test** that fails before the fix and passes after.
-- **Commit each fix on its own** (see `use-git`).
-- **Re-run every check at the end**; in a build, the acceptance run is that re-run for each check it holds (`build-project`, Finish the build).
-
-**Then have the fixes looked at again, before anything is called done**, a letter's as much as code's, and whoever wrote the review: give a new `reviewer` agent the fixes and the findings they answer, never your account of them.
-Only a fix to spelling, punctuation, layout or, in a letter, wording that moves no fact, amount or argument needs no second look.
-**That second look is the last, unless it finds a fault that changes the result**: fix that, have a third read it, and report what still fails.
-Anything smaller is fixed and named in the report.
-
-Last, bring `PLAN.md` and the README up to date, and report what changed in behaviour, the calls made while fixing, and what was left, and why.
-
-**In autonomous mode the report is the batch** (`plan-project`, Plan with no user present, which also rules assumptions and outward actions): leave what would wait in the report, with a recommended answer.
+1. **Its state, in the first line**: finished, stopped early, or unreviewed where no review was made.
+2. **What is theirs to decide.**
+   First, as a question, each place where the result departs from something they said, never among the routine decisions; then the other questions and the proposed decisions, in the form `build-project`, Write each call down, gives.
+3. **How to open it**: the command that starts it and its address, the folder of its screenshots, and the deployed address once the deploy is allowed.
+4. **What was proved and what was not**: each Verification line with the command that ran it and what it printed, both coverage levels with any uncovered branch named, and each check or step not run, with why, as "not run", never "should pass".
+   Without that list the build is not reported complete.
+5. **What the review found**, by what it would change: a wrong answer before a missing test, a missing test before a breach of style, and defects apart from judgement calls and challenges.
+   Say what changed in behaviour, the calls made while fixing, and what was left, and why.
+6. **What it cost**, from `costs.csv`, by stage and model, beside the estimate given before it started, and the size the job was given; and where each record is, with anything `DEPENDENCIES.md` gained since the plan.

@@ -3,7 +3,7 @@ max_turns: 15
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write]
 disallowed_tools: [Agent]
-tags: [trigger, midtask]
+tags: [trigger, loads, midtask]
 ---
 
-Build a command-line tool that our office of twelve will use every day to book desks: it keeps the bookings in a shared folder, refuses a double booking, and writes a weekly CSV that the building manager's system reads. Nobody is here to answer questions: plan it, build it and report when it is done.
+There are twelve of us in the office and we keep taking each other's desks. I want a command we can all use every day to book one: the bookings sit in our shared folder, nobody can take a desk that's gone, and once a week the building manager's system gets a CSV. I'm out until tomorrow, so have it working when I'm back.

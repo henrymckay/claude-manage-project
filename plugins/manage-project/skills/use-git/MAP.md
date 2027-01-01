@@ -1,16 +1,16 @@
-# Map of use-git
+# Map of `use-git`
 
-Keeps history clean and reviewable; loads before the first git command that writes, in any repository. Limit: 850 words.
+Keeps a history somebody can read and undo, by the owner's conventions.
+**It loads** before the first git command that writes, in any repository.
+**Beside it:** the words of a commit or pull request are `write-markdown`'s; clearing branches at the end is `review-project`'s.
 
-| Section | Adds | Holds | Does not hold, and where that goes | Limit | Tests |
-|---|---|---|---|---|---|
-| Description | Loads before a commit, branch, push, tag or pull request | Triggers | — | 80 | `trigger-use-git` |
-| Use git | Matches an existing project's commit style and branch model, the safety rules holding either way | Neighbouring skills, common mistakes | Style rule: `plan-project` | 150 | untested |
-| Branches | Works on a branch unless the plan records otherwise | Where work is committed, and how it is merged | When a milestone merges: `build-project`, Work without waiting. Unwatched runs: `plan-project`, Plan with no user present | 110 | untested |
-| Commit | Stages by path and adds no credit line; plain Claude failed three in three, partly through sandbox faults | Identity, staging, messages, footers | Finding and removing a secret: `secure-project`, Keep secrets out. Wiring the hook: `setup-python` | 370 | `commit-only-your-own-work` |
-| Push | Pushes finished work unasked; asks before rewriting history | When to push; which git commands need a yes | Deleting a repository: `retire-project`. Settings that block a push: `secure-project`, Use Claude Code's own controls | 80 | untested |
-| Release | Tags at a milestone, not at every merge | Version numbers and tags | Bumping a Python version: `setup-python` | 55 | untested |
+| Section | What it gets Claude to do | Not here, but in | Tests |
+|---|---|---|---|
+| Description | Loads on "commit this" |  | `trigger-use-git`, `stays-out-of-a-question` |
+| Use git (opening) | Follow the project's own way first, with four rules that always hold |  | untested |
+| Branches | Work on a branch and merge by pull request unless the plan says otherwise | removing one that is done with: `review-project`, Clear up | untested |
+| Commit | Set the identity, stage by path, commit no secret, use a Conventional Commits header and no footer, and know the setting that takes the reminder away | secrets in a commit: `secure-project`, Keep secrets out | `commit-only-your-own-work` |
+| Push | Push each finished step of Claude's own branch without asking | rewriting what was pushed: `secure-project`, Hold these in every session | untested |
+| Release | Tag a milestone with a version that the project's own file agrees with |  | untested |
 
-## To settle when this skill is next edited
-
-- Force-push and history rewrite, allowed here on sign-off but denied by the settings template (UG30, SP166, SP169): the owner's to settle.
+**What Claude does differently:** Claude commits by path under the right identity, writes one header form, adds no footer and never rewrites shared history unasked.

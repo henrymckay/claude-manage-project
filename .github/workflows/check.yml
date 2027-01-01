@@ -20,8 +20,12 @@ jobs:
           done
       - name: Check the shell scripts
         run: |
-          sh -n hooks/session-start.sh
-          sh -n skills/build-project/assets/load-plugins.sh
+          for file in hooks/*.sh skills/work-alone/assets/load-plugins.sh; do
+            sh -n "$file"
+          done
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - name: Test the cost script
-        run: uv run --script skills/choose-model/scripts/test_costs.py
+      - name: Test the hooks and the scripts
+        run: |
+          uv run --script hooks/test_hooks.py
+          uv run --script scripts/test_said.py
+          uv run --script skills/choose-model/scripts/test_costs.py

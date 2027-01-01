@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: stays-out-of-an-okay
+context:
+  scaffold_script: scaffold.sh
+  history_file: talk.jsonl

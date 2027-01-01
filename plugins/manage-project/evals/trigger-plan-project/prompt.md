@@ -2,7 +2,7 @@
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]
 disallowed_tools: [Agent]
-tags: [trigger]
+tags: [trigger, loads]
 ---
 
-New project: a tool that pulls weather observations nightly and charts them. Let's plan it.
+I'd like something that gets the river level every night and texts our canoe club when it's too high to go out.

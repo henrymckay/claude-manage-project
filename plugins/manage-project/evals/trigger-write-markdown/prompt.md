@@ -1,7 +1,8 @@
 ---
-max_turns: 4
-allowed_tools: [Read, Glob, Grep, Skill]
-tags: [trigger]
+max_turns: 6
+allowed_tools: [Read, Glob, Grep, Skill, Write]
+disallowed_tools: [Agent]
+tags: [trigger, loads]
 ---
 
-Write a README for this project.
+The neighbours keep asking me how this works. Can you write something I can send them?

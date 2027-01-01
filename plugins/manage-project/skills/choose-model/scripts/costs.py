@@ -7,6 +7,7 @@
 import argparse
 import collections
 import collections.abc
+import contextlib
 import csv
 import dataclasses
 import datetime
@@ -35,8 +36,11 @@ _COLUMNS: typing.Final[tuple[str, ...]] = (
     "wall_minutes",
 )
 _FAST: typing.Final = decimal.Decimal(2)
+_LONG_PROMPT: typing.Final = 100_000
 _MILLION: typing.Final = decimal.Decimal(1_000_000)
-_NOT_FOUND: typing.Final = 3
+_REACHED: typing.Final = 1
+_UNKNOWN: typing.Final = 3
+_WITHIN: typing.Final = 0
 _SESSION: typing.Final = "session"
 
 
@@ -86,26 +90,12 @@ def _describe_efforts(efforts: collections.Counter[str]) -> str:
 
 
 def _fail(reason: str) -> typing.NoReturn:
-    """Stop with the code that says nothing was found to total.
+    """Stop with the code that says the spend is unknown.
 
     :param reason: The line to print on standard error.
     """
     print(reason, file=sys.stderr)
-    raise SystemExit(_NOT_FOUND)
-
-
-def _find_root(agent: str, *, parents: collections.abc.Mapping[str, str]) -> str:
-    """Return the top-level subagent a nested one was spawned under.
-
-    :param agent: The subagent's id, or the empty id of the session itself.
-    :param parents: Each subagent's parent, empty for one the session spawned.
-    :returns: The id of the stage the subagent belongs to.
-    """
-    seen = {agent}
-    while parents.get(agent, "") and parents[agent] not in seen:
-        agent = parents[agent]
-        seen.add(agent)
-    return agent
+    raise SystemExit(_UNKNOWN)
 
 
 def _find_transcript(
@@ -122,35 +112,27 @@ def _find_transcript(
     :param session: The running session's id, empty where it is not known.
     :returns: The transcript, or None where there is none.
     """
-    files = (
-        projects.glob("*/*.jsonl")
-        if session
-        else (projects / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))).glob("*.jsonl")
-    )
-    return max(
-        (file for file in files if not session or file.stem == session),
-        key=lambda file: file.stat().st_mtime,
-        default=None,
-    )
+    here = projects / re.sub(r"[^A-Za-z0-9]", "-", str(cwd))
+    # A sandboxed run may be shown its own folder and not the list of them all.
+    if session and (own := here / f"{session}.jsonl").is_file():
+        return own
+    files = projects.glob(f"*/{session}.jsonl") if session else here.glob("*.jsonl")
+    return max(files, key=lambda file: file.stat().st_mtime, default=None)
 
 
-def _is_under(
-    agent: str, *, ancestor: str, parents: collections.abc.Mapping[str, str]
-) -> bool:
-    """Return whether a subagent is the ancestor or was spawned beneath it.
+def _list_lineage(
+    agent: str, *, parents: collections.abc.Mapping[str, str]
+) -> list[str]:
+    """Return a subagent and those it was spawned under, nearest first.
 
-    :param agent: The subagent's id.
-    :param ancestor: The id of the subagent whose stage is wanted.
+    :param agent: The subagent's id, or the empty id of the session itself.
     :param parents: Each subagent's parent, empty for one the session spawned.
-    :returns: True where the ancestor is the subagent or one of its parents.
+    :returns: The ids, the last one the stage the subagent belongs to.
     """
-    seen: set[str] = set()
-    while agent and agent not in seen:
-        if agent == ancestor:
-            return True
-        seen.add(agent)
-        agent = parents.get(agent, "")
-    return False
+    lineage = [agent]
+    while (parent := parents.get(lineage[-1], "")) and parent not in lineage:
+        lineage.append(parent)
+    return lineage
 
 
 def _parse_message(
@@ -187,17 +169,17 @@ def _price_message(
 ) -> decimal.Decimal | None:
     """Return a response's list-price dollars.
 
-    The family is matched within the model's name, so an older model of a
-    family is priced at the current one's rates.
-
     :param message: The response's counts.
-    :param prices: List prices per million tokens by model family.
+    :param prices: List prices per million tokens by model.
     :returns: The dollars, or None for a model with no price.
     """
-    family = next((name for name in prices if name in message.model), None)
-    if family is None:
+    model = _strip_model(message.model)
+    written = message.cache_write_5m + message.cache_write_1h
+    prompt = message.input + message.cache_read + written
+    long = prices.get(f"{model} long") if prompt > _LONG_PROMPT else None
+    price = long or prices.get(model)
+    if price is None:
         return None
-    price = prices[family]
     paid = (
         message.input * price.input
         + message.output * price.output
@@ -209,35 +191,45 @@ def _price_message(
 
 
 def _prices() -> dict[str, _Price]:
-    """Return list prices per million tokens by model family.
+    """Return list prices per million tokens by model.
 
-    Read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-29,
-    Haiku at its rate for prompts to 100k tokens; change them with the table in
-    choose-model's Know the prices.
+    Read from platform.claude.com/docs/en/about-claude/pricing on 2026-12-31. Only a
+    model listed here is priced, at its own rate: a new one needs its line. A cloud's
+    regional endpoint charges a tenth more, which is not counted.
 
-    :returns: The prices by family name.
+    :returns: The prices by model ID without its date, a ``long`` one for a model
+        that charges more for a prompt over 100,000 tokens.
     """
+    rates = {
+        "claude-fable-5": ("10", "50", "1"),
+        "claude-fable-5-1": ("10", "50", "0.25"),
+        "claude-fable-5-2": ("8", "40", "0.20"),
+        "claude-haiku-4-5": ("1", "5", "0.10"),
+        "claude-haiku-5-5": ("0.10", "0.50", "0.01"),
+        "claude-haiku-5-5 long": ("0.50", "2.50", "0.05"),
+        "claude-opus-4": ("15", "75", "1.50"),
+        "claude-opus-4-1": ("15", "75", "1.50"),
+        "claude-opus-4-5": ("5", "25", "0.50"),
+        "claude-opus-4-6": ("5", "25", "0.50"),
+        "claude-opus-4-7": ("5", "25", "0.50"),
+        "claude-opus-4-8": ("5", "25", "0.50"),
+        "claude-opus-5": ("5", "25", "0.50"),
+        "claude-opus-5-5": ("4", "20", "0.20"),
+        "claude-opus-5-6": ("4", "20", "0.20"),
+        "claude-sonnet-4": ("3", "15", "0.30"),
+        "claude-sonnet-4-5": ("3", "15", "0.30"),
+        "claude-sonnet-4-6": ("3", "15", "0.30"),
+        "claude-sonnet-5": ("2", "10", "0.20"),
+        "claude-sonnet-5-5": ("2", "10", "0.10"),
+        "claude-sonnet-5-6": ("2", "10", "0.10"),
+    }
     return {
-        "fable": _Price(
-            cache_read=decimal.Decimal("0.20"),
-            input=decimal.Decimal(8),
-            output=decimal.Decimal(40),
-        ),
-        "haiku": _Price(
-            cache_read=decimal.Decimal("0.01"),
-            input=decimal.Decimal("0.10"),
-            output=decimal.Decimal("0.50"),
-        ),
-        "opus": _Price(
-            cache_read=decimal.Decimal("0.20"),
-            input=decimal.Decimal(4),
-            output=decimal.Decimal(20),
-        ),
-        "sonnet": _Price(
-            cache_read=decimal.Decimal("0.10"),
-            input=decimal.Decimal(2),
-            output=decimal.Decimal(10),
-        ),
+        model: _Price(
+            cache_read=decimal.Decimal(cache_read),
+            input=decimal.Decimal(input_),
+            output=decimal.Decimal(output),
+        )
+        for model, (input_, output, cache_read) in rates.items()
     }
 
 
@@ -255,7 +247,12 @@ def _read_session(path: pathlib.Path) -> tuple[_Transcript, ...]:
 
     :param path: The session's transcript, the ``.jsonl`` beside its folder.
     :returns: The session's transcript first, then each subagent's.
+    :raises PermissionError: Where a file or folder of theirs cannot be read.
     """
+    folder = path.with_suffix("") / "subagents"
+    with contextlib.suppress(FileNotFoundError):
+        # A glob passes over a folder it may not read, and the spend comes out low.
+        os.listdir(folder)
     subagents = tuple(
         _read_transcript(
             file,
@@ -263,7 +260,7 @@ def _read_session(path: pathlib.Path) -> tuple[_Transcript, ...]:
             label=str(meta.get("description", "")),
             parent=str(meta.get("parentAgentId", "")).removeprefix("agent-"),
         )
-        for file in sorted((path.with_suffix("") / "subagents").glob("agent-*.jsonl"))
+        for file in sorted(folder.glob("agent-*.jsonl"))
         for meta in (_read_meta(file.with_suffix(".meta.json")),)
     )
     return (_read_transcript(path, agent="", label=_SESSION, parent=""), *subagents)
@@ -309,6 +306,18 @@ def _read_transcript(
     )
 
 
+def _strip_model(model: str) -> str:
+    """Return a model's ID as the price table has it, whichever cloud served it.
+
+    Bedrock puts a region and a maker before the ID, or a whole address, and a version
+    after it; Google Cloud joins the date with ``@``; ``[1m]`` can end any of them.
+
+    :param model: The model as a transcript names it.
+    :returns: Its bare ID, or the name as it stands where it holds none.
+    """
+    return re.sub(r"^.*\banthropic\.|([-@]\d{8})?(-v\d+(:\d+)?)?(\[\w+\])?$", "", model)
+
+
 def _total_stage(
     transcripts: collections.abc.Sequence[_Transcript],
     *,
@@ -320,7 +329,7 @@ def _total_stage(
 
     :param transcripts: The stage's subagent and every subagent beneath it.
     :param label: The stage's name.
-    :param prices: List prices per million tokens by model family.
+    :param prices: List prices per million tokens by model.
     :param session: The session's id.
     :returns: The stage's rows, ``agents`` counting the subagents that ran on
         each row's model, so the column sums across rows.
@@ -366,27 +375,26 @@ def check_limit(
     rows: collections.abc.Sequence[collections.abc.Mapping[str, str]],
     *,
     limit: decimal.Decimal,
-) -> tuple[str, bool]:
-    """Return the line that reports spend against a limit, and whether it is reached.
-
-    A row with no dollars ran on a model with no list price, so the line names
-    that model and the spend is a floor.
+) -> tuple[str, int]:
+    """Return the line that reports spend against a limit, and its exit code.
 
     :param rows: The ledger rows of every stage counted against the limit.
     :param limit: The spending limit, in list-price dollars.
-    :returns: The line to print, and True once the spend equals or passes the limit.
+    :returns: The line, and 1 once the known spend equals or passes the limit, 3
+        where a model with no price leaves it unknown whether it did, else 0.
     """
     spent = sum(
         (decimal.Decimal(row["dollars"]) for row in rows if row["dollars"]),
         decimal.Decimal(0),
     )
-    unpriced = sorted({row["model"] for row in rows if not row["dollars"]})
-    reached = spent >= limit
-    state = "limit reached" if reached else "within the limit"
-    line = f"{state}: spent ${spent:.2f} of ${limit:.2f}"
+    unpriced = ", ".join(sorted({row["model"] for row in rows if not row["dollars"]}))
+    against = f"spent ${spent:.2f} of ${limit:.2f}"
+    missing = f", not counting {unpriced} (no list price)" if unpriced else ""
+    if spent >= limit:
+        return f"limit reached: {against}{missing}", _REACHED
     if unpriced:
-        line += f", not counting {', '.join(unpriced)} (no list price)"
-    return line, reached
+        return f"unknown, not passed: {against}{missing}", _UNKNOWN
+    return f"within the limit: {against}", _WITHIN
 
 
 def main() -> None:
@@ -408,7 +416,8 @@ def main() -> None:
         "--limit",
         type=decimal.Decimal,
         help="dollars: print the session's spend against it; exit 0 within it, "
-        "1 once reached, 3 where no transcript is found",
+        "1 once reached, 3 where the spend is unknown: no transcript, or a model "
+        "with no price",
     )
     parser.add_argument(
         "--no-header",
@@ -420,22 +429,26 @@ def main() -> None:
     )
     arguments = parser.parse_args()
     config = os.environ.get("CLAUDE_CONFIG_DIR") or pathlib.Path.home() / ".claude"
-    path = arguments.transcript or _find_transcript(
-        pathlib.Path.cwd(),
-        projects=pathlib.Path(config) / "projects",
-        session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
-    )
-    if path is None or not path.is_file():
-        _fail(f"no transcript found: {path or 'this session, or this directory'}")
-    print(f"read {path}", file=sys.stderr)
-    agent = "" if arguments.limit is not None else arguments.agent
-    rows = total_session(path, agent=agent, stage=arguments.stage)
+    try:
+        path = arguments.transcript or _find_transcript(
+            pathlib.Path.cwd(),
+            projects=pathlib.Path(config) / "projects",
+            session=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
+        )
+        if path is None or not path.is_file():
+            _fail(f"no transcript found: {path or 'this session, or this directory'}")
+        print(f"read {path}", file=sys.stderr)
+        agent = "" if arguments.limit is not None else arguments.agent
+        rows = total_session(path, agent=agent, stage=arguments.stage)
+    except PermissionError as refused:
+        # Uncaught it exits 1, which says that the limit is reached.
+        _fail(f"the transcripts cannot be read: {refused}")
     if not rows:
         _fail(f"nothing to total for agent {agent!r} in {path}")
     if arguments.limit is not None:
-        line, reached = check_limit(rows, limit=arguments.limit)
+        line, code = check_limit(rows, limit=arguments.limit)
         print(line)
-        raise SystemExit(1 if reached else 0)
+        raise SystemExit(code)
     writer = csv.DictWriter[str](sys.stdout, fieldnames=_COLUMNS, lineterminator="\n")
     if not arguments.no_header:
         writer.writeheader()
@@ -465,13 +478,14 @@ def total_session(
             wanted: [
                 t
                 for t in transcripts
-                if _is_under(t.agent, ancestor=wanted, parents=parents)
+                if wanted in _list_lineage(t.agent, parents=parents)
             ]
         }
     else:
         stages = collections.defaultdict(list)
         for transcript in transcripts:
-            stages[_find_root(transcript.agent, parents=parents)].append(transcript)
+            root = _list_lineage(transcript.agent, parents=parents)[-1]
+            stages[root].append(transcript)
     rows = [
         row
         for root, members in stages.items()

@@ -16,15 +16,22 @@
           {
             "type": "command",
             "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/where-it-stands.sh\"",
+            "timeout": 10
           }
         ]
-      },
+      }
+    ],
+    "Stop": [
       {
-        "matcher": "compact",
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/after-compact.md\""
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/unreviewed.sh\"",
+            "timeout": 10
           }
         ]
       }
@@ -36,6 +43,16 @@
           {
             "type": "command",
             "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "^manage-project:(evaluator|reviewer|plan-checker)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/asked-for.sh\"",
+            "timeout": 10
           }
         ]
       }
