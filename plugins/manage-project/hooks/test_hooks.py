@@ -197,6 +197,23 @@ def test_when_only_the_finish_is_open_then_reminded(session: _Session) -> None:
     assert session.stop() != ""
 
 
+def test_when_the_plan_ticked_last_lies_outside_the_folder_then_reminded_of_it(
+    session: _Session,
+) -> None:
+    second = _start_second(session)
+    edit = _call("Edit", file_path=str(second))
+    session.transcript.write_text(f"{edit}\n{session.tick()}\n", encoding="utf-8")
+    assert "load it" in session.stop(cwd=str(second.parent))
+
+
+def test_when_the_plan_changed_last_is_still_open_then_silent(
+    session: _Session,
+) -> None:
+    second = _start_second(session)
+    _append(session.transcript, _call("Edit", file_path=str(second)))
+    assert not session.stop()
+
+
 def test_when_session_stops_again_then_silent(session: _Session) -> None:
     session.stop()
     assert session.stop() == ""
