@@ -20,9 +20,9 @@ find_here() {
 }
 
 # Print each PLAN.md the session works from, the likeliest first, or fail where there is none:
-# those it changed, the last changed first but for the one of its folder, each with what ties it to
-# the session after a tab. Most sessions start outside the project, and without python3 only that
-# last one is found.
+# those it changed, the last changed first, and the one of its folder, which leads where the
+# session changed it, each with what ties it to the session after a tab. Most sessions start
+# outside the project, and without python3 only the folder's is found.
 find_plans() {
   here=$(find_here)
   said=$(field transcript_path)

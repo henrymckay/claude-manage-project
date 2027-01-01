@@ -5,9 +5,10 @@ was seen: a change by a script of the session's own, or by the shell on a path w
 missed.
 
 Its arguments are the session's transcript and the plan of its folder, or "". That plan comes
-first where the session changed it, else last. It comes first too where the plan changed last went
-with its folder, as a worktree does once merged: the older ones no longer say what the session is
-about, so without it nothing is printed.
+first where the session changed it, else last, but a sample inside a project comes after that
+project's. It comes first too where the plan changed last went with its folder, as a worktree
+does once merged: the older ones no longer say what the session is about, so without it nothing
+is printed.
 
 A plan counts where the session's own record shows a tool writing it, or a shell command that
 writes and names it, with the file changed on disk since. One it only read may be a stranger's
@@ -114,11 +115,12 @@ def _main() -> None:
     if gone and not here:
         return
     own = [path for path in plans if here and os.path.samefile(path, here)]
-    lead = own or ([here] if gone else [])
-    rest = [path for path in plans if path not in lead]
+    lead = own[:1] or ([here] if gone else [])
+    rest = [path for path in plans if path not in own]
     if here and not lead:
         rest.append(here)
-    # A sample in a project's own folders never stands before the project's plan.
+    # A sample in a project's own folders never stands before the project's plan, unless the
+    # session sits with it and changed it.
     folders = {
         path: os.path.join(os.path.dirname(os.path.realpath(path)), "") for path in [*lead, *rest]
     }

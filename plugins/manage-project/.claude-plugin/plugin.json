@@ -1,7 +1,7 @@
 {
   "name": "manage-project",
   "description": "Take a job, code or not, from a loose conversation to finished work with proof that it is right: plan it in one PLAN.md, build it milestone by milestone, have it read by an agent that did not make it, keep it running and take it down, going on alone where the user leaves, with private data, credentials and money kept safe and the git and writing conventions any repository needs.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": {
     "name": "claude contributors"
   },
