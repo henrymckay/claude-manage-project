@@ -250,7 +250,7 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 
 `Next`, in order:
 
-1. The pull request, then the owner's full view with every *(proposed)* decision, then their word on the merge and on one change to D274: where the session has changed the plan of the folder it sits in, quote that one and name the later one.
+1. Pull request 26 is open; the owner's full view with every *(proposed)* decision, then their word on the merge and on one change to D274: where the session has changed the plan of the folder it sits in, quote that one and name the later one.
 2. After the merge: the one line in `claude`'s list, the install, the issues, the branches `feat/0.4` and `test/0.4` with the worktree `claude-manage-project-tests`, the memory note, and last the closing commit that ticks M11.
 3. Real use, starting with a coding plugin; then the count above.
 
