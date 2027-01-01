@@ -45,7 +45,7 @@ Open the problem up, then bring it down to the few separate things the work must
 1. **Gather every statement of intent** the user made, and add what the goal needs that nobody said, marked as an assumption so that the Brief stays theirs.
    Where a brainstorming or design skill has already run, its framing and choices start the draft, cited as their source, and only the gaps go through these steps.
 2. **Find the want behind each, and join those that share one.**
-   Two overlap where neither can be met or broken alone, so that whatever proves one proves the other.
+   Two overlap where neither can be met or broken alone, so that whatever proves one proves the other; a part that two share goes to one of them.
 3. **Keep the fewest that stand apart and together leave nothing out**, each one want, numbered, in the user's words where those carry it, a detail under the one it refines.
    A requirement says what, and a vague word in it (fast, secure, robust) gets a measure or a question, or the build picks one of two readings; a how the user insisted on stays a requirement, and one they only floated becomes a decision.
 4. **Check the set both ways, clause by clause, against the user's own words and never a summary of them**, which once lost a clause from 13 of 19 signed requirements: every statement has landed in one requirement, and every requirement comes from a statement or a marked assumption.
@@ -92,14 +92,14 @@ Take them from the requirements, never from what is easy to score: one rebuild s
 
 1. **List how each requirement would most likely fail**, those of the thing being changed as well as of the project around it, and which failure would hurt most.
 2. **Give every requirement a check that would catch its failure**, and each check the requirements it covers, as many as it can: a requirement with no check and a check with no requirement are both findings.
-   No two checks overlap, as no two requirements do: where one catches everything a second would, at no higher cost, merge the two or drop the second.
+   No two checks overlap, as no two requirements do: where one catches everything a second would, at no higher cost, merge the two or drop the second, and leave a part that both would catch to the cheaper.
 3. **Take the cheapest kind that would show it**: a command and its expected output before a test (one `write-tests` would accept), a test before a real run, a real run before a judge.
    Run the cheap ones first, stop once the answer is clear, and spend a dear one only on what they passed.
-   Before building a dear one, try its rough idea once, by hand, on the incumbent (see Find the simplest design) or, where there is none or it only guards against harm, on bad work.
-   Where that passes, or good work and bad come out alike, drop it, whatever it has cost.
+   Before building a dear one, try its rough idea by hand on the incumbent (see Find the simplest design) or, where there is none or it only guards against harm, on bad work: once, or a few times where results vary from run to run, as with a person, a model or an agent.
    Three large tests were built and reviewed before any was tried on the incumbent, which then passed 90 to 100% of each.
-4. **Show each check failing before its pass counts**, on a version broken the way the failure would break it, most cheaply by running it before the work exists: one that passes both ways proves nothing.
-   - **One the incumbent already passes proves no gain**: at most it guards against harm, and it stays only where it is cheap beside that harm.
+4. **Show each check failing before its pass counts**, on a version broken the way the failure would break it, most cheaply by running it before the work exists: one that passes both ways proves nothing and goes, rough or built, whatever it has cost.
+   - **One the incumbent already passes proves no gain**: it goes too, unless it guards against harm and is cheap beside that harm.
+     Its requirement then needs a harder check or, where the incumbent passes that as well, has nothing to gain, and the work shrinks as Find the simplest design says.
    - **One that gives itself away proves nothing either**: where a test hands a person, a model or an agent a task to see what they do unprompted, neither the request nor any file they are given says what it looks for.
 
 Where speed or memory matters, the budget is a requirement with a timed check; where it plainly does not, a decision says so.

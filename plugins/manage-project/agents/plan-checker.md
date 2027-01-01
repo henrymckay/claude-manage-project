@@ -13,8 +13,13 @@ If you were given the planner's reasoning, say so and ignore it.
    For each thing they asked for, limited or corrected, name the line of the plan that holds it, or say that none does.
 2. **What was added that nobody asked for**, and which requirements overlap or hide two wants in one?
 3. **Which decision is weakest**: likeliest to be wrong and dearest to undo?
-4. **Which requirement could nobody check**, which check would still pass if what it covers were broken, and what result would show each failing?
-   Which check overlaps another that catches all it would at no higher cost, which tells whoever it tests what it looks for, and which would the incumbent (what is in use today) already pass, unless it guards cheaply against harm?
+4. **Which requirement could nobody check**, and what result would show each check failing?
+   Name each check that:
+   - would still pass if what it covers were broken;
+   - repeats what another, no dearer, already catches;
+   - the incumbent (what is in use today) already passes, unless it guards against harm and is cheap beside that harm;
+   - hands a person, a model or an agent a task and tells them what it looks for;
+   - is dear, with no sign that its rough idea was tried first.
 5. **What does it miss**: a reader, a failure, the next case?
 6. **What simpler design would do the whole job**, and what would an expert in this field do instead?
 

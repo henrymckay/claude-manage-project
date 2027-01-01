@@ -25,6 +25,7 @@ Settle this first, since it decides what the build can reach and how the user se
 2. **Invoke each skill its files fall under**, with any its brief names.
    In a new session or after a compaction do both steps again, this skill included.
 3. **Write its checks first, as failing tests**, one for each Verification line it covers, as `write-tests` says: one written after the code tends to assert what the code does, not what was asked.
+   One that hands a person, a model or an agent a task never tells them what it looks for (`plan-project`, Choose the checks).
 4. **At the first milestone, give each house rule a tool can check to the project's own hooks or CI**, over a line somebody has to remember.
 
 **Build only what its requirements need**, delight being one where the user asked for it: structure for a later milestone, or for anything in Not yet, waits, and a seam later work will need goes under Ideas.
