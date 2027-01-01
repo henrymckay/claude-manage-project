@@ -246,13 +246,9 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 - [x] **M8 The cases** — R2, R8, R10 to R12; done when each new case has been played on 0.3.0 and is kept or dropped.
 - [x] **M9 The text** — R1 to R15; done when D270 to D280 are written, simplified and hold in the maps, the hooks' tests pass and the checker is clean.
 - [x] **M10 The proof** — R1 to R15; done when every line of Verification but the last two has its result.
-- [ ] **M11 The finish** — R10, R12, R14; done when it is reviewed and cleared up, the acceptance run has passed, the owner has seen the full view and decided, it is merged and installed, and the nine issues are closed or kept open with a reason.
+- [x] **M11 The finish** — R10, R12, R14; done when it is reviewed and cleared up, the acceptance run has passed, the owner has seen the full view and decided, it is merged and installed, and the nine issues are closed or kept open with a reason.
 
-`Next`, in order:
-
-1. The merge of pull request 26 and its tag, which the owner approved on 2027-01-01 with every decision then proposed.
-2. After the merge: the one line in `claude`'s list, the install, the issues, the branches `feat/0.4` and `test/0.4` with the worktree `claude-manage-project-tests`, the memory note, and last the closing commit that ticks M11.
-3. Real use, starting with a coding plugin; then the count above.
+`Next`: real use, starting with a coding plugin; then the count above.
 
 ## Open
 
