@@ -8,7 +8,7 @@ description: >-
 
 Keeps data, credentials and money safe, in what is built and while Claude works.
 **What a project's data and credentials may reach is decided in the plan, before anything is built**, and checked again as Review it says.
-This skill sets the class, and each choice of a host, a store or a message's channel follows from it, never by assuming a public repository, or private data follows a default built for public data.
+This skill sets the class, and the choice of each host, store or message channel follows from it: one made by assuming a public repository gives private data a default built for public data.
 
 Wrong: the plan says nothing of the bank statements, so the import job commits them and the dashboard goes to a public host.
 Right: the plan marks them private, the repository is private, the data stays on the machine and an access-controlled host, and the plan records the one derived figure the owner chose to publish.

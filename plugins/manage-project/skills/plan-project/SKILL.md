@@ -66,23 +66,15 @@ The exception is a request for delight or discovery ("something I'd enjoy"): exp
 - **Elegant is the simplest design that does the whole job**: for each layer, type and option the Design says what that was asked for would be lost without it, and one with no answer goes.
 - **Impressive is what the user opens first being as good as the best of its kind**: the Interface names that best for each surface, from the strongest tools found, and the milestones reach it unless the user lowers the bar.
 
-**Before settling how to do something, look for an answer already given (a precedent), in this order, and cite the one that settled it**, never taste:
-
-1. a signed decision in this plan;
-2. what the platform, language or tool in use does out of the box;
-3. how comparable tools and projects solve it;
-4. a skill's default and its reason, as of its date: something better that has since arrived overrides it;
-5. a signed decision in a neighbouring project's `PLAN.md`;
-6. the principles these picks share (`references/settle-a-choice.md`), last, being least certain.
+**Before settling how to do something, look for an answer already given (a precedent), in the order `references/settle-a-choice.md` gives, and cite the one that settled it**, never taste.
+Read there too how a name, a key or a seam is held open for a second case, since a design that writes one currency, user, period, source or language into its names and keys is redone whole when the first one changes.
 
 **Compare two or three options for each structural choice**, or a weaker route goes unseen.
-Read that reference too where a name, a key or a seam may have to hold a second case.
 
 - **Before building anything meant to beat the incumbent** (the project, tool or way of working in use today), **try the incumbent on a rough version of the job**, for minutes, not days.
   Where it does well enough, say so and stop or shrink the work, asking first where the user ordered it; how it falls short is what to build and check.
   What was spent is no reason to keep what the trial shows unneeded.
-- **Building our own needs a named reason that 2 and 3 cannot meet**, written in the decision: home-made guard scripts stood through three reviews before the vendor's own replaced them.
-- **Shape for the general case**, since a design that writes one currency, user, period, source or language into its names and keys is redone whole when the first one changes.
+- **Building our own needs a named reason that neither the platform as it comes nor a comparable tool can meet**, written in the decision: home-made guard scripts stood through three reviews before the vendor's own replaced them.
 - **Build only the case asked for**: a dependency, layer, service or paid tier no requirement needs yet, a second implementation, a lookup of rates nobody supplies, a setting, a screen control or a test for a value no input carries waits in Not yet.
   Judge the need from the inputs' size and frequency; the cheaper option holds until a measured case earns the dearer.
 

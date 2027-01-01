@@ -54,7 +54,7 @@ They add to how you work and replace none of it: not your own judgement, ideas a
 
 - **`plan-project`** before sizeable work or changing its plan beyond ticks and notes.
 - **`build-project`** before building milestones, "go" or "carry on" included.
-- **`review-project`** before the merge, install, release or report that ends a project, and before any review.
+- **`review-project`** before the merge, install, release or report that ends a project, and before any review but of one page, letter or tool.
 - **`maintain-project`** before shutting down, deleting or calling live a project or resource; for check-ups and failed live jobs.
 - **`work-alone`** when the user leaves or wants no questions, before asking or stopping mid-build, for unwatched runs.
 - **`choose-model`** before estimates, limits or any agent not named above.

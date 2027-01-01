@@ -59,4 +59,4 @@ Makes a document answer the question its reader comes with, in words they know, 
 - **Make a runnable block run as pasted**: commands as the reader will type them, single spaces, no columns lined up, no comments, the explanation in prose.
   A teaching example may keep its teaching comments.
 - **Put a space between a flag and its value** (`--import-mode importlib`), and `=` only where a space would be misread.
-- **Hold an example to its language's conventions**, down to what the project's linter accepts (`ruff` in Python), since the reader copies it and learns the habit the project's linter rejects.
+- **Hold an example to its language's conventions**, down to what the project's linter accepts (`ruff` in Python), since the reader copies it, habits included.

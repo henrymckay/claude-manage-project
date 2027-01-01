@@ -585,6 +585,14 @@ def test_when_command_failed_then_told_only_where_the_merge_had_passed(
     assert (told != "") == speaks
 
 
+def test_when_command_moves_on_after_the_merge_then_told_of_the_plan_merged(
+    session: _Session,
+) -> None:
+    _start_repository(session)
+    top = session.plan.parent
+    assert "milestones ticked" in _merge(session, f"cd {top} && gh pr merge 5 && cd /")
+
+
 def test_when_main_merged_into_a_branch_then_silent(session: _Session) -> None:
     _start_repository(session, branch="feat/x")
     assert _merge(session, "git merge main") == ""

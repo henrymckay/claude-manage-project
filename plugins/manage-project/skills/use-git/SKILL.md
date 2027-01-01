@@ -14,6 +14,7 @@ Where the `commit-commands` plugin runs the commit, push or pull request, it fol
 
 - **Work on a branch off `main` and merge by pull request**, squashed or not as the repository does.
 - **Commit straight to `main` only where its `PLAN.md` records that decision**, as for a solo repository with nothing to merge or a scheduled job's data commits.
+  The one other case is the closing commit that ticks a box only the merge could prove (`plan-project`'s `references/skeleton.md`, Fill in the parts).
 - **A new repository's first commit goes on `main`**, since there is nothing to branch from: `PLAN.md` where the project is planned, whose first milestone's scaffold then has its own branch like any other.
 
 ## Commit
@@ -43,16 +44,16 @@ gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'
 
 ## Merge
 
+**Before the merge that ends a planned project, load `review-project`**, whatever yes you have.
+
 **A merge is done once nothing it made stale is left**, after every merge and not only at a project's end, or the branches pile up: one repository was found with about forty.
 
 - **Once the host shows the branch merged, remove its worktree, then the local branch** by git's safe delete (`git branch -d`), **then the host's copy**.
   After a squash the safe delete refuses: check first that the branch's last commit is the one the host merged (`gh pr view <n> --json state,headRefOid` on GitHub), then use `-D`.
-- **Correct what still speaks of the work as open**: the plan's box, the README, and the memory note that says where the project stands.
+- **Correct what still speaks of the work as open**: the plan's box and the README on the branch, before the merge; after it, the memory note that says where the project stands.
 - **Only a branch or worktree that Claude made goes.**
-  List any other merged one, one not merged, with what it holds, and, in a cloud session, which cannot delete the host's copy, that too.
+  List the rest: a merged one that is not Claude's, an unmerged one with what it holds and, from a cloud session, which cannot delete it, the host's copy.
 - **In the user's own repository, suggest once the host's setting that deletes a merged branch** ("Automatically delete head branches" on GitHub), since a setting does not forget; turning it on is theirs.
-
-**The user's yes to a merge is not the end of a planned project**: `review-project` comes before the merge that ends one.
 
 ## Release
 

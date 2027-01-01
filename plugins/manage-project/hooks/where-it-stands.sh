@@ -12,8 +12,8 @@ plans=$(find_plans) || exit 0
 plan=$(printf '%s\n' "$plans" | head -n 1)
 # Name the session's other plans, so that the one quoted is not taken for the only one.
 others=$(printf '%s\n' "$plans" | sed 1d | while IFS= read -r other; do
-  all=$(grep -cE '^- \[[ xX]\] \*\*M[0-9]' "$other") || continue
-  echo "- Another plan of this session: $other ($(grep -cE '^- \[[xX]\] \*\*M[0-9]' "$other") of $all ticked)"
+  all=$(boxes "$other" | grep -c .) || continue
+  echo "- Another plan of this session: $other ($(boxes "$other" | grep -c '^- \[[xX]') of $all ticked)"
 done)
 review="; verification.csv holds no review"
 { reviewed "$plan" || [ ! -f "$(dirname "$plan")/verification.csv" ]; } && review=

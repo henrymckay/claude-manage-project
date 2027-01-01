@@ -14,7 +14,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/review-project/references/evaluate.md` first.
 
 **Score it by the installed skill for how a page looks and reads**, where your list of skills has one.
 Where the plan names the best of its kind, set this one beside it.
-With none, score these:
+With no such skill, score these:
 
 - what the person came for is on the first screen and agrees with its data;
 - it reads at phone width, in light and dark;

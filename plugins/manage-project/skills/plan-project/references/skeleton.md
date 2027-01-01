@@ -111,14 +111,10 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 ## Fill in the parts
 
 **Write what is decided as fact**, since a "could" in the Design gets built as either.
-Draft each part with the installed skill that covers it, where there is one, and point there rather than restate it:
+Draft each part with the installed skill that covers it, where there is one (code style, tables and stores, entry points, a screen's look and wording, messages to the user), and point there rather than restate it.
 
-- **Inputs and Outputs**: the class of each, and where it may go, from `secure-project`, loaded before the first of them where any data is not public.
-- **Data flow**: its layers, the boundary where it does IO and its style; each table's grain, layer, load, freshness and contract, settled before a store is picked; and a query other projects read a table by.
-- **Interface**: its entry point, its look, wording and bar, and any message to the user.
-
-The rest:
-
+- **Inputs and Outputs** take the class of each, and where it may go, from `secure-project`, loaded before the first of them where any data is not public.
+- **Data flow** settles each table's grain, layer, load, freshness and contract before a store is picked, and names any query other projects read a table by.
 - **Requirements of a project that makes or governs other things** (a generator, a template, a style guide, a library of instructions) stand in two groups, what each thing it makes is like and how the project itself works, since "each should be short" reads as a want about the project in hand.
   A project that is itself one of those things keeps the first group too, as separate work with its own check, never in one list of gaps with the rest.
   A rule the user gives while one thing is being made is asked about, or marked as an assumption, where it may hold for all.

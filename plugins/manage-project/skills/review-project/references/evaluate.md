@@ -37,7 +37,7 @@ PLAYWRIGHT_BROWSERS_PATH=.browsers uv run --with playwright python -m playwright
 
 - **Speed**: time a control with `performance.now()` from the click until `data-ready` returns to `1`, five times on the real data, and report the median; on a busy machine run a miss again before failing it.
 - **Focus**: press Tab through the first screen and screenshot each stop, which shows a focus ring or its absence.
-- **Contrast**: the design system's own colours pass by construction, so check only one the build added, against the surface it sits on.
+- **Contrast**: check each text colour against the surface it sits on, or only those the build added where its design system's own were already checked.
 - **Empty, stale and failed states**: force each where you can, by pointing the app at an empty or missing file in a scratch copy of the store, or by passing the staleness threshold with a stubbed clock.
 
 ## Judge another surface

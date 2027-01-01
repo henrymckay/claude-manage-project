@@ -25,6 +25,11 @@ _MERGE = re.compile(
 _BOX = re.compile(r"^- \[([ xX])\] \*\*M\d", re.MULTILINE)
 
 
+def _hide(found: re.Match[str]) -> str:
+    """Return as many letters as a text has, so that what stands after it keeps its place."""
+    return "x" * len(found[0])
+
+
 def _ask_git(folder: str, *words: str) -> str:
     """Return what a git command prints in a folder, or nothing where it fails."""
     ran = subprocess.run(
@@ -35,14 +40,14 @@ def _ask_git(folder: str, *words: str) -> str:
 
 def _find_merged(command: str, *, failed: bool, start: str) -> str | None:
     """Return the folder a command merged in, or nothing where it merged nothing."""
-    bare = _QUOTED.sub("''", _HEREDOC.sub("", command))
+    bare = _QUOTED.sub(_hide, _HEREDOC.sub(_hide, command))
     merges = list(_MERGE.finditer(bare))
     if not merges:
         return None
     last = merges[-1]
     if failed and not re.search(r"[;&|\n]\s*\S", bare[last.end() :]):
         return None
-    folder = changed_plans.folder_at(command, start=start)
+    folder = changed_plans.folder_at(command, start=start, before=last.start())
     folder = os.path.join(folder, os.path.expanduser(last["folder"] or ""))
     if last["host"]:
         return folder
@@ -68,9 +73,9 @@ def _say(folder: str) -> str:
     if boxes:
         done = len(boxes) - boxes.count(" ")
         said += (
-            f" The plan has {done} of {len(boxes)} milestones ticked. Where this merge was its"
-            " last work, the project is not finished yet: load `review-project` before you call"
-            " it merged, installed or done."
+            f" The plan has {done} of {len(boxes)} milestones ticked. Where this merge ends the"
+            " project, `review-project`, Finish a whole project, comes before you call it merged,"
+            " installed or done: load it, unless this session has already been through it."
         )
     return said
 

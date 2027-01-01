@@ -23,7 +23,7 @@ Settle this first, since it decides what the build can reach and how the user se
 
 1. **Read** the plan's Brief and Open, the milestone's requirements and the sections they point at, and the last rows of `verification.csv`.
 2. **Invoke each skill its files fall under**, with any its brief names.
-   In a new session do both steps again, this skill included, and after a compaction whatever it did not bring back.
+   In a new session do both steps again, this skill included.
 3. **Write its checks first, as failing tests**, one for each Verification line it covers: one written after the code tends to assert what the code does, not what was asked.
    One that hands a person, a model or an agent a task never tells them what it looks for (`plan-project`, Choose the checks).
 4. **At the first milestone, give each house rule a tool can check to the project's own hooks or CI**, over a line somebody has to remember.
@@ -59,7 +59,7 @@ Calls that an earlier answer settled share one line, their count and IDs, each w
 ## Prove it before the tick
 
 **Tick a milestone only on evidence, run or read this session**, since a fault caught later is fixed through everything built on top.
-In a plugin's repository, what proves a skill is for an installed skill on making plugins to say.
+In a plugin's repository, an installed skill on making plugins says what proves a skill.
 
 - **Its done-when passes on real input**: run it and read the counts, not only the exit.
   Wrong: the suite is green, so M2 is ticked.
@@ -95,10 +95,10 @@ Decide which milestones these are from the plan, never the prompt; where the pla
 Four files at the project's root hold what the plan does not, the last three named under its title (in a project that is not the user's own, only if asked):
 
 - **`README.md`** — what this is, who it is for, how to set it up and use it, and where the plan and the records are; why it is built this way and what comes next stay in the plan.
-  Start it with the first version somebody can run, and change it in the commit that changes what its user does.
+  Start it with the first version somebody can run.
   One the project already has keeps its form.
 - **`DEPENDENCIES.md`** — everything outside the code the project depends on, what each account costs to run, and how each thing is removed.
-  Start it at the first milestone from the plan's Inputs and Runs on, and add each entry in the commit that first uses or creates the thing.
+  Start it at the first milestone from the plan's Inputs and Runs on.
 - **`costs.csv`** — what each stage of the build cost, a row per stage and model, committed by the session that started the stage's agents once they return (`choose-model`'s `references/costs.md`).
 - **`verification.csv`** — what each check of a Verification line showed, pass or not, whether a milestone, a review or the acceptance run made it.
 
@@ -118,6 +118,6 @@ Once the first slice of several runs, say what to open and carry on without wait
 
 ## Go to the finish
 
-**With every milestone but the last ticked, load `review-project` before anything else**: before the merge, install or release that ends the project, and before a reply calls it merged, installed or done.
-The last milestone is the finish, and has its own steps there; add it to a plan that lacks it.
+**Once every milestone but The finish is ticked, load `review-project` before anything else**: before the merge, install or release that ends the project, and before a reply calls it merged, installed or done.
+That milestone has its own steps there, and is added there to a plan that lacks it.
 What is skipped here stays undone, since nothing after it looks: the fresh review, the clear-up, the acceptance run, the open boxes.

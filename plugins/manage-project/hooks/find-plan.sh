@@ -24,6 +24,11 @@ find_plans() {
   printf '%s\n' "${plans:-$here}" | grep .
 }
 
+# Print the boxes of a plan's milestones, a line each, leaving out any in a quoted form.
+boxes() {
+  awk '/^```/ { code = !code } !code && /^- \[[ xX]\] \*\*M[0-9]/' "$1"
+}
+
 # Succeed where the records beside a plan show a review.
 reviewed() {
   grep -qE '(^|,)review[[:space:]]*(,|$)' "$(dirname "$1")/verification.csv" 2>/dev/null

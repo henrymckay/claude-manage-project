@@ -18,15 +18,15 @@ case "$session" in '' | *[!A-Za-z0-9_-]*) exit 0 ;; esac
 event '"stop_hook_active":true|"background_tasks":\[[^]]' && exit 0
 event '[Uu]nreviewed|[Nn]ot (been )?reviewed|[Nn]o review(er)?( (of|was|has|ran|yet)|[^ a-z])' && exit 0
 [ -f "$said" ] && recent 'PLAN\.md.*\[[xX]\]|\[[xX]\].*PLAN\.md' || exit 0
+recent '"subagent_type":"[^"]*(review|reader|evaluat)[^"]*"|"skill":"(code-review:)?(code-review|review)"' && exit 0
 plan=$(find_plans | head -n 1)
 [ -n "$plan" ] && ! reviewed "$plan" || exit 0
-grep -qE '^- \[[xX]\] \*\*M[0-9]' "$plan" || exit 0
-grep -E '^- \[ \] \*\*M[0-9]' "$plan" | grep -qvE 'M[0-9]+ (The )?[Ff]inish' && exit 0
-recent '"subagent_type":"[^"]*(review|reader|evaluat)[^"]*"|"skill":"(code-review:)?(code-review|review)"' && exit 0
+boxes "$plan" | grep -q '^- \[[xX]' || exit 0
+boxes "$plan" | grep '^- \[ ' | grep -qvE 'M[0-9]+ (The )?[Ff]inish' && exit 0
 
 # Making a link is atomic and fails on an existing name: one hook wins, once.
 [ -L "$base" ] && exit 0
 [ -d "$base" ] || (umask 077 && mkdir -p "$base") 2>/dev/null
 [ -O "$base" ] && ln -s said "$base/$session.unreviewed" 2>/dev/null || exit 0
 find "$base" -type l -mmin +10080 -exec rm -f {} + 2>/dev/null
-echo '{"hookSpecificOutput":{"hookEventName":"Stop","additionalContext":"Every milestone in the plan but any finish is ticked, and neither verification.csv nor this session shows a review by an agent that did not do the work. A project is finished by `review-project`: load it now, or open the report with the word unreviewed. Either way, end with the whole report again, complete by itself: a run nobody watches prints only its last message, so what the one before this said is lost. This note comes once a session."}}'
+echo '{"hookSpecificOutput":{"hookEventName":"Stop","additionalContext":"Every milestone in the plan but any finish is ticked, and neither verification.csv nor this session shows a review by an agent that did not do the work. A project is finished by `review-project`: load it, unless it is loaded, or open the report with the word unreviewed. Either way, end with the whole report again, complete by itself: a run nobody watches prints only its last message, so what the one before this said is lost. This note comes once a session."}}'
