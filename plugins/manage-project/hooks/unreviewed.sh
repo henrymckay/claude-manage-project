@@ -19,7 +19,7 @@ event '"stop_hook_active":true|"background_tasks":\[[^]]' && exit 0
 event '[Uu]nreviewed|[Nn]ot (been )?reviewed|[Nn]o review(er)?( (of|was|has|ran|yet)|[^ a-z])' && exit 0
 [ -f "$said" ] && recent 'PLAN\.md.*\[[xX]\]|\[[xX]\].*PLAN\.md' || exit 0
 recent '"subagent_type":"[^"]*(review|reader|evaluat)[^"]*"|"skill":"(code-review:)?(code-review|review)"' && exit 0
-plan=$(find_plans | head -n 1)
+plan=$(find_plans | head -n 1 | cut -f1)
 [ -n "$plan" ] && ! reviewed "$plan" || exit 0
 boxes "$plan" | grep -q '^- \[[xX]' || exit 0
 boxes "$plan" | grep '^- \[ ' | grep -qvE 'M[0-9]+ (The )?[Ff]inish\*\*' && exit 0

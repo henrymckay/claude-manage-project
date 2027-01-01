@@ -1,5 +1,6 @@
 # Sourced by the hooks beside it, each of which gets the event on standard input.
 input=$(tr -d '\n')
+tab=$(printf '\t')
 
 # Print one string of the event.
 field() {
@@ -19,16 +20,18 @@ find_here() {
 }
 
 # Print each PLAN.md the session works from, the likeliest first, or fail where there is none:
-# those it changed, the last changed first, with the one of its folder. Most sessions start
-# outside the project, and without python3 only that last one is found.
+# those it changed, the last changed first, with the one of its folder, each with what ties it to
+# the session after a tab. Most sessions start outside the project, and without python3 only that
+# last one is found.
 find_plans() {
   here=$(find_here)
   said=$(field transcript_path)
   plans=$([ -f "$said" ] && command -v python3 >/dev/null 2>&1 &&
-    python3 "$dir/changed_plans.py" "$said" "$here" 2>/dev/null) || plans=$here
+    python3 "$dir/changed_plans.py" "$said" "$here" 2>/dev/null) || plans=${here:+$here${tab}of this folder}
   # A one-page plan has no milestones, so it comes after any that has, or it would hide that one.
-  printf '%s\n' "$plans" | grep . | while IFS= read -r each; do
-    boxes "$each" | grep -q . && echo "0 $each" || echo "1 $each"
+  printf '%s\n' "$plans" | grep . | while IFS=$tab read -r each ties; do
+    boxes "$each" | grep -q . && rank=0 || rank=1
+    printf '%s %s\t%s\n' "$rank" "$each" "$ties"
   done | sort -s -k1,1 | cut -c3- | grep .
 }
 

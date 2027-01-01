@@ -136,7 +136,7 @@ Skills load by themselves at the moments their descriptions name.
 
 - **D201** The split across skills, agents and hooks is drawn afresh from the requirements, over keeping today's nine skills; the owner, 2026-12-31. Shutting a project down stays covered, whatever holds it.
 - **D202** Both old versions are sources and nothing in `main` disappears without a reason on the rule list, over trimming `main` or growing the compact draft.
-- **D203** *(proposed; replaces D159 and D40)* A test scores the finished result on made-up material, its plan, proof and records counted in, over short cases of a method, which could not tell the sides apart (42, 41 and 42 of 44); each is first tried roughly on the incumbent (D221), short cases run three times, and every run counts.
+- **D203** *(proposed; replaces D159 and D40)* A test scores a result the user would notice, on made-up material, its plan, proof and records counted in, over short cases of a method, which could not tell the sides apart (42, 41 and 42 of 44): whole projects for harm and cost, small cases built from a real lapse for a gain; each is first tried roughly on the incumbent (D221), small cases run three times, and every run counts.
 - **D211** Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage; a small or middle job loads no planning or review skill, its method standing in the start-up text (D155).
   In 34 of 157 moments where Claude let the owner down the rule was already loaded or just agreed.
 - **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
@@ -144,7 +144,7 @@ Skills load by themselves at the moments their descriptions name.
 - **D210** `claude`'s D2, D11, D12, D44 and D61 hold in this repository too: the no-reply identity, a README for people, memory only for what no plan holds, no owner's machine named, the owning account named only where an install needs it.
 - **D204** *(proposed)* The plugin alone is compared with plain Claude, over all the owner's plugins together, which would not show whose work a gain was.
 - **D13** A skill's default is a default: a signed decision overrides it, and Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision.
-- **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds (with D280).
+- **D149** superseded by D280.
 - **D156** *(proposed)* No third-party planning plugin; ideas are borrowed.
 - **D5** The project review stays general, since `develop-plugin`'s review builds on it.
 - **D32** The start-up text is printed by a hook, over a plugin `CLAUDE.md`.
@@ -153,8 +153,8 @@ Skills load by themselves at the moments their descriptions name.
 - **D63** *(delegated)* A description is under 500 characters and never past 1,000.
 - **D278** No text here names another plugin of the owner's or a skill of one, only the job, over names that broke with each rename and meant nothing to anyone with this plugin alone; the planner then looks for the skill that covers a job.
 - **D279** The general rules on using skills, after a compaction and in subagents have their one home in this plugin's start-up text (`develop-plugin`'s D233), over a copy in each plugin and a check that compared them; the owner's four other plugins drop theirs as each is rebuilt.
-- **D280** The plugin has a map of all its parts, a skill past 3,000 tokens has its budget in its map, and every description opens with the moment to load it, whole within 300 characters, since a crowded session shows no more.
-- **D282** *(proposed)* The start-up text lists no skills: without the list the right one loaded 51 times of 51, so it only cost each session 150 words.
+- **D280** The plugin has a map of all its parts and each skill one of its sections, what each adds and holds; a skill past 3,000 tokens has its budget in its map, and every description opens with the moment to load it, whole within 300 characters, since a crowded session shows no more.
+- **D282** *(proposed)* The start-up text lists no skills: without it, nine plugins on, the right one loaded 33 times of 33 and none where it should not in 18, so the list only cost each session 150 words; it comes back if a real session misses a skill.
 - **D164** A rule enters once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt.
 
 **What it holds Claude to**
@@ -166,11 +166,11 @@ Skills load by themselves at the moments their descriptions name.
 - **D272** What a merge makes stale goes with the merge, in `use-git`, over one clear-up at a project's end, which now only checks that none is left (issue 22).
 - **D273** After a compaction Claude is told what came back and what did not, over "invoke each skill again": the skills in use came back whole, and the one missed had never been loaded (issue 6; Claude Code's docs, skills page, 2027-01-01).
 - **D274** The plan quoted at a start is the one this session last changed, by a tool or by the shell, and any other it changed is named (issue 25); without `python3`, the one of the session's folder.
-  *(proposed)* The folder's own comes first where the last one changed went with its worktree, one with milestones before one without, and a project's before a sample inside it; the line says why it was picked.
+  *(proposed)* The folder's own comes first where the last one changed went with its worktree, one with milestones before one without, and a project's before a sample inside it, unless the session sits with that one; each line says what ties its plan to the session, and claims no more than the hook saw.
 - **D275** A project's README is one of its records, from the first version somebody can run; *(delegated)* a tool only its one user runs, with nothing to set up, has those lines in its one-page plan instead (issue 21).
 - **D276** Where a project makes or governs other things, its plan says of each requirement whether it is about what is made, how it is made or the project itself (issue 23).
 - **D277** *(narrows D35)* A question that blocks the work goes at once to the phone of a user who has left, by Claude Code's own notification where Remote Control is on, while the rest carries on, over a channel of our own or an open question, which holds the session (issue 3); every limit for nobody present still holds.
-  No standing grant in a fixed form: D138 leaves an unwatched run no outward step to grant.
+  No standing grant in a fixed form: the steps an unwatched run may take are those the user names before leaving (D163, D217).
 - **D14** Decisions reach the user with their alternatives, cost and source.
 - **D35** With no user present: answers assumed, decisions proposed, no outward action but returning the work as a branch.
 - **D46** An open question is settled from precedent, cited, and only what is irreversible, outward, costly, about security, a change to the brief or a design choice with no precedent goes to the user, with a costly requirement whose purpose is unclear.
@@ -186,7 +186,7 @@ Skills load by themselves at the moments their descriptions name.
 - **D80** Each irreversible step of a teardown is confirmed.
 - **D138** *(delegated)* The plugin carries no security machinery of its own: an unattended run is a cloud session on the project's repository alone, plugins from a reviewed commit, the default branch protected, its work returned as a branch and finished by CI and the owner's read of the diff; on the owner's machine it is only for low-risk public work or what D163 allows, under permission rules and the sandbox.
 - **D212** *(amends D138)* Hooks that speak: they print where a project's plan stands at a start and after a compaction, and hand the checking agents the user's own typed messages, read on the machine and sent nowhere, over rules Claude has to remember; none blocks, asks or changes a file.
-- **D213** One reminder a session, when a plan's last milestone is ticked and nothing shows a review by any agent named as a reader, over the rule alone; it asks for the whole report again, since an unwatched run prints only its last message, and is silent wherever it cannot tell.
+- **D213** One reminder a session, when a plan's last milestone, or the last before its finish, is ticked and nothing shows a review by any agent named as a reader, over the rule alone; it asks for the whole report again, since an unwatched run prints only its last message, and is silent wherever it cannot tell.
 - **D143** One thorough review by fresh agents at a build's end, and at a milestone only for money, a credential, private data leaving the machine or what cannot be undone.
 - **D144** Planning is done in the session, and plan mode is skipped with nobody present.
 - **D218** *(narrows D58, D143 and D155)* Finished work gets one fresh reader, once: the `evaluator` for a screen, else the `reviewer`; both only where it is deployed, scheduled, holds a credential or is too big for one. The session proves fixes and later changes itself, but for one new reader where a fix changed a result or touches money or safety (the owner, 2027-01-01), or a change adds a surface, a rule for figures or an audience. This over a reader at each milestone and fix, about half the extra cost over plain Claude.
@@ -225,7 +225,7 @@ The cases are private to whoever plays them; what follows is all an editor of th
 - **R15** — a fresh agent holds the old text against the new, rule by rule, and a second the new against R1 to R15 and the nine issues; then the outside review, on the strongest model.
 - **Issues 4 and 5** — no case, read only: 4 is met by `choose-model`, Pick the model and effort, and by the plan-checker as a call dear to undo; 5 by the start-up text, where a one-user app is a middle job whose one reader only the user waives, so that the small path its last test was to prove no longer exists.
 - **Acceptance** — installed in an empty set-up, alone: every skill, agent and hook is there and each hook runs; `claude plugin validate --strict` and `check_skill.py` are clean, and no other plugin of the owner's is named.
-- **Not checked** — a question answered from a phone, which needs the owner's; a compaction that comes by itself; a real deploy, a real unattended cloud run, private data and a real shutdown; another machine.
+- **Not checked** — a question answered from a phone, which needs the owner's; a compaction that comes by itself; a real deploy, a real unattended cloud run, private data and a real shutdown; another machine; three kept cases that rest on no changed line (`mums-flood-claim`, `check-a-claim-before-it-is-sent`, `shorten-without-losing-an-exception`); `evaluator` finding a design skill by itself (D278); a plan changed by a script of the session's own, which the hook cannot see; the review reminder in a repository whose records hold an earlier version's review, where it stays silent.
 - **Challenge** — 2027-01-01, `plan-checker` at very high effort, while the text was being drafted: D270 the weakest decision, three blocking findings and eleven more, each answered in the lines above and below; no case is scored on 0.4.0 before its result on 0.3.0 is in.
 
 **A new case counts** where 0.3.0 fails it at least two times in three and 0.4.0 passes three in three; one 0.3.0 passes is dropped, or kept as a cheap guard.
@@ -250,9 +250,9 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 
 `Next`, in order:
 
-1. The outside review on the final text, `develop-plugin`'s eight questions and the riskiest change, which is how `hooks/changed_plans.py` picks a plan; about $64 of the $80 is spent, so it gets at most $10.
-2. `costs.csv`, the pull request, then the owner's full view with every *(proposed)* decision, then their word on the merge.
-3. After the merge: the one line in `claude`'s list, the install, the issues, the branches `feat/0.4` and `test/0.4` with the worktree `claude-manage-project-tests`, and the memory note.
+1. A fresh read of what answers the outside review, which said to merge after three fixes, each made.
+2. `costs.csv`, the pull request, then the owner's full view with every *(proposed)* decision, then their word on the merge and on one change to D274: where the session has changed the plan of the folder it sits in, quote that one and name the later one.
+3. After the merge: the closing commit that ticks M11, the one line in `claude`'s list, the install, the issues, the branches `feat/0.4` and `test/0.4` with the worktree `claude-manage-project-tests`, and the memory note.
 4. Real use, starting with a coding plugin; then the count above.
 
 ## Open
@@ -272,3 +272,5 @@ The owner's review settles the decisions marked *(proposed)*.
 ### Ideas
 
 - **I1** The clean-up pass as a script that lists what the session created — reliable where a rule is forgotten, at the cost of a hook on every write.
+- **I2** A count of real use from the sessions' own records: merges that ended a project without `review-project` in view, git writes without `use-git`, a step after a compaction with its skill missing — cheaper and surer than a count by hand, over 0.3.0's weeks and then 0.4.0's.
+- **I3** The review reminder telling this version's review from an earlier one's — it now stays silent in a repository that has ever recorded one.

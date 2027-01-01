@@ -1,5 +1,8 @@
 """Print each PLAN.md a Claude Code session changed, the last changed first, one a line.
 
+After a tab each line says what ties that plan to the session, in words that claim no more than
+was seen: a change made by a script of the session's own, say, leaves no trace here.
+
 Its arguments are the session's transcript and the plan of its folder, or "". That plan comes
 last, or first where the plan changed last went with its folder, as a worktree does once merged:
 the older ones no longer say what the session is about, so without it nothing is printed.
@@ -15,8 +18,10 @@ import datetime
 import json
 import os
 import re
+import signal
 import sys
-from typing import Any, Iterator
+from collections.abc import Iterator
+from typing import Any
 
 _CD = re.compile(r"""(?:^|[;&|(\n])\s*cd\s+(?:"([^"]+)"|'([^']+)'|([^\s;&|)]+))""")
 _SCRATCH = re.compile(r"/tmp/claude-\d+/")
@@ -57,8 +62,7 @@ def _list_calls(transcript: str) -> Iterator[tuple[dict[str, Any], dict[str, Any
 def _list_named(record: dict[str, Any], call: dict[str, Any]) -> Iterator[str]:
     given = call.get("input") or {}
     if call.get("name") in ("Edit", "Write"):
-        if os.path.basename(str(given.get("file_path"))) == "PLAN.md":
-            yield given["file_path"]
+        yield given["file_path"]
         return
     command = str(given.get("command")) if call.get("name") == "Bash" else ""
     if not _WRITES.search(command):
@@ -84,7 +88,9 @@ def list_changed(transcript: str) -> list[str]:
         try:
             sent = datetime.datetime.fromisoformat(record["timestamp"].replace("Z", "+00:00"))
             for path in _list_named(record, call):
-                if not os.path.isabs(path) or not path.isprintable() or _SCRATCH.search(path):
+                if os.path.basename(path) != "PLAN.md" or _SCRATCH.search(path):
+                    continue
+                if not os.path.isabs(path) or not path.isprintable():
                     continue
                 written = os.path.isfile(path) and os.path.getmtime(path) >= sent.timestamp()
                 # A path made out from a shell command may never have been there.
@@ -97,6 +103,8 @@ def list_changed(transcript: str) -> list[str]:
 
 
 def _main() -> None:
+    # The hook has ten seconds for all it prints; stopped here, it falls back on the folder's plan.
+    signal.alarm(4)
     transcript, here = sys.argv[1:]
     changed = list_changed(transcript)
     plans = [path for path in changed if os.path.isfile(path)]
@@ -104,11 +112,19 @@ def _main() -> None:
         plans = [here, *(path for path in plans if not os.path.samefile(path, here))] if here else []
     elif here and not any(os.path.samefile(here, path) for path in plans):
         plans.append(here)
-    # A sample in a project's own folders never stands before the project's plan.
+    mine = [bool(here) and os.path.samefile(path, here) for path in plans]
+    # A sample in a project's own folders never stands before the project's plan, unless the
+    # session sits with it: then it is a project inside another.
     folders = [os.path.join(os.path.dirname(os.path.realpath(path)), "") for path in plans]
-    below = [any(mine != top and mine.startswith(top) for top in folders) for mine in folders]
-    order = sorted(zip(below, range(len(plans)), plans))
-    print(*(path for _, _, path in order), sep="\n")
+    below = [any(at != top and at.startswith(top) for top in folders) for at in folders]
+    order = sorted(range(len(plans)), key=lambda each: below[each] and not mine[each])
+    for each in order:
+        ties = ["of this folder"] if mine[each] else []
+        if [plans[each]] == changed[:1]:
+            ties.append("last seen changed by this session")
+        elif plans[each] in changed:
+            ties.append("changed earlier by this session")
+        print(plans[each], ", ".join(ties), sep="\t")
 
 
 if __name__ == "__main__":
