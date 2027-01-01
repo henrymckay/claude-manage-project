@@ -4,7 +4,7 @@
 
 - **This GitHub repository** — public, free; the source, the `skill-feedback` issues and the check on each push; removed by archiving it.
 - **[`henrymckay/claude-marketplace`](https://github.com/henrymckay/claude-marketplace)** — the marketplace list this plugin is installed from, which pins it by commit; until 2027-01-01 the list was in `henrymckay/claude`.
-- **[`henrymckay/claude`](https://github.com/henrymckay/claude)** — the decisions made before this repository had its own `PLAN.md`.
+- **[`henrymckay/claude`](https://github.com/henrymckay/claude)** — history only: the commits, issues and superseded decisions from before 2026-12-31; nothing here needs it to work.
 
 No credential is held here.
 
