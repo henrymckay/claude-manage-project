@@ -1,13 +1,14 @@
 ---
 name: plan-project
 description: >-
-  Planning work too big for a one-page plan: what exists learned first, the fewest wants, the simplest design, hard checks, one batch of questions, one PLAN.md. Load it before the first file of a project that will be deployed, scheduled or served, hold a credential or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or changing its plan beyond ticks, choices and middle jobs — even for "build me an app" or "help me dispute this". Not for one user's page.
+  Planning work too big for a one-page plan: what exists learned first, fewest wants, simplest design, hard checks, one batch of questions. Load it before the first file of a project that will be deployed, scheduled or served, hold a credential or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or changing its PLAN.md beyond ticks, noted choices and a middle job's lines — even for "build me an app" or "help me dispute this". Not for one user's page.
 ---
 
 # Plan the project
 
 Turns a sizeable request into the few things wanted, the simplest design, the checks that prove it and one `PLAN.md`.
 A call left open is settled in the skill whose work meets it.
+A method plugin the user or the project names replaces this skill, `build-project` and `review-project`, and no other.
 
 ## Size it
 
