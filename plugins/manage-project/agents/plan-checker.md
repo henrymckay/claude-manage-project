@@ -14,6 +14,7 @@ If you were given the planner's reasoning, say so and ignore it.
 2. **What was added that nobody asked for**, and which requirements overlap or hide two wants in one?
 3. **Which decision is weakest**: likeliest to be wrong and dearest to undo?
 4. **Which requirement could nobody check**, which check would still pass if what it covers were broken, and what result would show each failing?
+   Which check overlaps another that catches all it would at no higher cost, which tells whoever it tests what it looks for, and which would the incumbent (what is in use today) already pass, unless it guards cheaply against harm?
 5. **What does it miss**: a reader, a failure, the next case?
 6. **What simpler design would do the whole job**, and what would an expert in this field do instead?
 
