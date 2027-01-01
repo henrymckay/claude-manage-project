@@ -1,7 +1,7 @@
 ---
 name: build-project
 description: >-
-  Load before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session or after a compaction: "build it", "go", "carry on". Not for a small or middle job. A thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the README and records kept, and the finish.
+  Load before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session, or after a compaction that dropped this: "build it", "go", "carry on". Not for a small or middle job. A thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the README and records kept, and the finish.
 ---
 
 # Build the project
@@ -9,7 +9,7 @@ description: >-
 Builds a planned project from its `PLAN.md`, one milestone at a time, unless the user or the project names a method plugin, which then takes this skill's place.
 **In a project this session did not build, read `plan-project`'s `references/take-over.md` before anything else**, "finish this" and "carry on" included: it says how deep to go, and what to do where there is no plan.
 Whether to stop or go on is `work-alone`'s, and the finished build `review-project`'s.
-Where no milestone covers a job, size it by the start-up list.
+Where no milestone covers a job, size it by the start-up text.
 A sizeable one comes back here once `plan-project` has planned it; a small or middle one, in a planned project too, takes none of these steps, and its choices go in the plan as that list says.
 
 ## Know where it runs
@@ -23,7 +23,7 @@ Settle this first, since it decides what the build can reach and how the user se
 
 1. **Read** the plan's Brief and Open, the milestone's requirements and the sections they point at, and the last rows of `verification.csv`.
 2. **Invoke each skill its files fall under**, with any its brief names.
-   In a new session do both steps again, this skill included.
+   In a new session do both steps again, this skill included; after a compaction, the first.
 3. **Write its checks first, as failing tests**, one for each Verification line it covers: one written after the code tends to assert what the code does, not what was asked.
    One that hands a person, a model or an agent a task never tells them what it looks for (`plan-project`, Choose the checks).
 4. **At the first milestone, give each house rule a tool can check to the project's own hooks or CI**, over a line somebody has to remember.

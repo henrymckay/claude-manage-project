@@ -2,7 +2,7 @@
 
 Decides whether a project is done: proof, one fresh review and its fixes, nothing left lying about, and a report that starts with what the user must decide.
 **It loads** before the merge, install, release or report that ends a planned project, and for any review or audit the user asks for.
-**Beside it:** a page, a letter or a tool needs one agent, `evaluator` for a screen and `reviewer` for the rest, which starts without this skill; finding a cause is the start-up list's; a live job's failure, upkeep and removal are `maintain-project`'s; a plugin's own review comes first, where an installed skill covers it.
+**Beside it:** a page, a letter or a tool needs one agent, `evaluator` for a screen and `reviewer` for the rest, which starts without this skill; finding a cause is the start-up text's; a live job's failure, upkeep and removal are `maintain-project`'s; a plugin's own review comes first, where an installed skill covers it.
 
 | Section | What it gets Claude to do | Not here, but in | Tests | Words, at most |
 |---|---|---|---|---|

@@ -43,7 +43,7 @@ Today's names, and what each is for, are at code.claude.com/docs/en/model-config
 - **Start every agent from the main session** (a judge, a cold read, fanned-out research, `/code-review` or another command that starts reviewers), judges of the same commit side by side, since an agent may have no Agent tool of its own.
   A brief says to return before a step that starts one, which the main session then runs.
 - **Pick the lightest kind of agent that fits**, a preset one by its scoped name (`manage-project:reviewer`): `references/pick-an-agent.md` has the kinds, and how a milestone goes to a `builder`.
-- **Write the brief for a capable stranger**, who sees none of the conversation: the goal; the limits, what it may not touch or spend; what was observed, with paths and the user's words verbatim; what to return; and by name each skill whose moment its files meet, from the start-up lists, the plan and each file's language and surface.
+- **Write the brief for a capable stranger**, who sees none of the conversation: the goal; the limits, what it may not touch or spend; what was observed, with paths and the user's words verbatim; what to return; and by name each skill whose moment its files meet, from the skills' descriptions, the plan and each file's language and surface.
   Leave out your theory of the answer, since an agent handed one tends to return it confirmed, and tell a general agent to do the work itself, or it hands the job on again.
 - **Wait for the result where the run allows it**, as a headless one does, and there never end a turn while an agent runs: what it has not finished is thrown away.
   An interactive session cannot wait: carry on with other work, or end the turn.

@@ -48,7 +48,8 @@ gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'
 
 **A merge is done once nothing it made stale is left**, after every merge and not only at a project's end, or the branches pile up: one repository was found with about forty.
 
-- **Once the host shows the branch merged, remove its worktree, then the local branch** by git's safe delete (`git branch -d`), **then the host's copy**.
+- **Once the branch shows as merged** (on the host or, without one, in `git branch --merged`), **remove its worktree, then the local branch** by git's safe delete (`git branch -d`), **then the host's copy**.
+  On GitHub `gh pr merge --delete-branch`, run inside the repository once the worktree is gone, does the last two with the merge.
   After a squash the safe delete refuses: check first that the branch's last commit is the one the host merged (`gh pr view <n> --json state,headRefOid` on GitHub), then use `-D`.
 - **Correct what still speaks of the work as open**: the plan's box and the README on the branch, before the merge; after it, the memory note that says where the project stands.
 - **Only a branch or worktree that Claude made goes.**

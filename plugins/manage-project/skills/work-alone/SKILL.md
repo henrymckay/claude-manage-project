@@ -12,8 +12,9 @@ The one home for going on without the user, there or gone: what stays theirs, wh
 
 - **No questions wanted** ("don't ask me anything"): the user is still there; ask nothing, and do what Go on says in its place.
 - **Away but within reach**: a user who has left a session that Remote Control shows on their phone, where what they type counts as typed here.
+  Every rule for nobody present holds for them too, but that a question can reach them (Go on).
   `PushNotification` reaches them, and its result says when it did not (code.claude.com/docs/en/remote-control.md, 2027-01-01).
-- **Nobody present**: a run nobody watches (headless, scheduled, or a cloud session left to itself), or a user who has said they are leaving and cannot be reached.
+- **Nobody present**: a run nobody watches (headless, scheduled, or a cloud session left to itself), or a user who has said they are leaving.
   A sign of the first is `$CLAUDE_CODE_SESSION_ATTENDED`, in Bash: 0 under `claude -p`, 1 in a session with a person (2.1.358, 2026-12-31; not in the docs, so not the only sign to go by).
 
 **What the user typed in this session is agreed, by its name and no wider**: a step they ordered ("open the pull request, then I'm off") is taken without asking again, before or after they go, and data they gave you is used as it is, never swapped for made-up data.
@@ -55,9 +56,9 @@ Never ask what a file, a command or a search can answer, for leave to do what wa
 
 A build that stops early writes under the plan's Open what is done, what stopped it and the step that resumes it, so that the next session carries on from the repository alone.
 
-**With the user away but within reach, put each question that blocks the work to them as it comes up, and carry on with what does not hang on it**: write it out in full, with the recommended answer, and send its one line by `PushNotification`.
+**With the user away but within reach, put each question that blocks the work to them as it comes up, and carry on with what does not hang on it**: write it out in full, with the recommended answer, and send its one line, with nothing private in it, by `PushNotification`.
 Never hold the session on it, as `AskUserQuestion` does until somebody answers.
-Settle every other question as with nobody present; one sent and not answered is no yes.
+All else goes as with nobody present, and so does the question once nothing else is left or the push did not reach them: build on the recommended answer, never past a step that needs their yes, since no answer is none.
 
 **With nobody present or no questions wanted, write the first two down and carry on instead of stopping**; every planning step is still done, except those that wait for the user:
 

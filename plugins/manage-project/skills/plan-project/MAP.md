@@ -2,13 +2,13 @@
 
 Turns a sizeable request into the few things that are wanted, the simplest design that gives them, the checks that prove them and one `PLAN.md`, with one batch of questions.
 **It loads** before the first file of a project that will be deployed, scheduled or served, hold a credential or outgrow one page or tool; before a claim, a dispute, an application, an event or a letter hard to take back; and before any change to such a plan beyond ticks, noted choices and a middle job's lines.
-**Beside it:** a small or middle job needs only the start-up list, which has the one-page `PLAN.md` of whatever is kept in use or passed on; building is `build-project`'s, going on once the answers are in is `work-alone`'s, and proving the result `review-project`'s.
+**Beside it:** a small or middle job needs only the start-up text, which has the one-page `PLAN.md` of whatever is kept in use or passed on; building is `build-project`'s, going on once the answers are in is `work-alone`'s, and proving the result `review-project`'s.
 
 | Section | What it gets Claude to do | Not here, but in | Tests | Words, at most |
 |---|---|---|---|---|
 | Description | Loads before the first file of sizeable work, and stays out of a page or tool for one person |  | `trigger-plan-project`, `stays-out-of-a-page-for-one` | — |
 | Plan the project (opening) | Know what this skill makes, and give way to a method plugin the user or the project names | building it: `build-project` | untested | 70 |
-| Size it | Settle a borderline job by a search, go back to the start-up list where it proves small or middle, learn a project this session did not build, and start a sizeable job in plan mode | the one-page plan: `hooks/context.md` | untested | 310 |
+| Size it | Settle a borderline job by a search, go back to the start-up text where it proves small or middle, learn a project this session did not build, and start a sizeable job in plan mode | the one-page plan: `hooks/context.md` | untested | 310 |
 | Learn the subject | Find the field's own terms, methods, sources, real input and wider setting, and say where Claude cannot check a rule | an outside skill or plugin: `references/find-a-plugin.md`; an existing project: `references/take-over.md` | untested | 270 |
 | Settle what is wanted | Bring everything the user said down to the fewest requirements that leave nothing out, no two of them overlapping, each about the project or about what it makes, and check them clause by clause against the user's own words | the form of a requirement, and the two groups of a project that makes other things: `references/skeleton.md` | untested | 480 |
 | Find the simplest design | Try what is in use today (the incumbent) before building something better, and keep only parts that something asked for would miss | where to look for an earlier answer, and how general to build: `references/settle-a-choice.md` | untested | 370 |

@@ -2,7 +2,7 @@
 
 Keeps data, credentials and money safe, in what is built and while Claude works.
 **It loads** before the first step toward a bank, a broker or another account, and before code that holds a key, serves something, sends private data off the machine or reads what others wrote; before acting on such text; before a payment, an order, a secret on screen, a settings change or a new plugin.
-**Beside it:** Private data that stays on its one user's machine needs only the start-up list's line, unless a `PLAN.md` has to give it a class; where data is stored or hosted is picked elsewhere, from the class set here; what an unwatched run is given is `work-alone`'s.
+**Beside it:** Private data that stays on its one user's machine needs only the start-up text's line, unless a `PLAN.md` has to give it a class; where data is stored or hosted is picked elsewhere, from the class set here; what an unwatched run is given is `work-alone`'s.
 
 | Section | What it gets Claude to do | Not here, but in | Tests | Words, at most |
 |---|---|---|---|---|

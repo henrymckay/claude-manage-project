@@ -47,7 +47,7 @@ Leave bugs and the security review to the session, any screen to its `evaluator`
 
 ## Check what is written down
 
-- **There is a README, or the lines at the top of a one-page plan that the start-up list takes in its place, and it matches the code and the plan**: run its commands as written, and check each claim about an outside tool against that tool's current docs.
+- **There is a README, or the lines at the top of a one-page plan that the start-up text takes in its place, and it matches the code and the plan**: run its commands as written, and check each claim about an outside tool against that tool's current docs.
   A section on something a decision removes, proposed or signed, is a finding even while the thing still exists.
 - **The project's `CLAUDE.md` is current**: no stale path or command, no default Claude follows anyway, nothing a skill contradicts.
 - **Judge both whole by `write-markdown`**, for length and order too.

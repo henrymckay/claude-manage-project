@@ -13,7 +13,7 @@ A method plugin the user or the project names replaces this skill, `build-projec
 ## Size it
 
 **Size every job before any work on it**, new project or old, code or not, by searching for what else relies on it, never by the prompt's word: one that calls it small or urgent shortens the plan, never the care it gets.
-The start-up list holds the whole method of a small and a middle job, the one-page `PLAN.md` included: one that proves to be either goes back there and reads no further.
+The start-up text holds the whole method of a small and a middle job, the one-page `PLAN.md` included: one that proves to be either goes back there and reads no further.
 What that list leaves out:
 
 - **Small** takes in a one-line bug though other code calls the function.
@@ -66,7 +66,7 @@ The exception is a request for delight or discovery ("something I'd enjoy"): exp
 - **Elegant is the simplest design that does the whole job**: for each layer, type and option the Design says what that was asked for would be lost without it, and one with no answer goes.
 - **Impressive is what the user opens first being as good as the best of its kind**: the Interface names that best for each surface, from the strongest tools found, and the milestones reach it unless the user lowers the bar.
 
-**Before settling how to do something, look for an answer already given (a precedent), in the order `references/settle-a-choice.md` gives, and cite the one that settled it**, never taste.
+**Read `references/settle-a-choice.md` before settling how to do something**: it gives the order in which to look for an answer already given (a precedent); cite the one that settled it, never taste.
 Read there too how a name, a key or a seam is held open for a second case, since a design that writes one currency, user, period, source or language into its names and keys is redone whole when the first one changes.
 
 **Compare two or three options for each structural choice**, or a weaker route goes unseen.

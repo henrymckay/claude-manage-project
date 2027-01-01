@@ -111,7 +111,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 ## Fill in the parts
 
 **Write what is decided as fact**, since a "could" in the Design gets built as either.
-Draft each part with the installed skill that covers it, where there is one (code style, tables and stores, entry points, a screen's look and wording, messages to the user), and point there rather than restate it.
+Draft each part with the installed skill that covers it, where there is one (code layers and style, tables and stores, entry points, a screen's look and wording, messages to the user, a host, a scheduled job), and point there rather than restate it.
 
 - **Inputs and Outputs** take the class of each, and where it may go, from `secure-project`, loaded before the first of them where any data is not public.
 - **Data flow** settles each table's grain, layer, load, freshness and contract before a store is picked, and names any query other projects read a table by.

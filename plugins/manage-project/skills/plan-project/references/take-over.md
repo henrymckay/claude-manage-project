@@ -8,7 +8,7 @@ For finishing, fixing, reviewing, extending, looking after or taking down a proj
    Read them first: they must send, spend and overwrite nothing.
 3. **Hold any plan against what is there**, since a plan is a claim: a ticked milestone whose check fails, things built that the plan lacks, a decision the code contradicts.
    Say what in it is stale, and correct that part before building on it.
-4. **Where there is no plan and you are to build on it, recover one from the project itself** (the start-up list's one-page `PLAN.md`, or a full one by `plan-project` where what is left is sizeable), each guess marked as an assumption, or the user's standing rules stay where only this session sees them.
+4. **Where there is no plan and you are to build on it, recover one from the project itself** (the start-up text's one-page `PLAN.md`, or a full one by `plan-project` where what is left is sizeable), each guess marked as an assumption, or the user's standing rules stay where only this session sees them.
 
 - **Work from its own plan, spec or roadmap as it is**, unless the user asks to convert it.
   To extend a project that has a `PLAN.md`, plan the new part alone, by the whole method, and add it there, a one-page plan that this outgrows first rewritten by `skeleton.md`.

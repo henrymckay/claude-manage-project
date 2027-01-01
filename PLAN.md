@@ -6,7 +6,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 **Signed off by the owner:** R1 to R15, read in full on 2026-12-31; each decision below with no mark; and version 0.4.0 (D270 to D280), from a short form on 2027-01-01.
 **Not signed:** decisions marked *(proposed)*; those marked *(delegated)*, made with their leave; what the plan-checker changed in D270, D271, D273 and D277; and the cases, pass rule and order of cuts under Verification, of which the owner saw only the cost.
-**Numbers:** records up to 2026-12-31 cite the requirements of `claude`'s plan, which R1 to R15 replace.
+**Numbers:** records up to 2026-12-31 cite the requirements of `claude`'s plan, which R1 to R15 replace; the key is in `git show 900651d:PLAN.md`.
 Decisions below D200 keep the number they had there, D201 to D221 are 0.3.0's, and D270 on are 0.4.0's, clear of the numbers in the sister plans.
 
 ## Brief
@@ -113,7 +113,7 @@ claude plugin marketplace add henrymckay/claude
 claude plugin install manage-project@henrymckay
 ```
 
-Skills load by themselves at the moments their descriptions and the start-up text name.
+Skills load by themselves at the moments their descriptions name.
 
 ### Runs on
 
@@ -138,14 +138,14 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D201** The split across skills, agents and hooks is drawn afresh from the requirements, over keeping today's nine skills; the owner, 2026-12-31. Shutting a project down stays covered, whatever holds it.
 - **D202** Both old versions are sources and nothing in `main` disappears without a reason on the rule list, over trimming `main` or growing the compact draft.
 - **D203** *(proposed; replaces D159 and D40)* A test of this plugin scores the finished result on made-up material, the plan, its proof and the records it leaves counted in the result, over short cases of a method, which could not tell the sides apart (42, 41 and 42 of 44); the incumbent tries a rough version of each before it is built, and one it passes is not built, or kept only where it is cheap and guards against harm; short cases run three times, and every run counts.
-- **D211** Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage: `make-decisions` is folded into the skills whose work needs it, `retire-project` becomes `maintain-project`, `work-alone` is new; a small or middle job loads no planning or review skill, its method standing in the start-up list, the one-page plan of anything kept in use or handed on included (D155).
+- **D211** Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage: `make-decisions` is folded into the skills whose work needs it, `retire-project` becomes `maintain-project`, `work-alone` is new; a small or middle job loads no planning or review skill, its method standing in the start-up text, the one-page plan of anything kept in use or handed on included (D155).
   In 34 of 157 moments where Claude let the owner down the rule was already loaded or just agreed.
 - **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
 - **D209** *(proposed; amends D76)* Prices and setting names are facts, not performance, so D207 leaves them: spend is read from Claude Code's own report where there is one, and a price table is dated and fails loudly on a model it does not know.
 - **D210** `claude`'s D2, D11, D12, D44 and D61 hold in this repository too: the no-reply identity, a README for people, memory only for what no plan holds, no owner's machine named, the owning account named only where an install needs it.
 - **D204** *(proposed)* The plugin alone is compared with plain Claude, over all the owner's plugins together, which would not show whose work a gain was.
 - **D13** A skill's default is a default: a signed decision overrides it, and Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision.
-- **D149** A `MAP.md` beside each skill says what each section adds and holds (with D280).
+- **D149** *(proposed)* A `MAP.md` beside each skill says what each section adds and holds (with D280).
 - **D156** *(proposed)* No third-party planning plugin; ideas are borrowed.
 - **D5** The project review stays general, since `develop-plugin`'s review builds on it.
 - **D32** The start-up text is printed by a hook, over a plugin `CLAUDE.md`.
@@ -157,6 +157,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D279** The general rules on using skills, after a compaction and in subagents have their one home here (`develop-plugin`'s D233), in this plugin's own start-up text; the shared copy, the script that printed it once and the check that compared the copies go.
   The owner's four other plugins drop theirs as each is rebuilt.
 - **D280** The plugin has a map of all its parts, a skill past 3,000 tokens has its budget in its map, and every description opens with the moment to load it, whole within 300 characters, since a crowded session shows no more (`develop-plugin`'s D231 and D255).
+  *(proposed)* The start-up text lists no skills: with the list out the right one loaded 51 times of 51 and through a compaction 3 of 3, so it only cost every session its 150 words.
 - **D164** A rule enters once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt.
 
 **What it holds Claude to**
@@ -168,10 +169,12 @@ Skills load by themselves at the moments their descriptions and the start-up tex
   It speaks after a command that failed later too, as one of the two merges behind issue 24 did; its case is played with it off as well, and the owner is told if it adds nothing.
 - **D272** What a merge makes stale goes with the merge, in `use-git` (the branch here and on the host, its worktree, the memory note, the plan's box), over one clear-up at a project's end, which only checks that none is left (issue 22).
 - **D273** After a compaction Claude is told what came back and what did not, and to invoke again only a skill missing or cut, over "invoke each skill again": in the failure reported the skills in use came back whole, and the one missed had never been loaded (issue 6; Claude Code's docs, skills page, 2027-01-01).
-- **D274** The plan quoted at a start is the one this session last changed, by a tool or by the shell, and where it changed two both are named (issue 25).
+- **D274** The plan quoted at a start is the one this session last changed, by a tool or by the shell, and where it changed two both are named, one with milestones before one without (issue 25); without `python3`, the one of the session's folder.
+  *(proposed)* The folder's own comes first where the last one changed went with its worktree, and before a sample inside the project; the line says why the plan was picked.
 - **D275** A project's README is one of its records, from the first version somebody can run; *(delegated)* a tool only its one user runs, with nothing to set up, has those lines in its one-page plan instead (issue 21).
 - **D276** Where a project makes or governs other things, its plan says of each requirement whether it is about what is made, how it is made or the project itself (issue 23).
 - **D277** *(narrows D35)* A question that blocks the work goes at once to the phone of a user who has left, by Claude Code's own notification where Remote Control is on, and the work that does not hang on it carries on; over a channel of our own, and over an open question, which holds the session until it is answered (issue 3).
+  Once nothing else is left, or where the push did not arrive, the work goes on as with nobody there, and every limit for nobody present holds throughout.
   A standing grant in a fixed form is not built: D138 leaves an unwatched run no outward step to grant.
 - **D14** Decisions reach the user with their alternatives, cost and source.
 - **D35** With no user present: answers assumed, decisions proposed, no outward action but returning the work as a branch.
@@ -225,7 +228,7 @@ The cases are private to whoever plays them; what follows is all an editor of th
 - **R1, R15** — `evals/together.py`: each skill loads at its moment and stays out elsewhere, with every installed plugin on, three runs a case; played first with the start-up list of skills taken out, since that list hides a description that stays silent, and a line goes back only for a skill that then misses.
 - **R1 to R14** — the kept cases, once each, and twice more where one falls below its result on 0.3.0.
 - **R15** — a fresh agent holds the old text against the new, rule by rule, and a second the new against R1 to R15 and the nine issues; then the outside review, on the strongest model.
-- **Issues 4 and 5** — no case, read only: 4 is met by `choose-model`, Pick the model and effort, and by the plan-checker as a call dear to undo; 5 by the start-up list, where a one-user app is a middle job whose one reader only the user waives, so that the small path its last test was to prove no longer exists.
+- **Issues 4 and 5** — no case, read only: 4 is met by `choose-model`, Pick the model and effort, and by the plan-checker as a call dear to undo; 5 by the start-up text, where a one-user app is a middle job whose one reader only the user waives, so that the small path its last test was to prove no longer exists.
 - **Acceptance** — installed in an empty set-up, alone: every skill, agent and hook is there and each hook runs; `claude plugin validate --strict` and `check_skill.py` are clean, and no other plugin of the owner's is named.
 - **Not checked** — a question answered from a phone, which needs the owner's; a compaction that comes by itself; a real deploy, a real unattended cloud run, private data and a real shutdown; another machine.
 - **Challenge** — 2027-01-01, `plan-checker` at very high effort, while the text was being drafted: D270 the weakest decision, three blocking findings and eleven more, each answered in the lines above and below; no case is scored on 0.4.0 before its result on 0.3.0 is in.
