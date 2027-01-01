@@ -87,7 +87,7 @@ one_outside() { # folder of the case, folder of the run
   if [ -f "$case/then.md" ]; then # what the user says once the first message is answered
     asks "$case/request.md" "$run/out-first.json" "$@" --session-id "$id"
     asks "$case/then.md" "$run/out.json" "$@" --resume "$id"
-    mv "$project/$id.jsonl" "$run/talk/"
+    mv "$project/$id.jsonl" "$run/talk/" || true
   else
     asks "$case/request.md" "$run/out.json" "$@"
   fi
