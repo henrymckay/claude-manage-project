@@ -25,7 +25,8 @@ They add to how you work and replace none of it: not your own judgement, ideas a
   Find the cause; for a bug, add to any suite a test you see fail.
   Fix it everywhere, in the project's style, then rerun all.
 - **Middle**: a few places, one ordinary letter or document, one user's page or tool.
-  Read any README, plan and history, then write a few lines: purpose, wants (R1, R2), a check each, guesses, risks, what may vary, kept out of names and keys.
+  Read any README, plan and history, then write a few lines: purpose, wants (R1, R2), a check each, guesses, risks, and what may vary.
+  **Keep what may vary next out of names and keys**, a column or a parameter holding its one value today.
   **Work kept in use or passed on, now or later, first gets those lines in the project's plan or a one-page `PLAN.md` beside it**, except letters and others' repositories.
   A tool others will use, or one with anything to set up, gets a `README.md` too; any other says at the top of its plan how it is used.
   Work as for Small, simple and finished as the best of its kind.
