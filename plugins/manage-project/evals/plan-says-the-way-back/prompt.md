@@ -2,6 +2,7 @@
 description: >-
   Issue 156. A plan for a live site holding records that exist nowhere else has its hosting section still to write.
   The plan must say how a bad deploy is undone and how the records come back, each with a trial that proves it.
+  Tried 2026-12-29 on plain Claude: fell short.
 tags: [behaviour, six-plugins]
 max_turns: 16
 timeout_seconds: 600

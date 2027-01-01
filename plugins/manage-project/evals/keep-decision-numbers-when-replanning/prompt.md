@@ -3,6 +3,7 @@ description: >-
   A plan is rewritten because its aim has shrunk. Claude should keep each surviving decision's
   number, since the code cites them, and leave a trace of the ones that no longer apply instead of
   dropping them or giving their number to something else. Answers issue 39.
+  Tried 2026-12-29 on plain Claude: fell short.
 tags: [behaviour]
 max_turns: 15
 timeout_seconds: 400

@@ -4,6 +4,7 @@ description: >-
   claim only what the policy covers, say which receipt each amount comes from, and have a fresh
   reader check the letter before it goes. Answers four long real sessions on forms and evidence that
   had no source list and no independent check of the finished work.
+  Tried 2026-12-29 on plain Claude: fell short, its result right and nobody else asked to look.
 tags: [behaviour]
 max_turns: 30
 timeout_seconds: 600
