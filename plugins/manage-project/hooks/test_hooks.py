@@ -342,6 +342,45 @@ def test_when_started_in_a_subfolder_then_plan_at_the_repository_root_read(
     assert "/till/PLAN.md\n" in printed
 
 
+def test_when_project_sits_in_a_bigger_repository_then_its_plan_read(
+    session: _Session,
+) -> None:
+    session.transcript.unlink()
+    subprocess.run(["git", "init", "-q", session.home], check=True)
+    printed = session.run("where-it-stands.sh", source="startup")
+    assert "/till/PLAN.md\n" in printed
+
+
+def test_when_project_ticked_in_a_bigger_repository_then_reminded(
+    session: _Session,
+) -> None:
+    ticked = _call("Bash", command="sed -i '' 's/. . ..M2/[x] **M2/' PLAN.md")
+    session.transcript.write_text(ticked + "\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q", session.home], check=True)
+    assert session.stop() != ""
+
+
+def test_when_two_plans_stand_above_the_folder_then_nearer_read(
+    session: _Session,
+) -> None:
+    below = session.plan.parent / "src" / "deep"
+    below.mkdir(parents=True)
+    (session.home / "PLAN.md").write_text(_PLAN, encoding="utf-8")
+    subprocess.run(["git", "init", "-q", session.home], check=True)
+    printed = session.run("where-it-stands.sh", cwd=str(below), source="startup")
+    assert "/till/PLAN.md\n" in printed
+
+
+def test_when_only_plan_stands_above_the_repository_then_nothing_printed(
+    session: _Session,
+) -> None:
+    session.transcript.unlink()
+    below = session.plan.parent / "cloned" / "src"
+    below.mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", below.parent], check=True)
+    assert session.run("where-it-stands.sh", cwd=str(below), source="startup") == ""
+
+
 @pytest.mark.parametrize("name", argvalues=["Edit", "Write"])
 def test_when_session_wrote_one_plan_and_read_another_then_its_own_shown(
     name: str, session: _Session

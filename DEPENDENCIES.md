@@ -11,7 +11,7 @@ No credential is held here.
 
 - **Claude Code** — the hooks were last run on 2.1.358 (2026-12-31); `work-alone`'s cloud start-up hook was last run in a cloud session on 2.1.330 (2026-11-22); `claude plugin validate --strict` and `claude plugin eval` come with it.
   `said.py`, `costs.py` and the hooks read its session transcripts, whose form can change with a release.
-- **`git`** — finds the project's root for `where-it-stands.sh` and `unreviewed.sh`.
+- **`git`** — finds the top of the repository, where `where-it-stands.sh` and `unreviewed.sh` stop looking upward for the plan.
 - **`playwright`** — `review-project`'s `shoot.py` pulls it through `uv` to screenshot a page, with its own browser or the Chrome that `CHROME` names.
 - **`python3`** — runs `said.py`, on 3.9 or later, with nothing installed; reads the marketplace list in `work-alone`'s cloud start-up hook, there the cloud session's own.
 - **`sh`** — runs the hooks, with the system's `awk`, `grep`, `od` and `sed`.
