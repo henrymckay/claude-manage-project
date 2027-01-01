@@ -5,8 +5,9 @@ was seen: a change by a script of the session's own, or by the shell on a path w
 missed.
 
 Its arguments are the session's transcript and the plan of its folder, or "". That plan comes
-last, or first where the plan changed last went with its folder, as a worktree does once merged:
-the older ones no longer say what the session is about, so without it nothing is printed.
+first where the session changed it, else last. It comes first too where the plan changed last went
+with its folder, as a worktree does once merged: the older ones no longer say what the session is
+about, so without it nothing is printed.
 
 A plan counts where the session's own record shows a tool writing it, or a shell command that
 writes and names it, with the file changed on disk since. One it only read may be a stranger's
@@ -109,23 +110,30 @@ def _main() -> None:
     transcript, here = sys.argv[1:]
     changed = list_changed(transcript)
     plans = [path for path in changed if os.path.isfile(path)]
-    if changed and not os.path.isfile(changed[0]):
-        plans = [here, *(path for path in plans if not os.path.samefile(path, here))] if here else []
-    elif here and not any(os.path.samefile(here, path) for path in plans):
-        plans.append(here)
-    mine = [bool(here) and os.path.samefile(path, here) for path in plans]
-    # A sample in a project's own folders never stands before the project's plan, unless the
-    # session sits with it: then it is a project inside another.
-    folders = [os.path.join(os.path.dirname(os.path.realpath(path)), "") for path in plans]
-    below = [any(at != top and at.startswith(top) for top in folders) for at in folders]
-    order = sorted(range(len(plans)), key=lambda each: below[each] and not mine[each])
-    for each in order:
-        ties = ["of this folder"] if mine[each] else []
-        if [plans[each]] == changed[:1]:
+    gone = bool(changed) and not os.path.isfile(changed[0])
+    if gone and not here:
+        return
+    own = [path for path in plans if here and os.path.samefile(path, here)]
+    lead = own or ([here] if gone else [])
+    rest = [path for path in plans if path not in lead]
+    if here and not lead:
+        rest.append(here)
+    # A sample in a project's own folders never stands before the project's plan.
+    folders = {
+        path: os.path.join(os.path.dirname(os.path.realpath(path)), "") for path in [*lead, *rest]
+    }
+    rest.sort(
+        key=lambda path: any(
+            folders[path] != top and folders[path].startswith(top) for top in folders.values()
+        )
+    )
+    for path in [*lead, *rest]:
+        ties = ["of this folder"] if path in own or path == here else []
+        if [path] == changed[:1]:
             ties.append("last seen changed by this session")
-        elif plans[each] in changed:
+        elif path in changed:
             ties.append("changed earlier by this session")
-        print(plans[each], ", ".join(ties), sep="\t")
+        print(path, ", ".join(ties), sep="\t")
 
 
 if __name__ == "__main__":

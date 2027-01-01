@@ -524,9 +524,22 @@ def test_when_a_sample_plan_changed_last_then_the_projects_own_quoted(
     )
 
 
-def test_when_last_change_lies_outside_the_folder_then_it_wins(
+def test_when_the_folders_own_plan_changed_too_then_it_wins_over_a_later_one(
     session: _Session,
 ) -> None:
+    second = _start_second(session)
+    _append(session.transcript, _call("Edit", file_path=str(second)))
+    printed = session.run("where-it-stands.sh", source="compact")
+    why = "of this folder, changed earlier by this session"
+    assert f"- File: {session.plan} ({why})\n" in printed
+    later = f"- Another plan of this session: {second} (last seen changed"
+    assert later in printed
+
+
+def test_when_the_folders_plan_was_only_read_then_the_one_changed_wins(
+    session: _Session,
+) -> None:
+    _forget_tick(session)
     second = _start_second(session)
     _append(session.transcript, _call("Edit", file_path=str(second)))
     printed = session.run("where-it-stands.sh", source="compact")

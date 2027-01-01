@@ -20,7 +20,7 @@ find_here() {
 }
 
 # Print each PLAN.md the session works from, the likeliest first, or fail where there is none:
-# those it changed, the last changed first, with the one of its folder, each with what ties it to
+# those it changed, the last changed first but for the one of its folder, each with what ties it to
 # the session after a tab. Most sessions start outside the project, and without python3 only that
 # last one is found.
 find_plans() {
