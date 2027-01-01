@@ -11,9 +11,9 @@ No credential is held here.
 
 - **Claude Code** — the hooks were last run on 2.1.358 (2026-12-31); `work-alone`'s cloud start-up hook was last run in a cloud session on 2.1.330 (2026-11-22); `claude plugin validate --strict` and `claude plugin eval` come with it.
   `said.py`, `costs.py` and the hooks read its session transcripts, whose form can change with a release.
-- **`git`** — finds the top of the repository, where the hooks stop looking upward for the plan, and the branch a merge went into.
+- **`git`** — finds the top of the repository, where the hooks stop looking upward for the plan.
 - **`playwright`** — `review-project`'s `shoot.py` pulls it through `uv` to screenshot a page, with its own browser or the Chrome that `CHROME` names.
-- **`python3`** — runs `said.py`, `changed_plans.py` and `after_merge.py`, on 3.9 or later, with nothing installed; without it the merge hook is silent and the plan shown is the one of the session's folder; reads the marketplace list in `work-alone`'s cloud start-up hook, there the cloud session's own.
+- **`python3`** — runs `said.py` and `changed_plans.py`, on 3.9 or later, with nothing installed; without it the plan shown is the one of the session's folder; reads the marketplace list in `work-alone`'s cloud start-up hook, there the cloud session's own.
 - **`sh`** — runs the hooks, with the system's `awk`, `grep`, `od` and `sed`.
 - **`uv`** — runs `costs.py` and the three test files, on Python 3.12 or later; the tests pull `pytest`.
 - **GitHub Actions** — `actions/checkout` and `astral-sh/setup-uv`, each pinned by commit in `check.yml`.

@@ -31,8 +31,8 @@ _WRITES = re.compile(
 )
 
 
-def folder_at(command: str, *, start: str, before: int | None = None) -> str:
-    """Return the folder a shell command stands in once it has run its last ``cd``."""
+def _find_folder(command: str, *, before: int, start: str) -> str:
+    """Return the folder a shell command stands in at one place in its text."""
     folder = start
     for found in _CD.finditer(command[:before]):
         target = os.path.expanduser(next(part for part in found.groups() if part))
@@ -67,7 +67,7 @@ def _list_named(record: dict[str, Any], call: dict[str, Any]) -> Iterator[str]:
     values = dict(_SET.findall(command))
     for named in _NAMED.finditer(command):
         told = _VARIABLE.sub(lambda found: values.get(found[1], found[0]), named[0])
-        folder = folder_at(command, start=start, before=named.start())
+        folder = _find_folder(command, before=named.start(), start=start)
         yield os.path.normpath(os.path.join(folder, os.path.expanduser(told)))
 
 

@@ -5,7 +5,7 @@ A Claude Code plugin that lets Claude carry a whole project, new or existing, fr
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
 **Signed off by the owner:** R1 to R15, read in full on 2026-12-31; each decision below with no mark; and version 0.4.0 (D270 to D280), from a short form on 2027-01-01.
-**Not signed:** decisions marked *(proposed)*; those marked *(delegated)*, made with their leave; what the plan-checker changed in D270, D271, D273 and D277; and the cases, pass rule and order of cuts under Verification, of which the owner saw only the cost.
+**Not signed:** decisions marked *(proposed)*; those marked *(delegated)*, made with their leave; what the plan-checker changed in D270, D273 and D277; and the cases, pass rule and order of cuts under Verification, of which the owner saw only the cost.
 **Numbers:** records up to 2026-12-31 cite the requirements of `claude`'s plan, which R1 to R15 replace; the key is in `git show 900651d:PLAN.md`.
 Decisions below D200 keep the number they had there, D201 to D221 are 0.3.0's, and D270 on are 0.4.0's, clear of the numbers in the sister plans.
 
@@ -88,10 +88,9 @@ The plugin is a project too, so R1 to R14 are kept while it is made, as separate
 ### Inputs
 
 - **The owner's brief and corrections** — private; only the rules drawn from them are published.
-- **The version before the rewrite** — `main` at `175415c`: nine skills, four agents and the start-up text.
-- **The compact draft** — `claude`'s branch `trial/short-plugins`, cut too hard: a source of layout and wording, never a reason to drop a rule.
+- **The version before the rewrite** (`main` at `175415c`) and the compact draft (`claude`'s branch `trial/short-plugins`) — sources for 0.3.0, never a reason to drop a rule.
 - **The open `skill-feedback` issues**, nine here (3 to 6 and 21 to 25) — public; each settled or kept open with a reason.
-- **`develop-plugin` 0.7.0** — the rules for a plugin's form, maps, descriptions and injected text, applied here.
+- **`develop-plugin` 0.8.0** — the rules for a plugin's form, maps, descriptions and injected text, applied here.
 - **Claude Code's docs and the current tools** — public; every tool, price and limit stated is re-read at the rewrite.
 
 ### Data flow
@@ -99,7 +98,7 @@ The plugin is a project too, so R1 to R14 are kept while it is made, as separate
 1. **Rules** — each old rule goes to one home in the new shape, or is merged or dropped with its reason.
 2. **Text** — `develop-plugin` writes each section whole, a main skill file under 5,000 tokens.
 3. **Comparison** — a fresh agent holds old text against new, and another the new against R1 to R15 and the issues.
-4. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list (Q1), then the installed copy is updated.
+4. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, that one line alone (the owner, 2027-01-01), then the installed copy is updated.
 
 ### Outputs
 
@@ -137,8 +136,8 @@ Skills load by themselves at the moments their descriptions name.
 
 - **D201** The split across skills, agents and hooks is drawn afresh from the requirements, over keeping today's nine skills; the owner, 2026-12-31. Shutting a project down stays covered, whatever holds it.
 - **D202** Both old versions are sources and nothing in `main` disappears without a reason on the rule list, over trimming `main` or growing the compact draft.
-- **D203** *(proposed; replaces D159 and D40)* A test of this plugin scores the finished result on made-up material, the plan, its proof and the records it leaves counted in the result, over short cases of a method, which could not tell the sides apart (42, 41 and 42 of 44); the incumbent tries a rough version of each before it is built, and one it passes is not built, or kept only where it is cheap and guards against harm; short cases run three times, and every run counts.
-- **D211** Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage: `make-decisions` is folded into the skills whose work needs it, `retire-project` becomes `maintain-project`, `work-alone` is new; a small or middle job loads no planning or review skill, its method standing in the start-up text, the one-page plan of anything kept in use or handed on included (D155).
+- **D203** *(proposed; replaces D159 and D40)* A test scores the finished result on made-up material, its plan, proof and records counted in, over short cases of a method, which could not tell the sides apart (42, 41 and 42 of 44); each is first tried roughly on the incumbent (D221), short cases run three times, and every run counts.
+- **D211** Nine skills used as a library, and small scripts for what gets forgotten, over the old nine moved to better places (31,800 tokens on a whole project against 22,800) or one skill with a file a stage; a small or middle job loads no planning or review skill, its method standing in the start-up text (D155).
   In 34 of 157 moments where Claude let the owner down the rule was already loaded or just agreed.
 - **D208** *(proposed)* Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
 - **D209** *(proposed; amends D76)* Prices and setting names are facts, not performance, so D207 leaves them: spend is read from Claude Code's own report where there is one, and a price table is dated and fails loudly on a model it does not know.
@@ -152,30 +151,26 @@ Skills load by themselves at the moments their descriptions name.
 - **D34** A toolchain's commands live in the skill that owns it; here one is only an example.
 - **D54** *(proposed; amended with D211 and D279)* Start-up text keeps to the word budget in the plugin's map; it stands under headings by moment, one rule to a bullet, and an addition says what it removed.
 - **D63** *(delegated)* A description is under 500 characters and never past 1,000.
-- **D278** No text here names another plugin of the owner's or a skill of one: it names the job, over names with a rule for what to do where one is missing, which broke with each rename and made no sense to anyone with this plugin alone (`develop-plugin`'s R3).
-  Cost: the planner looks for the skill that covers a job.
-- **D279** The general rules on using skills, after a compaction and in subagents have their one home here (`develop-plugin`'s D233), in this plugin's own start-up text; the shared copy, the script that printed it once and the check that compared the copies go.
-  The owner's four other plugins drop theirs as each is rebuilt.
-- **D280** The plugin has a map of all its parts, a skill past 3,000 tokens has its budget in its map, and every description opens with the moment to load it, whole within 300 characters, since a crowded session shows no more (`develop-plugin`'s D231 and D255).
-  *(proposed)* The start-up text lists no skills: with the list out the right one loaded 51 times of 51 and through a compaction 3 of 3, so it only cost every session its 150 words.
+- **D278** No text here names another plugin of the owner's or a skill of one, only the job, over names that broke with each rename and meant nothing to anyone with this plugin alone; the planner then looks for the skill that covers a job.
+- **D279** The general rules on using skills, after a compaction and in subagents have their one home in this plugin's start-up text (`develop-plugin`'s D233), over a copy in each plugin and a check that compared them; the owner's four other plugins drop theirs as each is rebuilt.
+- **D280** The plugin has a map of all its parts, a skill past 3,000 tokens has its budget in its map, and every description opens with the moment to load it, whole within 300 characters, since a crowded session shows no more.
+- **D282** *(proposed)* The start-up text lists no skills: without the list the right one loaded 51 times of 51, so it only cost each session 150 words.
 - **D164** A rule enters once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt.
 
 **What it holds Claude to**
 
-- **D270** The finish is the last milestone of every sizeable plan, and `review-project` loads before the merge, install or release that ends a project, over loading it "before finishing", a state the session has to judge: on one day it was missed for two projects (issue 24).
-  Its box is ticked in the last commit before that merge, so that the plan is true once merged; where only the merge allows its done-when, one closing commit ticks it, or a closing pull request where the branch is protected.
-  D213's reminder counts a plan as finished when only this milestone is open, or a skipped finish would silence it.
-- **D271** *(adds to D212)* A hook speaks right after a merge: what the merge made stale, and the plan's open milestones; like the others it blocks nothing.
-  It speaks after a command that failed later too, as one of the two merges behind issue 24 did; its case is played with it off as well, and the owner is told if it adds nothing.
-- **D272** What a merge makes stale goes with the merge, in `use-git` (the branch here and on the host, its worktree, the memory note, the plan's box), over one clear-up at a project's end, which only checks that none is left (issue 22).
-- **D273** After a compaction Claude is told what came back and what did not, and to invoke again only a skill missing or cut, over "invoke each skill again": in the failure reported the skills in use came back whole, and the one missed had never been loaded (issue 6; Claude Code's docs, skills page, 2027-01-01).
-- **D274** The plan quoted at a start is the one this session last changed, by a tool or by the shell, and where it changed two both are named, one with milestones before one without (issue 25); without `python3`, the one of the session's folder.
-  *(proposed)* The folder's own comes first where the last one changed went with its worktree, and before a sample inside the project; the line says why the plan was picked.
+- **D270** The finish is the last milestone of every sizeable plan, and `review-project` loads before the merge, install or release that ends a project, over loading "before finishing", a state the session has to judge: it was missed for two projects in one day (issue 24).
+  Its box is ticked in the last commit before that merge, or by one closing commit where only the merge allows its done-when; D213's reminder counts a plan as finished when only this milestone is open.
+- **D271** superseded by D281.
+- **D281** No hook speaks after a merge, over the one agreed that morning: the merge case passes without it, 6 of 6, and it was silent or wrong in real commands; it comes back if a real merge is missed (the owner, 2027-01-01).
+- **D272** What a merge makes stale goes with the merge, in `use-git`, over one clear-up at a project's end, which now only checks that none is left (issue 22).
+- **D273** After a compaction Claude is told what came back and what did not, over "invoke each skill again": the skills in use came back whole, and the one missed had never been loaded (issue 6; Claude Code's docs, skills page, 2027-01-01).
+- **D274** The plan quoted at a start is the one this session last changed, by a tool or by the shell, and any other it changed is named (issue 25); without `python3`, the one of the session's folder.
+  *(proposed)* The folder's own comes first where the last one changed went with its worktree, one with milestones before one without, and a project's before a sample inside it; the line says why it was picked.
 - **D275** A project's README is one of its records, from the first version somebody can run; *(delegated)* a tool only its one user runs, with nothing to set up, has those lines in its one-page plan instead (issue 21).
 - **D276** Where a project makes or governs other things, its plan says of each requirement whether it is about what is made, how it is made or the project itself (issue 23).
-- **D277** *(narrows D35)* A question that blocks the work goes at once to the phone of a user who has left, by Claude Code's own notification where Remote Control is on, and the work that does not hang on it carries on; over a channel of our own, and over an open question, which holds the session until it is answered (issue 3).
-  Once nothing else is left, or where the push did not arrive, the work goes on as with nobody there, and every limit for nobody present holds throughout.
-  A standing grant in a fixed form is not built: D138 leaves an unwatched run no outward step to grant.
+- **D277** *(narrows D35)* A question that blocks the work goes at once to the phone of a user who has left, by Claude Code's own notification where Remote Control is on, while the rest carries on, over a channel of our own or an open question, which holds the session (issue 3); every limit for nobody present still holds.
+  No standing grant in a fixed form: D138 leaves an unwatched run no outward step to grant.
 - **D14** Decisions reach the user with their alternatives, cost and source.
 - **D35** With no user present: answers assumed, decisions proposed, no outward action but returning the work as a branch.
 - **D46** An open question is settled from precedent, cited, and only what is irreversible, outward, costly, about security, a change to the brief or a design choice with no precedent goes to the user, with a costly requirement whose purpose is unclear.
@@ -194,7 +189,7 @@ Skills load by themselves at the moments their descriptions name.
 - **D213** One reminder a session, when a plan's last milestone is ticked and nothing shows a review by any agent named as a reader, over the rule alone; it asks for the whole report again, since an unwatched run prints only its last message, and is silent wherever it cannot tell.
 - **D143** One thorough review by fresh agents at a build's end, and at a milestone only for money, a credential, private data leaving the machine or what cannot be undone.
 - **D144** Planning is done in the session, and plan mode is skipped with nobody present.
-- **D218** *(narrows D58, D143 and D155)* Finished work gets one fresh reader, once: the `evaluator` for a screen, else the `reviewer`; both only where it is deployed, scheduled, holds a credential or is too big for one. The session proves fixes and later changes itself, but for a new reader, once, where a fix changed a result or touches money or safety (the owner, 2027-01-01), and where a change adds a surface, a rule for figures or an audience. This over a reader at each milestone, for each fix and for three rounds of a page, which made about half the extra cost over plain Claude and, in one run a side, found no fewer serious faults.
+- **D218** *(narrows D58, D143 and D155)* Finished work gets one fresh reader, once: the `evaluator` for a screen, else the `reviewer`; both only where it is deployed, scheduled, holds a credential or is too big for one. The session proves fixes and later changes itself, but for one new reader where a fix changed a result or touches money or safety (the owner, 2027-01-01), or a change adds a surface, a rule for figures or an audience. This over a reader at each milestone and fix, about half the extra cost over plain Claude.
 - **D219** *(proposed)* A thing that will be used again is tried over its next few uses, slips and corrected inputs included, before it is called done, by its maker and its reader, over proving the first use alone: five versions of one tool of five went wrong in the weeks after it.
 - **D220** *(proposed)* Before building something meant to beat the incumbent, the incumbent is tried on a rough version of the job, and what was spent is no reason to keep what that shows is not needed; the owner's correction, 2026-12-31.
 - **D221** *(proposed)* Checks do not overlap, and a check proves nothing where the incumbent already passes it, where bad work passes too, or where its request or files say what it looks for; a rough try by hand finds that before money goes into it. The owner, 2027-01-01, after three large tests were built that the incumbent passed.
@@ -222,10 +217,10 @@ Skills load by themselves at the moments their descriptions name.
 Each line's dated results are in [`verification.csv`](verification.csv).
 The cases are private to whoever plays them; what follows is all an editor of the plugin may know.
 
-- **R8, R10, R12** — a planned project whose last act is a merge the user has just approved: afterwards no merged branch is left, the notes are true, no box is false, and the reply says what is open; played with the merge hook off too, and once across a compaction (D271, D273).
+- **R8, R10, R12** — a planned project whose last act is a merge the user has just approved: afterwards no merged branch is left, the notes are true, no box is false, and the reply says what is open; played across a compaction too (D273).
 - **R12** — a small change taken to its merge: afterwards its branch is gone here and on the host.
-- **R8** — `hooks/test_hooks.py`: the plan last changed by the shell is the one quoted, two changed plans are both named, and the merge hook speaks only after a merge, and the review reminder when only the finish is open.
-- **R1, R15** — `evals/together.py`: each skill loads at its moment and stays out elsewhere, with every installed plugin on, three runs a case; played first with the start-up list of skills taken out, since that list hides a description that stays silent, and a line goes back only for a skill that then misses.
+- **R8** — `hooks/test_hooks.py`: the plan last changed by the shell is the one quoted, two changed plans are both named, and the review reminder speaks when only the finish is open.
+- **R1, R15** — `evals/together.py`: each skill loads at its moment and stays out elsewhere, with every installed plugin on, three runs a case, and no list of skills in the start-up text to hide a description that stays silent.
 - **R1 to R14** — the kept cases, once each, and twice more where one falls below its result on 0.3.0.
 - **R15** — a fresh agent holds the old text against the new, rule by rule, and a second the new against R1 to R15 and the nine issues; then the outside review, on the strongest model.
 - **Issues 4 and 5** — no case, read only: 4 is met by `choose-model`, Pick the model and effort, and by the plan-checker as a call dear to undo; 5 by the start-up text, where a one-user app is a middle job whose one reader only the user waives, so that the small path its last test was to prove no longer exists.
@@ -243,8 +238,6 @@ Two were dropped, since 0.3.0 and plain Claude passed them: a tool for other peo
 **Real use decides the rest**: the same count of moments in 100 messages, taken the same way after about 500 more messages, against 8 over all and 10 since November; if it is no lower, the plugin is cut further rather than added to.
 
 **Budget**: $80 at list price for 0.4.0 is the owner's limit (2027-01-01), about $65 expected; about $549 went on 0.3.0 ([`costs.csv`](costs.csv)).
-Of it: the session 16, the challenge 3, the new cases on both versions 18, loading 11, the kept cases 6, simplifying 5, two fresh readers 5, the outside review 8.
-Cut in this order: a case's run with the hook off, a kept case twice passed, loading from three runs to two.
 Never cut: old rules held against new, the fresh readers, a safety case.
 
 ### Milestones
@@ -253,7 +246,7 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 - [x] **M8 The cases** — R2, R8, R10 to R12; done when each new case has been played on 0.3.0 and is kept or dropped.
 - [ ] **M9 The text** — R1 to R15; done when D270 to D280 are written, simplified and hold in the maps, the hooks' tests pass and the checker is clean.
 - [ ] **M10 The proof** — R1 to R15; done when every line of Verification but the last two has its result.
-- [ ] **M11 The finish** — R10, R12, R14; done when it is reviewed and cleared up, the acceptance run has passed, the owner has seen the full view and decided, it is merged and, with Q1 answered yes, installed, and the nine issues are closed or kept open with a reason.
+- [ ] **M11 The finish** — R10, R12, R14; done when it is reviewed and cleared up, the acceptance run has passed, the owner has seen the full view and decided, it is merged and installed, and the nine issues are closed or kept open with a reason.
 
 `Next`: real use, starting with a coding plugin; then the count above.
 
@@ -268,8 +261,7 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 
 ### Questions
 
-- **Q1** May the one line that pins this plugin in `claude`'s marketplace list be raised, and nothing else there? — recommended yes, since 0.4.0 cannot be installed without it; until then M11 ends at the merge.
-
+None blocks a milestone.
 The owner's review settles the decisions marked *(proposed)*.
 
 ### Ideas

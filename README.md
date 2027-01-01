@@ -22,7 +22,6 @@ A [Claude Code](https://code.claude.com/docs) plugin that takes a job, code or n
   - [`reviewer`](plugins/manage-project/agents/reviewer.md) reads finished work.
 - **Hooks that print a reminder**; none blocks an action, asks for approval or changes a file:
   - [`where-it-stands.sh`](plugins/manage-project/hooks/where-it-stands.sh) shows, at each start, where the plan being worked on stands.
-  - [`after_merge.py`](plugins/manage-project/hooks/after_merge.py) says, after a merge, what to clear up and whether the project still has its finish to come.
   - [`asked-for.sh`](plugins/manage-project/hooks/asked-for.sh) points a checking agent at the user's own words, read from this machine's record of the session.
   - [`unreviewed.sh`](plugins/manage-project/hooks/unreviewed.sh) says, once a session, that a finished project has had no review, which gives Claude one more turn.
 

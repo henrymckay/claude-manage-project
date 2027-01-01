@@ -90,7 +90,7 @@ class _Session:
             **event,
         }
         return subprocess.run(
-            [sys.executable if hook.endswith(".py") else "sh", _HOOKS / hook],
+            ["sh", _HOOKS / hook],
             capture_output=True,
             check=True,
             env={**os.environ, "XDG_RUNTIME_DIR": str(self.home / "run")},
@@ -556,117 +556,6 @@ def test_when_plan_untouched_since_the_command_then_not_counted(
     _append(session.transcript, _call("Bash", command=f"sed -i 's/a/b/' {second}"))
     printed = session.run("where-it-stands.sh", cwd="/", source="compact")
     assert str(second) not in printed
-
-
-def _start_repository(session: _Session, *, branch: str = "main") -> None:
-    subprocess.run(
-        ["git", "init", "-q", "-b", branch, session.plan.parent], check=True
-    )
-
-
-def _merge(session: _Session, command: str, **event: object) -> str:
-    return session.run(
-        "after_merge.py",
-        **{
-            "hook_event_name": "PostToolUse",
-            "tool_input": {"command": command},
-            "tool_name": "Bash",
-            **event,
-        },
-    )
-
-
-@pytest.mark.parametrize(
-    "command",
-    argvalues=[
-        pytest.param("gh pr merge 5 --squash", id="pull request"),
-        pytest.param('git merge --no-ff feat/x -m "Merge \"x\""', id="local"),
-        pytest.param("git -C {folder} merge feat/x", id="in a named folder"),
-        pytest.param("gh api -X PUT repos/o/r/pulls/5/merge", id="by the API"),
-    ],
-)
-def test_when_merged_then_told_what_goes_with_it(
-    command: str, session: _Session
-) -> None:
-    _start_repository(session)
-    told = json.loads(_merge(session, command.format(folder=session.plan.parent)))
-    said = told["hookSpecificOutput"]["additionalContext"]
-    assert ("use-git" in said, "review-project" in said) == (True, True)
-
-
-def test_when_merged_from_elsewhere_then_plan_of_the_merged_folder_read(
-    session: _Session,
-) -> None:
-    _start_repository(session)
-    told = _merge(session, f"cd {session.plan.parent} && gh pr merge 5", cwd="/")
-    assert "2 of 2" in json.loads(told)["hookSpecificOutput"]["additionalContext"]
-
-
-def test_when_merged_with_no_plan_then_the_finish_is_not_mentioned(
-    session: _Session,
-) -> None:
-    _start_repository(session)
-    session.plan.unlink()
-    said = json.loads(_merge(session, "gh pr merge 5"))
-    assert "review-project" not in said["hookSpecificOutput"]["additionalContext"]
-
-
-@pytest.mark.parametrize(
-    "command",
-    argvalues=[
-        pytest.param("git merge-base main feat/x", id="merge-base"),
-        pytest.param("git merge --abort", id="abort"),
-        pytest.param("git log --merges", id="log"),
-        pytest.param("gh pr view 5", id="view"),
-        pytest.param("echo 'then gh pr merge 5' >> notes.md", id="only written down"),
-        pytest.param("gh pr create --body 'git merge later'", id="named in a text"),
-    ],
-)
-def test_when_nothing_merged_then_silent(command: str, session: _Session) -> None:
-    _start_repository(session)
-    assert _merge(session, command) == ""
-
-
-@pytest.mark.parametrize(
-    ("command", "speaks"),
-    argvalues=[
-        pytest.param("gh pr merge 5 && gh pr view 5 --json x", True, id="later part"),
-        pytest.param("gh pr merge 5", False, id="the merge itself"),
-    ],
-)
-def test_when_command_failed_then_told_only_where_the_merge_had_passed(
-    command: str, session: _Session, speaks: bool
-) -> None:
-    _start_repository(session)
-    told = _merge(session, command, hook_event_name="PostToolUseFailure")
-    assert (told != "") == speaks
-
-
-def test_when_command_moves_on_after_the_merge_then_told_of_the_plan_merged(
-    session: _Session,
-) -> None:
-    _start_repository(session)
-    top = session.plan.parent
-    assert "milestones ticked" in _merge(session, f"cd {top} && gh pr merge 5 && cd /")
-
-
-@pytest.mark.parametrize(
-    "command",
-    argvalues=[
-        pytest.param("cd till && git merge feat/x", id="a relative folder"),
-        pytest.param('(cd "$there" && ls); git merge feat/x', id="a variable"),
-    ],
-)
-def test_when_the_event_gives_the_folder_the_command_ended_in_then_still_told(
-    command: str, session: _Session
-) -> None:
-    _start_repository(session)
-    assert "milestones ticked" in _merge(session, command)
-
-
-def test_when_main_merged_into_a_branch_then_silent(session: _Session) -> None:
-    _start_repository(session, branch="feat/x")
-    assert _merge(session, "git merge main") == ""
 
 
 def _return_forged_call(plan: pathlib.Path) -> str:
