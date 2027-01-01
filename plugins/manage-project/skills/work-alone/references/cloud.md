@@ -13,7 +13,8 @@ For an attended session, adding the plugins to the claude.ai account is simpler,
 A run nobody watches gets them from a pinned commit, by a start-up hook, since a cloud session installs none that a repository's `enabledPlugins` names.
 
 1. **Copy `assets/load-plugins.sh` into the project's `.claude/hooks/` and merge `assets/settings.json` into its `.claude/settings.json`**, on the default branch, and fill in the placeholders.
-   The template's `enabledPlugins` load nothing alone: the install writes the same lines back, so with them the file stays unchanged.
+   Name the plugins the project uses in both files, as one list in the script and a line each under `enabledPlugins`; `manage-project` is always one, since a run without `work-alone` is told to stop (`leave.md`).
+   Those lines load nothing alone: the install writes the same ones back, so with them the file stays unchanged.
 2. **Pin the marketplace by the full SHA of a commit you have reviewed, and by nothing else**, so that a moved tag or branch cannot change what runs.
    The commit stays on a branch or tag of its repository, or the add fails and nothing loads.
    A plugin listed from a repository of its own needs a full SHA in that list too, or the hook refuses it.

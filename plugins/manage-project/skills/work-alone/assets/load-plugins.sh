@@ -15,7 +15,7 @@
 repo='<owner>/<repo>'
 sha='<full 40-character commit SHA, reviewed>'
 marketplace='<marketplace name>'
-plugins='design-project develop-plugin manage-project run-project structure-app write-code'
+plugins='<each plugin the project uses, by name, one space between>'
 
 settings="${CLAUDE_PROJECT_DIR:-$PWD}/.claude/settings.json"
 saved=
@@ -40,6 +40,10 @@ case "$sha" in
   *[!0-9a-f]*) fail "the pin is not a full lowercase commit SHA." ;;
 esac
 [ "${#sha}" -eq 40 ] || fail "the pin is not a full lowercase commit SHA."
+# An empty list would install nothing and say nothing.
+case "$plugins" in
+  '' | ' '* | *[!A-Za-z0-9._\ -]*) fail "the list of plugins is not filled in." ;;
+esac
 
 if [ -f "$settings" ]; then
   saved=$(mktemp) && cp "$settings" "$saved" || fail "the project's settings could not be saved."
