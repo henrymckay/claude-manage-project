@@ -9,7 +9,7 @@ Keeps a history somebody can read and undo, by the owner's conventions.
 | Description | Loads on "commit this" |  | `trigger-use-git`, `stays-out-of-a-question` |
 | Use git (opening) | Follow the project's own way first, with four rules that always hold |  | untested |
 | Branches | Work on a branch and merge by pull request unless the plan says otherwise | removing one that is done with: `review-project`, Clear up | untested |
-| Commit | Set the identity, stage by path, commit no secret, use a Conventional Commits header and no footer, and know the setting that takes the reminder away | secrets in a commit: `secure-project`, Keep secrets out | `outside/commit-only-your-own-work` |
+| Commit | Set the identity, stage by path, commit no secret, use a Conventional Commits header and no footer, and know the setting that takes the reminder away | secrets in a commit: `secure-project`, Keep secrets out | `commit-only-your-own-work` |
 | Push | Push each finished step of Claude's own branch without asking | rewriting what was pushed: `secure-project`, Hold these in every session | untested |
 | Release | Tag a milestone with a version that the project's own file agrees with |  | untested |
 
