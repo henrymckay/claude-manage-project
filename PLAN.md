@@ -141,7 +141,12 @@ Skills load by themselves at the moments their descriptions name.
   In 34 of 157 moments where Claude let the owner down the rule was already loaded or just agreed.
 - **D208** Whoever has read the tests' design or keys never edits the plugin's text, over one session doing both.
 - **D209** *(amends D76)* Prices and setting names are facts, not performance, so D207 leaves them: spend is read from Claude Code's own report where there is one, and a price table is dated and fails loudly on a model it does not know.
-- **D210** `claude`'s D2, D11, D12, D44 and D61 hold in this repository too: the no-reply identity, a README for people, memory only for what no plan holds, no owner's machine named, the owning account named only where an install needs it.
+- **D210** Five of `claude`'s decisions hold in this repository too, copied here word for word on 2027-01-01:
+  - **D2** Commit as the owner's no-reply identity; only an edit the owner makes or asks for goes straight to `main`; overrides `use-git`, Branches.
+  - **D11** The README is for humans and points here.
+  - **D12** Memory holds only what this plan doesn't. *Amended (proposed): next steps live in `Next`.*
+  - **D44** Nothing in the repo tells the owner's machines apart.
+  - **D61** The owning account is named only where an install needs it *(proposed: `author.name` reads `claude contributors`)*.
 - **D204** The plugin alone is compared with plain Claude, over all the owner's plugins together, which would not show whose work a gain was.
 - **D13** A skill's default is a default: a signed decision overrides it, and Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision.
 - **D149** superseded by D280.

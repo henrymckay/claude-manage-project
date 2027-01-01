@@ -65,6 +65,6 @@ claude plugin eval . --ablation none --no-publish --trust-plugin --scaffold --al
 - **[`DEPENDENCIES.md`](DEPENDENCIES.md)** lists what it needs.
 - **[`costs.csv`](costs.csv)** and **[`verification.csv`](verification.csv)** hold what each round cost and proved.
 - **[`PLAN.md`](PLAN.md)** holds the requirements and decisions.
-  Earlier decisions are in `claude`'s [`PLAN.md`](https://github.com/henrymckay/claude/blob/main/PLAN.md).
+  Superseded decisions are in `claude`'s [`PLAN.md`](https://github.com/henrymckay/claude/blob/main/PLAN.md).
 - **History before 2026-12-31** is in `claude`, up to commit [`75c7c62`](https://github.com/henrymckay/claude/commit/75c7c62).
   An issue number in a record from before then is one of `claude`'s.
