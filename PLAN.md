@@ -98,7 +98,7 @@ The plugin is a project too, so R1 to R14 are kept while it is made, as separate
 1. **Rules** — each old rule goes to one home in the new shape, or is merged or dropped with its reason.
 2. **Text** — `develop-plugin` writes each section whole, a main skill file under 5,000 tokens.
 3. **Comparison** — a fresh agent holds old text against new, and another the new against R1 to R15 and the issues.
-4. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, that one line alone (the owner, 2027-01-01), then the installed copy is updated.
+4. **Reach** — the version is raised here, then the pinned commit in `claude-marketplace`'s list, that one line alone (the owner, 2027-01-01), then the installed copy is updated.
 
 ### Outputs
 
@@ -108,7 +108,7 @@ The plugin is a project too, so R1 to R14 are kept while it is made, as separate
 ### Interface
 
 ```bash
-claude plugin marketplace add henrymckay/claude
+claude plugin marketplace add henrymckay/claude-marketplace
 claude plugin install manage-project@henrymckay
 ```
 
@@ -117,7 +117,7 @@ Skills load by themselves at the moments their descriptions name.
 ### Runs on
 
 - **The plugin** — the owner's machine, installed from GitHub and pinned by commit; a cloud session through the start-up script it ships.
-- **Way back** — `claude`'s list pinned to the last good commit; tried in a throwaway set-up before the owner's machine changes (M6).
+- **Way back** — the list, `claude-marketplace`'s since 2027-01-01, pinned to the last good commit; tried in a throwaway set-up before the owner's machine changes (M6).
 - **Upkeep** — problems met in real use become `skill-feedback` issues; `develop-plugin` settles them.
 - **Teardown** — uninstall the plugin; the repository and its records stay.
 - **Threat model** — hooks run as shell commands and skills as instructions, so changes land by reviewed pull request; the repository holds no credential and no project's data, an issue giving a case's shape only; the plugin blocks nothing itself (D138, D212).

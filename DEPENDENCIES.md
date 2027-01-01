@@ -3,7 +3,8 @@
 ## Accounts and services
 
 - **This GitHub repository** — public, free; the source, the `skill-feedback` issues and the check on each push; removed by archiving it.
-- **[`henrymckay/claude`](https://github.com/henrymckay/claude)** — the marketplace list this plugin is installed from, which pins it by commit; the decisions made before this repository had its own `PLAN.md`.
+- **[`henrymckay/claude-marketplace`](https://github.com/henrymckay/claude-marketplace)** — the marketplace list this plugin is installed from, which pins it by commit; until 2027-01-01 the list was in `henrymckay/claude`.
+- **[`henrymckay/claude`](https://github.com/henrymckay/claude)** — the decisions made before this repository had its own `PLAN.md`.
 
 No credential is held here.
 
