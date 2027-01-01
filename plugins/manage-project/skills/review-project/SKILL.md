@@ -40,7 +40,7 @@ Only the user's words or a signed decision drop one, never a proposed decision: 
 **A later change is proved on what it touches**, its lines of Verification and any security review due included, not by this whole end again.
 It gets a reader only where it adds a surface, a rule for figures or an audience, and a sizeable one keeps the acceptance run.
 
-A project of the user's own older than the three record files gets them now (`references/late-records.md`).
+A project of the user's own older than the three record files gets them now (`references/late-records.md`), unless a one-page plan holds its records.
 
 ## Have it read
 

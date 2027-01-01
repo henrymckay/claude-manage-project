@@ -1,7 +1,7 @@
 ---
 name: plan-project
 description: >-
-  Planning work too big for a few lines: what exists learned first, the fewest wants, the simplest design, hard checks, one batch of questions, one PLAN.md. Load it before the first file of a project that will be deployed, scheduled, hold a credential, serve others or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or a PLAN.md change beyond ticks and noted choices — even for "build me an app" or "help me dispute this". Not for one user's page.
+  Planning work too big for a one-page plan: what exists learned first, the fewest wants, the simplest design, hard checks, one batch of questions, one PLAN.md. Load it before the first file of a project that will be deployed, scheduled or served, hold a credential or outgrow one page or tool, a claim, dispute, application, event or letter hard to take back, or changing its plan beyond ticks, choices and middle jobs — even for "build me an app" or "help me dispute this". Not for one user's page.
 ---
 
 # Plan the project
@@ -12,12 +12,13 @@ A call left open is settled in the skill whose work meets it.
 ## Size it
 
 **Size every job before any work on it**, new project or old, code or not, by searching for what else relies on it, never by the prompt's word: one that calls it small or urgent shortens the plan, never the care it gets.
-The start-up list holds the whole method of a small and a middle job: one that proves to be either goes back there and reads no further.
+The start-up list holds the whole method of a small and a middle job, the one-page `PLAN.md` included: one that proves to be either goes back there and reads no further.
 What that list leaves out:
 
 - **Small** takes in a one-line bug though other code calls the function.
   One edit undoes it, and it adds nothing new that a person or program reads; where it is not code, it changes a page or less and commits the user to nothing hard to take back.
 - **Middle** may read or keep private data, as long as it stays on its one user's machine and nobody else relies on it.
+  Passing the page, tool or document itself on leaves it middle.
 - **Sizeable** takes in a deploy, and data or a new or breaking interface that others rely on.
   Its `PLAN.md` comes before its first line of code, since nothing else says what it is for or how it is undone: start in plan mode unless nobody is present or no questions are wanted, plan in the session, and say first where a stronger model or more effort (`/effort`) would serve this judgement.
 - **Sizeable and not code** (a claim, a dispute, an application, an event, or a letter or comparison as hard to take back): read `references/light-path.md` before the first step.

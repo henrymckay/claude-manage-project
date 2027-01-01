@@ -1,7 +1,7 @@
 ---
 name: build-project
 description: >-
-  Building a planned project to the end: a thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the records kept. Load it before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session or after a compaction — even if the user just says "build it", "go" or "carry on". Not for a small or middle job in one.
+  Building a planned project to the end: a thin real path first, checks written before the code, each milestone proved before its tick, calls written down as they are made, the records kept. Load it before the first line of a planned project's code, even one planned minutes ago in this session, and before carrying on with one in a new session or after a compaction — even if the user just says "build it", "go" or "carry on". Not for a small or middle job.
 ---
 
 # Build the project

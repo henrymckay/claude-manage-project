@@ -11,8 +11,8 @@ Follow the project's own upkeep and teardown notes where it has them; the rules 
 
 ## Work from the record
 
-**Work from `DEPENDENCIES.md`, never from memory**, for an upkeep round and a mend as much as for a teardown.
-Without one, build the list first from the repository, its workflows, each host's own listing, the keychain and the scheduler, and show it before removing anything.
+**Work from `DEPENDENCIES.md`, or the list in a one-page `PLAN.md`, never from memory**, for an upkeep round and a mend as much as for a teardown.
+Without either, build the list first from the repository, its workflows, each host's own listing, the keychain and the scheduler, and show it before removing anything.
 
 ## Keep it running
 

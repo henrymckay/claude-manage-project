@@ -25,7 +25,8 @@ A [Claude Code](https://code.claude.com/docs) plugin that takes a job, code or n
   - [`asked-for.sh`](plugins/manage-project/hooks/asked-for.sh) points a checking agent at the user's own words, read from this machine's record of the session.
   - [`unreviewed.sh`](plugins/manage-project/hooks/unreviewed.sh) says, once a session, that a finished project has had no review, which gives Claude one more turn.
 
-A small job needs none of the skills: the [start-up list](plugins/manage-project/hooks/context.md) holds the whole method for it.
+A small job, a page or a tool for one person needs none of the skills: the [start-up list](plugins/manage-project/hooks/context.md) holds the whole method.
+One that is kept in use or passed on leaves a one-page `PLAN.md`: what it is for, each requirement with its check and what that showed, and what it depends on.
 Each skill's `MAP.md` says in a line what every section gets Claude to do.
 Its Tests column reads "untested" until whoever holds the tests fills it in, since the one who wrote the text has not seen them.
 

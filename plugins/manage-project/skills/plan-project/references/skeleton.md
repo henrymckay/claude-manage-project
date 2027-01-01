@@ -1,6 +1,7 @@
 # The skeleton of a PLAN.md
 
-Every plan has all these headings in this order, with "None" under one that has nothing to say, so that a settled blank reads differently from a forgotten one.
+Every sizeable project's plan has all these headings in this order, with "None" under one that has nothing to say, so that a settled blank reads differently from a forgotten one.
+A one-page plan its project has outgrown is rewritten in them, its records moved to the three files.
 The Brief is the user's, the Design is Claude's answer to it, and Open holds what is still theirs to settle.
 
 ````markdown
