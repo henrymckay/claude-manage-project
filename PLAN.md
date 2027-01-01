@@ -157,7 +157,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 - **D46** An open question is settled from precedent, cited, and only what is irreversible, outward, costly, about security, a change to the brief or a design choice with no precedent goes to the user, with a costly requirement whose purpose is unclear.
 - **D47** Private by default; nothing moves money without a signed decision and a person confirming each action, and never with nobody present; a project's own hooks, CI, `.claude/` and `CLAUDE.md` are reported, a change to anything outside it confirmed, and a force-push asked about each time.
 - **D52** A method plugin the user or the project names leads; the conventions here still apply.
-- **D57** *(proposed)* Every shipped surface aims at the best in class; **D58** *(proposed)* an agent that did not make it judges it in use, up to three rounds.
+- **D57** *(proposed)* Every shipped surface aims at the best in class; **D58** *(proposed)* an agent that did not make it judges it in use, once (D218).
 - **D66** *(delegated)* No attribution lines in commits or pull requests, as the owner's instruction.
 - **D67** *(delegated)* A hook tells a compaction what to keep, **D72** in 65 words; *(proposed)* 99, to name the aim, the limits and who does what first.
 - **D73** *(amended, proposed)* A stage never loses an agent it rests on: it is waited for where the run allows, and a run with nobody present ends no turn while one works; an interactive session can no longer wait (docs, 2026-12-31).
