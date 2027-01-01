@@ -84,3 +84,7 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 2,,,18.82,xhigh,,claude-fable-5-2,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,"the rewrite (M1 to M6): the three big test projects, designed, built and checked",2026-12-31,
 6,,,77.02,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,"the rewrite (M1 to M6): the three big test projects, designed, built and checked",2026-12-31,
 ,,,69.95,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,the tools' own cost reports,the rewrite (M1 to M6): whole projects played,2026-12-31,
+,,,16.06,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,"the rewrite, after M6: coordinator",2027-01-01,
+,,,27.87,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,the tools' own cost reports,"the rewrite, after M6: small cases played",2027-01-01,
+,,,24.99,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py's prices on the transcripts,"the rewrite, after M6: the plugin's text: shape, writing, simplifying and reading it, three rounds and one script",2027-01-01,
+,,,9.06,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,the tools' own cost reports,"the rewrite, after M6: whole projects played",2027-01-01,

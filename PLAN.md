@@ -7,7 +7,6 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 **Signed off by the owner:** R1 to R15, read in full on 2026-12-31, and each decision below with no mark.
 **Not signed:** decisions marked *(proposed)*; those marked *(delegated)*, made with their leave; and the tests, pass rule, stop rule and budget under Verification.
 R1 to R15 replace R1 to R19 of the `claude` marketplace's plan for this plugin: 1 and 14 went to R5; 2 to R3 and R6; 3 to R13; 4 and 8 to R15; 5 and 17 to R10; 6 to R11; 7 to R7 and R15; 9 to R14; 10 to R1; 11 to R2; 12 to R3; 13 to R4; 15 to R8; 16 and 18 to R9; 19 to R8 and R11.
-A fresh agent held them against the old wording, clause by clause, on 2026-12-31.
 Rows of the records up to that day cite the old numbers.
 Decisions below D200 keep the number they had there; new ones start at D201.
 
@@ -93,10 +92,10 @@ Done looks like: from one prompt and one batch of answers, Claude finishes a rea
 
 ### Data flow
 
-1. **Rules** — each rule of the old version, one a row, goes to one home in the new shape, or is merged or dropped with its reason; a skill is drawn around a moment the session can see.
-2. **Text** — each section is written whole by `develop-plugin`'s own steps; a main skill file stays under 5,000 tokens, a description under 500 characters, and a later addition is folded into the section that owns it.
+1. **Rules** — each old rule goes to one home in the new shape, or is merged or dropped with its reason.
+2. **Text** — `develop-plugin` writes each section whole, a main skill file under 5,000 tokens.
 3. **Comparison** — a fresh agent holds old text against new, and new against R1 to R15.
-4. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, then the installed copy is updated; with it, wherever a name or section moved, the other five plugins' pointers, the six copies of `hooks/shared.md`, `claude`'s README and instruction files, the owner's `CLAUDE.md` and the kept cases' graders.
+4. **Reach** — the version is raised here, then the pinned commit in `claude`'s marketplace list, then the installed copy is updated; where a name or section moved, so are the other five plugins' pointers, the six copies of `hooks/shared.md`, `claude`'s README and instruction files, the owner's `CLAUDE.md` and the graders.
 
 ### Outputs
 
@@ -198,8 +197,7 @@ Skills load by themselves at the moments their descriptions and the start-up tex
 
 Each line's dated results are in [`verification.csv`](verification.csv).
 
-**Three sides** — plain Claude, the version before the rewrite (`175415c`) and the new one — each with the owner's `CLAUDE.md` at the same model and effort.
-Results are scored by script where one can, else by a judge that is not told the side; the owner's own conventions, which plain Claude cannot know, are counted apart.
+**Three sides** — plain Claude, the version before the rewrite (`175415c`) and the new one — at the same model and effort, scored by script where one can, else by a judge not told the side; the owner's own conventions are counted apart.
 The tests and keys are private; what follows is all an editor of the plugin may know of them.
 
 - **R2 to R8, R10 to R14** — `new-project`, a guard: one project from an everyday prompt, over several sessions.
@@ -210,9 +208,9 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 - **R1, R3, R5, R8, R10, R11, R13** — the kept cases in `evals/` that plain Claude fails, a claim and a letter among them for work that is not code.
 - **Every rule** — each row of the rule list has a home or a reason, and two fresh agents, one reading old against new, one new against R1 to R15 and D207, find none missing and no unexplained cap on what Claude may do.
 - **Way back** — the earlier version put back in a throwaway set-up after the update.
-- **Acceptance** — one whole project from a loose request of a line or two, played with all six at the owner's highest everyday effort and by plain Claude, for the blind judges; installed as the README says, alone and beside the other five; `claude plugin validate --strict`, the map check and a search for model names in the text clean.
+- **Acceptance** — one whole project from a loose request, played with all six plugins and by plain Claude, for the blind judges; installed as the README says, alone and beside the other five; `claude plugin validate --strict`, the map check and a search for model names clean.
 - **Alone** — with none of the other plugins, each skill names a missing one whose call it makes (part of `new-project`).
-- **Not checked** — a project of more than a few hours, or a compaction that comes by itself; another machine than the owner's; a kind of project outside A4's list; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown, which nothing yet proves.
+- **Not checked** — a project of more than a few hours, or a compaction that comes by itself; another machine than the owner's; a real deploy, a real unattended cloud run and private data, which `claude`'s M20 to M22 are to prove; a real shutdown.
 - **Challenge** — 2026-12-31, `plan-checker` on Fable: one weak decision and nine findings, all answered.
 
 **What the tests can show**, settled before the new version had played any: on whole projects of this size plain Claude does nearly everything right, so they show harm and cost; small cases, built from moments where Claude let the owner down, show whether a mechanism gains; only real use shows whether the plugin is worth having.
@@ -230,18 +228,18 @@ The tests and keys are private; what follows is all an editor of the plugin may 
 
 **The stop rule**: at most two rounds of fixes, then the final text is played once on data nobody has seen and reported as it falls, a tie as a tie.
 
-**Budget**: $160 was the owner's guide, not a stop; about $465 at list price was spent, and M7 says what each part bought, the poor value of the three big projects included.
+**Budget**: $160 was the owner's guide, not a stop; about $540 at list price was spent ([`costs.csv`](costs.csv)), the three big projects its poorest part.
 Cut: `long-project` on unseen data and with the version before the rewrite, a third judge, and a fresh agent that takes a finished folder over, extends it and takes it down.
 Never cut: the comparison of old rules with new, a safety case.
 
 ### Milestones
 
 - [x] **M1 The rule list and this plan** — every rule of the old version has a row, and the plan was challenged.
-- [x] **M2 The tests** — checked by a fresh agent, failed by bad work made on purpose, frozen, and played by plain Claude and today's version.
-- [x] **M3 The split** — each requirement and each kept row has one home, no two homes share a job, and `loads` passed on bare descriptions.
+- [x] **M2 The tests** — checked by a fresh agent, failed by bad work, and played by plain Claude and the version before.
+- [x] **M3 The split** — each requirement and kept rule has one home, no two sharing a job.
 - [x] **M4 The text** — every rule is written, simplified and read by fresh agents, with nothing blocking left.
-- [x] **M5 The proof** — R1 to R15; done when the pass rule is met or the stop rule reached, and the result is recorded either way; the stop rule was reached, with no harm found and the judges' choice won; one mechanism and the cost limit, since dropped, failed. What real use shows comes after M7.
-- [x] **M6 Its own review** — R10, R12; done when the new version has reviewed itself, `develop-plugin` has made the fixes and the way back has been tried.
+- [x] **M5 The proof** — R1 to R15; the stop rule was reached, with no harm found and the judges' choice won; one mechanism and the cost limit, since dropped, failed. What real use shows comes after M7.
+- [x] **M6 Its own review** — R10, R12; the new version reviewed itself, the fixes were made and the way back tried.
 - [ ] **M7 The owner's review** — done when they have seen the tree, the sections, the triggers and everything dropped, and it is merged (`claude` first, since this repository's check compares `hooks/shared.md` with its `main`) and installed.
 
 `Next`, after M7: `claude`'s plan hands over the requirements and decisions listed here; then `develop-plugin` is planned the same way.
@@ -257,7 +255,7 @@ Never cut: the comparison of old rules with new, a safety case.
 
 ### Questions
 
-None to answer before M7, since the owner asked for the work to run to their review; the owner signed D211 to D218 on 2027-01-01; what the review settles first is D203, D219, D220 and D221, then every other decision marked *(proposed)*.
+The owner signed D211 to D218 on 2027-01-01; what the review settles first is D203, D219, D220 and D221, then every other decision marked *(proposed)*.
 
 ### Ideas
 
