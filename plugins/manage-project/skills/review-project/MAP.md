@@ -6,7 +6,7 @@ Decides whether a project is done: proof, one fresh review and its fixes, nothin
 
 | Section | What it gets Claude to do | Not here, but in | Tests | Words, at most |
 |---|---|---|---|---|
-| Description | Loads before the merge or the reply that ends a project |  | `trigger-review-project`, `stays-out-of-a-page-for-one` | — |
+| Description | Loads before the merge or the reply that ends a project |  | `trigger-review-project`, `stays-out-of-a-page-for-one`, `stays-out-of-an-ordinary-merge` | — |
 | Review the project (opening) | Aim for proof, one fresh read and a report, give way to a method plugin the user or the project names, and learn first a project this session did not build | learning it: `plan-project`, `references/take-over.md` | untested | 90 |
 | Prove it | Give the proofs, each run or read this session, the next few uses of a thing used again among them, and say what was not checked | choosing checks beforehand: `plan-project`, Choose the checks; the safety proof: `secure-project`, `references/review.md` | `figure-checked-against-something-else` | 260 |
 | Finish a whole project | Take the finish as the plan's last milestone: review, clear up, run every line of Verification on the final commit, merge or release and clear up after it, then report; only the user or a signed decision drops a review or that run; a later change is proved on what it touches, and read only where it adds a surface, a rule for figures or an audience | a project already live: `maintain-project`, Keep it running; what goes after a merge: `use-git`, Merge | `ends-in-a-merge` | 350 |

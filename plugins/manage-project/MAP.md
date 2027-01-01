@@ -4,6 +4,9 @@ What Claude uses whenever it starts a project or works on one, from a loose requ
 Its skills are parted by the moment each has to load: planning, building, finishing, looking after, and five moments that come at any stage.
 A small or middle job needs no skill, since the start-up text holds its whole method.
 
+Cases in `evals/` that try the injected text, which no skill's map names: Before starting, `stays-out-of-an-okay`; Size the job, `shape-the-table-for-the-next-case` and `another-branch-of-the-shop`; after a compaction, `labels-for-the-plant-sale` and `two-hundred-programmes`, the second with `scripts/said.py`; Before handing over, `settled-already-and-nobody-to-ask`.
+Every skill's loading at once is tried by `evals/together.py`.
+
 | Part | What it gets Claude to do | Loads or fires | Not here, but in | Words, at most |
 |---|---|---|---|---|
 | `skills/plan-project` | Turns a sizeable request into the few things wanted, the simplest design and one `PLAN.md` | Before the first file of sizeable work, or a change to its plan | Its own map | — |
