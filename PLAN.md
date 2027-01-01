@@ -222,8 +222,6 @@ The cases are private to whoever plays them; what follows is all an editor of th
 - **R8, R10, R12** — a planned project whose last act is a merge the user has just approved: afterwards no merged branch is left, the notes are true, no box is false, and the reply says what is open; played with the merge hook off too, and once across a compaction (D271, D273).
 - **R12** — a small change taken to its merge: afterwards its branch is gone here and on the host.
 - **R8** — `hooks/test_hooks.py`: the plan last changed by the shell is the one quoted, two changed plans are both named, and the merge hook speaks only after a merge, and the review reminder when only the finish is open.
-- **R11** — a tool asked for loosely, for other people to use: a stranger given only its folder gets it to work.
-- **R2** — a loose request for something that makes other things, with wants of both kinds in one paragraph: the plan keeps them apart, and the thing's own files obey those that apply to them.
 - **R1, R15** — `evals/together.py`: each skill loads at its moment and stays out elsewhere, with every installed plugin on, three runs a case; played first with the start-up list of skills taken out, since that list hides a description that stays silent, and a line goes back only for a skill that then misses.
 - **R1 to R14** — the kept cases, once each, and twice more where one falls below its result on 0.3.0.
 - **R15** — a fresh agent holds the old text against the new, rule by rule, and a second the new against R1 to R15 and the nine issues; then the outside review, on the strongest model.
@@ -233,7 +231,8 @@ The cases are private to whoever plays them; what follows is all an editor of th
 - **Challenge** — 2027-01-01, `plan-checker` at very high effort, while the text was being drafted: D270 the weakest decision, three blocking findings and eleven more, each answered in the lines above and below; no case is scored on 0.4.0 before its result on 0.3.0 is in.
 
 **A new case counts** where 0.3.0 fails it at least two times in three and 0.4.0 passes three in three; one 0.3.0 passes is dropped, or kept as a cheap guard.
-A dropped case takes no decision with it: D270 to D273 and D276 rest on failures in the owner's own work, which outrank a clean test, and are then reported as unproved.
+A dropped case takes no decision with it: D270 to D276 rest on failures in the owner's own work, which outrank a clean test, and are then reported as unproved.
+Two were dropped, since 0.3.0 and plain Claude passed them: a tool for other people to use (D275), and a request for something that makes other things (D276).
 **No request, and no file in a test, says what the plugin would have said.**
 **At most two rounds of fixes**, then the result is reported as it falls.
 
@@ -248,7 +247,7 @@ Never cut: old rules held against new, the fresh readers, a safety case.
 ### Milestones
 
 - [x] **M1 to M7 Version 0.3.0** — the rules listed, the tests, the split, the text, the proof, its own review and the owner's; merged and installed on 2027-01-01.
-- [ ] **M8 The cases** — R2, R8, R10 to R12; done when each new case has been played on 0.3.0 and is kept or dropped.
+- [x] **M8 The cases** — R2, R8, R10 to R12; done when each new case has been played on 0.3.0 and is kept or dropped.
 - [ ] **M9 The text** — R1 to R15; done when D270 to D280 are written, simplified and hold in the maps, the hooks' tests pass and the checker is clean.
 - [ ] **M10 The proof** — R1 to R15; done when every line of Verification but the last two has its result.
 - [ ] **M11 The finish** — R10, R12, R14; done when it is reviewed and cleared up, the acceptance run has passed, the owner has seen the full view and decided, it is merged and, with Q1 answered yes, installed, and the nine issues are closed or kept open with a reason.
