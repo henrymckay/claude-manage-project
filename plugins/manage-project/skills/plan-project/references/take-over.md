@@ -1,10 +1,10 @@
 # Take over a project that already exists
 
-For finishing, fixing, reviewing or extending a project this session did not build.
+For finishing, fixing, reviewing, extending, looking after or taking down a project this session did not build.
 
 1. **Learn it, only as far as the job reaches**: its README, its plan, its recent commits and its open issues.
    Where there is too much code to read, send `Explore` agents side by side, each on one question and naming the files that matter, then read those files yourself.
-2. **Run its checks and its real surface before touching anything**, in every session, so that what was already broken is known.
+2. **Run its checks and its real surface before touching anything**, in every session but one that takes it down, so that what was already broken is known.
    Read them first: they must send, spend and overwrite nothing.
 3. **Hold any plan against what is there**, since a plan is a claim: a ticked milestone whose check fails, things built that the plan lacks, a decision the code contradicts.
    Say what in it is stale, and correct that part before building on it.

@@ -11,4 +11,4 @@ Under the yeses that `SKILL.md`, Agree what goes and what stays, asks for:
 7. **Archive the repository, last**, rather than delete it unless the owner asks, since it holds the plan and the records.
 
 **A removal counts only once a command shows it gone**: a listing without it, a request refused, no run at the next scheduled time.
-Mark its entry in `DEPENDENCIES.md` "removed <date>, confirmed by <command>", before step 7, and report what is left standing, and why.
+Mark its entry in the record "removed <date>, confirmed by <command>", before step 7, and report what is left standing, and why.
