@@ -7,7 +7,7 @@ Takes a planned project through its milestones, each proved before its tick, wit
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
 | Description | Loads on "go" and "carry on", which name no topic, and stays out of a small or middle job in a planned project |  | `trigger-build-project-after-plan`, `trigger-build-project-midtask` |
-| Build the project (opening) | Know whose the stops and the finished build are, and take no step of this for a small or middle job | planning a sizeable one: `plan-project` | untested |
+| Build the project (opening) | Learn a project this session did not build before touching it, know whose the stops and the finished build are, and take no step of this for a small or middle job | learning it: `plan-project`, `references/take-over.md`; planning a sizeable job: `plan-project` | untested |
 | Know where it runs | Fit the build and what the user is shown to where the session runs | away from their machine: `references/off-the-machine.md`; a run nobody watches: `work-alone`, `references/leave.md` | untested |
 | Start a milestone | Reread the plan, load the skills its files need, write its checks first, and give a tool any house rule a tool can hold | how a test is written: `write-tests` | untested |
 | Build it | Wire the real path first on a small sample, run full size once, make it simple and finished, and note what will need clearing up | what elegant means in a design: `plan-project`, Find the simplest design | untested |

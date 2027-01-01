@@ -7,6 +7,7 @@ description: >-
 # Build the project
 
 Builds a planned project from its `PLAN.md`, one milestone at a time.
+**In a project this session did not build, read `plan-project`'s `references/take-over.md` before anything else**, "finish this" and "carry on" included: it says how deep to go, and what to do where there is no plan.
 Whether to stop or go on is `work-alone`'s, and the finished build `review-project`'s.
 Where no milestone covers a job, size it by the start-up list.
 A sizeable one comes back here once `plan-project` has planned it; a small or middle one, in a planned project too, takes none of these steps, and its choices go in the plan as that list says.

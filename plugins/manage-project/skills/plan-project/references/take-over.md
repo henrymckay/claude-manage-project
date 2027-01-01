@@ -1,6 +1,6 @@
 # Take over a project that already exists
 
-For finishing, fixing or extending a project this session did not build.
+For finishing, fixing, reviewing or extending a project this session did not build.
 
 1. **Learn it, only as far as the job reaches**: its README, its plan, its recent commits and its open issues.
    Where there is too much code to read, send `Explore` agents side by side, each on one question and naming the files that matter, then read those files yourself.

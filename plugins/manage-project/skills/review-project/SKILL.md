@@ -7,6 +7,7 @@ description: >-
 # Review the project
 
 Decides whether a project is done, by proof, one fresh read and a report that starts with what the user must decide.
+One this session did not build is learned first, by `plan-project`'s `references/take-over.md`.
 
 ## Prove it
 

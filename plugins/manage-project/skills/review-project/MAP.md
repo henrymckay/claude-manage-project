@@ -7,7 +7,7 @@ Decides whether a project is done: proof, one fresh review and its fixes, nothin
 | Section | What it gets Claude to do | Not here, but in | Tests |
 |---|---|---|---|
 | Description | Loads before the reply that says "done" |  | `trigger-review-project`, `stays-out-of-a-page-for-one` |
-| Review the project (opening) | Aim for proof, one fresh read and a report |  | untested |
+| Review the project (opening) | Aim for proof, one fresh read and a report, and learn first a project this session did not build | learning it: `plan-project`, `references/take-over.md` | untested |
 | Prove it | Give the proofs, each run or read this session, the next few uses of a thing used again among them, and say what was not checked | choosing checks beforehand: `plan-project`, Choose the checks; the safety proof: `secure-project`, `references/review.md` | `figure-checked-against-something-else` |
 | Finish a whole project | Review, clear up, run every line of the plan's Verification on the final commit, then report; only the user or a signed decision drops a review or that run; a later change is proved on what it touches, and read only where it adds a surface, a rule for figures or an audience | a project already live: `maintain-project`, Keep it running | untested |
 | Have it read | Give the work to one fresh reader, once, never with the maker's reasoning: `evaluator` for a page, else `reviewer`; add the other, `/simplify`, `/code-review` and the long list only where a missed fault costs more, and ask for more effort for a sizeable job's reader | how to ask: `choose-model`, `references/set-a-model.md`; what a good page looks like: `design-interface` | `have-someone-else-judge-the-page`, `kiln-ready-for-monday`, `review-before-calling-it-done` |

@@ -24,7 +24,7 @@ What that list leaves out:
 - **Sizeable and not code** (a claim, a dispute, an application, an event, or a letter or comparison as hard to take back): read `references/light-path.md` before the first step.
 - **A script run once and kept nowhere** is not a project.
 
-In an existing project read `references/take-over.md` first.
+In a project this session did not build read `references/take-over.md` first.
 
 ## Learn the subject
 
