@@ -1,7 +1,7 @@
 ---
 name: review-project
 description: >-
-  Finishing a whole project, or reviewing one: proof that it does all that was asked, one fresh review and its fixes, leftovers cleared, a report led by what is the user's to decide. Load it before a planned project is called finished, handed over or released, and for any review or audit, fixes included — even if they just say "are we done?" or "is this any good?". One page, letter or tool needs one agent: evaluator for a screen, reviewer for the rest. In a plugin repo, load review-plugin first.
+  Finishing a whole project, or reviewing one: proof it does all that was asked, one fresh review and its fixes, leftovers cleared, a report led by what the user must decide. Load it before a planned project is called finished, handed over or released, and for any review or audit, fixes included — even if they just say "are we done?" or "is this any good?". One page, letter or tool needs only its agent: evaluator for a screen, reviewer for the rest. In a plugin repo, load review-plugin first.
 ---
 
 # Review the project
@@ -72,8 +72,8 @@ Where the user asked only for a review or audit, report and change nothing.
   What is the user's (`work-alone`, What stays the user's) waits for their reply to the report.
 - **Prove each fix yourself**: run the finding's own evidence again, and look at a page's new picture; at the end run every check again, which in a build is the acceptance run.
 - **Commit each fix on its own**, and bring `PLAN.md` and the README up to date.
-- **Start a new reader only where a fix moved a fact, an amount, an argument or what the thing does, and the next step cannot be taken back**: money moved, something sent, filed, deleted or put live; or where it is a milestone's security fix.
-  It gets the fixes and the findings they answer, never your account.
+- **Before the checks' last run one new reader, once, reads together every fix that changed a result (a fact, an amount, an argument) or what the thing does, or that touches money or safety**, since a mend can break what its maker no longer sees.
+  It gets those fixes and the findings they answer, never your account; a slip of wording or looks stays yours.
 - **That second look is the last**, unless it finds a fault that changes the result: fix that, have a third read it, and report what still fails.
   Anything smaller it finds is fixed and named in the report.
 

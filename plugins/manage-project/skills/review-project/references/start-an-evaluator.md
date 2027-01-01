@@ -1,7 +1,7 @@
 # Start an evaluator
 
 The session that proved the work starts the `evaluator`, and waits for its report.
-**Give it only what a stranger opening the product would have**, never the builder's account, since one told what to expect tends to find it:
+**Give it only what a stranger opening the product would have**, never the builder's account, since one told what to expect tends to find it; a second one also gets the fixes and the findings they answer:
 
 - **what the surface is, where it is used and what was asked of it**, from the plan's Goal, Requirements and Interface or the user's request;
 - **how to reach it**: the launch command and its port, the file, or the command to run;
